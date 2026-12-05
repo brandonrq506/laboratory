@@ -63,7 +63,7 @@
     "@vitejs/plugin-react": "^6.3.0",
     "@vitest/coverage-istanbul": "^5.1.1",
     "@vitest/ui": "^5.0.0",
-    "baseline-browser-mapping": "^2.11.35",
+    "baseline-browser-mapping": "^2.11.41",
     "eslint": "^10.15.0",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-react-compiler": "^19.0.0-beta-714736e-20250131",
