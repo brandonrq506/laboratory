@@ -71,6 +71,14 @@ export default [
       "no-multi-assign": "error",
       "no-negated-condition": "error",
       "no-nested-ternary": "error",
+      "no-restricted-syntax": [
+        "error",
+        {
+          selector:
+            "JSXAttribute[name.name=/[cC]lassName$/] TemplateLiteral[expressions.length>0]",
+          message: "Build conditional class names with clsx.",
+        },
+      ],
       "no-return-assign": ["error", "always"],
       "no-self-compare": "error",
       "no-template-curly-in-string": "error",
