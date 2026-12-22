@@ -1,6 +1,13 @@
-interface RemoveById {
-  <T extends { id: number | string }>(list: T[] | undefined, id: T["id"]): T[];
-}
+type Identifiable = { id: number | string };
 
-export const removeById: RemoveById = (list, id) =>
-  list ? list.filter((item) => item.id !== id) : [];
+export function removeById<T extends Identifiable>(list: T[], id: T["id"]): T[];
+export function removeById<T extends Identifiable>(
+  list: T[] | undefined,
+  id: T["id"],
+): T[] | undefined;
+export function removeById<T extends Identifiable>(
+  list: T[] | undefined,
+  id: T["id"],
+) {
+  return list?.filter((item) => item.id !== id);
+}

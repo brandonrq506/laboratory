@@ -25,9 +25,9 @@ describe("removeById", () => {
     expect(result).toEqual([{ id: "y", name: "b" }]);
   });
 
-  it("returns empty array when list is undefined", () => {
+  it("leaves a list that never loaded undefined", () => {
     const result = removeById<{ id: number }>(undefined, 1);
-    expect(result).toEqual([]);
+    expect(result).toBeUndefined();
   });
 
   it("returns same list when id not found", () => {
