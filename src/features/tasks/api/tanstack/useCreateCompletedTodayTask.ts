@@ -2,13 +2,10 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import {
   taskByIdQueryOptions,
-  taskKeys,
   todayCompletedTasksQueryOptions,
 } from "../queries";
 import { createTask } from "../axios/createTask";
 import { isBefore } from "date-fns";
-
-import { TASK_STATUS } from "@/features/tasks/types/task-status";
 
 export const useCreateCompletedTodayTask = () => {
   const queryClient = useQueryClient();
@@ -16,12 +13,6 @@ export const useCreateCompletedTodayTask = () => {
   return useMutation({
     mutationFn: createTask,
     onSuccess: (createdTask) => {
-      // Just in case someone calls this hook and provides a task that is not completed.
-      if (createdTask.status !== TASK_STATUS.COMPLETED) {
-        queryClient.invalidateQueries({ queryKey: taskKeys.all });
-        return;
-      }
-
       const completedKey = todayCompletedTasksQueryOptions().queryKey;
 
       queryClient.setQueryData(completedKey, (previousTasks) => {
