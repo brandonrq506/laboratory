@@ -1,6 +1,7 @@
 import { activityHandlers } from "./activity";
 import { authHandlers } from "./auth";
 import { categoryHandlers } from "./category";
+import { dayWindowHandlers } from "./day-window";
 import { routineHandlers } from "./routine";
 import { routineItemHandlers } from "./routine-item";
 import { taskHandlers } from "./task";
@@ -12,6 +13,7 @@ export const handlers = [
   ...routineItemHandlers,
   ...categoryHandlers,
   ...authHandlers,
+  ...dayWindowHandlers,
   ...routineHandlers,
   ...userHandlers,
   ...taskHandlers,

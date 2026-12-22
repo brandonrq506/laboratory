@@ -1,4 +1,6 @@
+import { DayWindowSettings } from "@/features/day-windows/components/day-window-settings";
 import { ThemeSelect } from "@/features/user-preferences/components/theme-select";
+import { dayWindowsQueryOptions } from "@/features/day-windows/api/queries";
 import { userPreferencesOptions } from "@/features/user-preferences/api/queries";
 
 import {
@@ -12,10 +14,10 @@ import { getPageTitle } from "@/utils";
 
 export const Route = createFileRoute("/__protected/settings/account")({
   loader: ({ context: { queryClient } }) =>
-    queryClient.query({
-      ...userPreferencesOptions(),
-      staleTime: "static",
-    }),
+    Promise.all([
+      queryClient.query({ ...userPreferencesOptions(), staleTime: "static" }),
+      queryClient.query({ ...dayWindowsQueryOptions(), staleTime: "static" }),
+    ]),
   head: () => ({ meta: [{ title: getPageTitle("Account Settings") }] }),
   component: RouteComponent,
 });
@@ -29,6 +31,7 @@ function RouteComponent() {
         <ThemeSelect />
         <RemainingTimeToggle />
         <SidebarOpenToggle />
+        <DayWindowSettings />
       </div>
     </div>
   );
