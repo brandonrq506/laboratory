@@ -12,10 +12,9 @@ type Props = {
 const URL = `${TASKS_ENDPOINT}/move_drag`;
 
 export const moveTask = async ({ taskId, prevTaskId, nextTaskId }: Props) => {
-  const response = await apiV1.patch(URL, {
+  await apiV1.patch(URL, {
     task_id: taskId,
     previous_task_id: prevTaskId,
     next_task_id: nextTaskId,
   });
-  return response.data;
 };
