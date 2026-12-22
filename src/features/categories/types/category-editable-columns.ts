@@ -1,4 +1,6 @@
+import type { Colors } from "@/features/colors/types/colors";
+
 export interface CategoryEditableColumns {
-  color: string;
+  color: Colors;
   name: string;
 }
