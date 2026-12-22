@@ -6,4 +6,5 @@ export interface InProgressTaskAPI extends BaseTaskAPI {
   status: typeof TASK_STATUS.IN_PROGRESS;
   start_time: string;
   end_time: null;
+  position: null;
 }
