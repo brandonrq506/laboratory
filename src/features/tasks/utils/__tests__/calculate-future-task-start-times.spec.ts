@@ -38,7 +38,7 @@ describe("future task timeline", () => {
     expect(result[0]).not.toBe(scheduledTasks[0]);
   });
 
-  it("uses the timer's 30-minute fallback for tasks without a duration", () => {
+  it("adds no time for a task without an expected time", () => {
     const tasks = scheduledTasks.slice(0, 2).map((task) => ({
       ...task,
       activity: { ...task.activity, exp_seconds: 0 },
@@ -53,7 +53,7 @@ describe("future task timeline", () => {
       set(parseISO(SCHEDULED_LIST_DATE), { hours: 23, minutes: 50 }),
     );
     expect(result[1].expected_start_time).toEqual(
-      set(parseISO(NEXT_DATE), { hours: 0, minutes: 20 }),
+      result[0].expected_start_time,
     );
   });
 
