@@ -1,7 +1,9 @@
+import type {
+  InProgressTaskAPI,
+  TASK_STATUS,
+  TaskEditableColumns,
+} from "../../types/task";
 import { TASKS_ENDPOINT, apiV1 } from "@/libs/axios";
-import type { InProgressTaskAPI } from "../../types/in-progress-task";
-import type { TASK_STATUS } from "../../types/task-status";
-import type { TaskEditableColumns } from "../../types/task-editable-columns";
 
 interface Props extends Pick<
   TaskEditableColumns,

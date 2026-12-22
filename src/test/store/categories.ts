@@ -1,6 +1,6 @@
-import type { CategoryModel } from "@/features/categories/types/category-model";
+import type { CategoryModel } from "@/features/categories/types/category";
 
-import { COLOR_NAME } from "@/features/colors/types/colors";
+import { COLOR_NAME } from "@/features/colors/types/color";
 
 export const categories: CategoryModel[] = [
   {

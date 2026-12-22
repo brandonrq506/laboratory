@@ -3,7 +3,7 @@ import { useUserPreference } from "../hooks";
 
 import { Toggle } from "@/components/core";
 
-import { USER_PREFERENCE_KEY } from "@/features/user-preferences/types/user-preference-keys";
+import { USER_PREFERENCE_KEY } from "@/features/user-preferences/types/user-preference";
 
 export const SidebarOpenToggle = () => {
   const sidebar_open = useUserPreference(USER_PREFERENCE_KEY.SIDEBAR_OPEN);

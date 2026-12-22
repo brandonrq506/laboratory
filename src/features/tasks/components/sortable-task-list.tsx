@@ -30,10 +30,7 @@ import {
 } from "@dnd-kit/modifiers";
 import { TaskEmptyList } from "./task-empty-list";
 
-import type {
-  SortableListItem,
-  SortableTaskListProps,
-} from "../types/sortable-task-list";
+import type { OnDragEndArgs, SortableListItem } from "../types/scheduled-list";
 
 const DROP_ANIMATION = {
   duration: 150,
@@ -43,6 +40,15 @@ const DROP_ANIMATION = {
   }),
 };
 
+interface Props<T extends SortableListItem> {
+  items: T[];
+  renderItem: (item: T) => React.ReactNode;
+  renderOverlay: (item: T) => React.ReactNode;
+  onDragStart: (id: T["id"]) => void;
+  onDragEnd: (args: OnDragEndArgs<T>) => void;
+  onDragCancel: (id: T["id"]) => void;
+}
+
 export const SortableTaskList = <T extends SortableListItem>({
   items,
   renderItem,
@@ -50,7 +56,7 @@ export const SortableTaskList = <T extends SortableListItem>({
   onDragStart,
   onDragEnd,
   onDragCancel,
-}: SortableTaskListProps<T>) => {
+}: Props<T>) => {
   const [activeId, setActiveId] = useState<T["id"] | null>(null);
 
   const sensors = useSensors(

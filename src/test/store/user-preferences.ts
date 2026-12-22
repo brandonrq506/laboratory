@@ -1,7 +1,8 @@
-import type { UserPreference } from "@/features/user-preferences/types/user-preference";
-import type { UserPreferenceModel } from "@/features/user-preferences/types/user-preference-model";
-
-import { USER_PREFERENCE_KEY } from "@/features/user-preferences/types/user-preference-keys";
+import {
+  USER_PREFERENCE_KEY,
+  type UserPreference,
+  type UserPreferenceModel,
+} from "@/features/user-preferences/types/user-preference";
 
 export const userPreferences: UserPreference[] = [
   {

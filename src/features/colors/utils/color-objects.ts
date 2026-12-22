@@ -1,6 +1,4 @@
-import type { Color } from "../types/color";
-
-import { COLOR_NAME, type Colors } from "@/features/colors/types/colors";
+import { COLOR_NAME, type Color, type Colors } from "../types/color";
 
 export const colors: { [Name in Colors]: Color & { name: Name } } = {
   [COLOR_NAME.WHITE]: {

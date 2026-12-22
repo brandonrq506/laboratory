@@ -1,6 +1,6 @@
 import { Select } from "@/components/form/select/select";
 import { THEME_OPTIONS } from "../constants/theme";
-import { USER_PREFERENCE_KEY } from "../types/user-preference-keys";
+import { USER_PREFERENCE_KEY } from "../types/user-preference";
 import { parseThemePreference } from "../utils/theme";
 import { useQuery } from "@tanstack/react-query";
 import { useUpdateUserPreference } from "../api/tanstack/use-update-user-preference";

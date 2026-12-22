@@ -3,13 +3,11 @@ import { useQuery } from "@tanstack/react-query";
 import { useStartTask } from "../api/tanstack/use-start-task";
 
 import { ForwardIcon, PlayIcon } from "@heroicons/react/24/outline";
+import { type ScheduledTaskAPI, TASK_STATUS } from "../types/task";
 import { IconButton } from "@/components/core";
-import type { ScheduledTaskAPI } from "../types/scheduled-task";
 import { inProgressTasksQueryOptions } from "../api/queries";
 
 import { floorMilliseconds } from "@/utils";
-
-import { TASK_STATUS } from "@/features/tasks/types/task-status";
 
 interface Props {
   task: ScheduledTaskAPI;

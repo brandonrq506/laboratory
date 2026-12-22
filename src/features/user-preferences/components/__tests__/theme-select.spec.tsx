@@ -6,7 +6,7 @@ import {
 } from "@/test/store/user-preferences";
 import { render, screen, waitFor } from "@/test/test-utils";
 import { ThemeSelect } from "../theme-select";
-import type { UserPreferenceModel } from "../../types/user-preference-model";
+import type { UserPreferenceModel } from "../../types/user-preference";
 import { apiRoutes } from "@/test/handlers/api-routes";
 import { createDeferred } from "@/test/utils/create-deferred";
 import { mockUserPreferencesResponse } from "@/test/handlers/user-preference";

@@ -21,10 +21,10 @@ import { wrapSortableId } from "@/features/routines/utils/wrap-sortable-id";
 
 import type {
   ScheduledListSource,
+  ScheduledRenderItem,
   SetTempItems,
-} from "@/features/tasks/types/scheduled-list-source";
-import type { ScheduledRenderItem } from "@/features/tasks/types/scheduled-grouped-card";
-import type { ScheduledTaskAPI } from "@/features/tasks/types/scheduled-task";
+} from "@/features/tasks/types/scheduled-list";
+import type { ScheduledTaskAPI } from "@/features/tasks/types/task";
 
 /** A list whose pin is a spy: lets specs read exactly what the controller pins. */
 const buildSource = (rawItems: ScheduledTaskAPI[]) =>

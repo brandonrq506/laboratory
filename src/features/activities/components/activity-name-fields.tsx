@@ -1,6 +1,6 @@
 import { useFormContext } from "react-hook-form";
 
-import type { CreateForm } from "../types/create-form";
+import type { ActivityFormValues } from "../types/activity-form";
 import { TextInput } from "@/components/form";
 
 export const ActivityNameFields = () => {
@@ -9,7 +9,7 @@ export const ActivityNameFields = () => {
     getValues,
     register,
     setValue,
-  } = useFormContext<CreateForm>();
+  } = useFormContext<ActivityFormValues>();
 
   const handleNameBlur = () => {
     if (!dirtyFields.name) {

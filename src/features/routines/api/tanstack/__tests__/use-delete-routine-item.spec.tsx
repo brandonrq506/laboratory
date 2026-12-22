@@ -14,7 +14,7 @@ import { routines } from "@/test/store/routines";
 import { server } from "@/test/server";
 import { useDeleteRoutineItem } from "../use-delete-routine-item";
 
-import type { RoutineWithItems } from "@/features/routines/types/routine-with-items";
+import type { RoutineWithItems } from "@/features/routines/types/routine";
 
 const [routine] = routines;
 const [deletedItem] = routine.routine_items;

@@ -1,12 +1,12 @@
-import { CARD_TYPE } from "@/features/tasks/types/card-types";
+import {
+  CARD_TYPE,
+  type ScheduledGroupedItem,
+  type SortableId,
+  type WrappedRoutineCard,
+} from "@/features/tasks/types/scheduled-list";
 import { parseWrapSortableId } from "@/features/routines/utils/wrap-sortable-id";
 
-import type {
-  ScheduledGroupedItem,
-  WrappedRoutineCard,
-} from "@/features/tasks/types/scheduled-grouped-card";
-import type { ScheduledTaskAPI } from "@/features/tasks/types/scheduled-task";
-import type { SortableId } from "@/features/tasks/types/sortable-task-list";
+import type { ScheduledTaskAPI } from "@/features/tasks/types/task";
 
 export const findWrap = (
   groupedItems: readonly ScheduledGroupedItem<ScheduledTaskAPI>[],

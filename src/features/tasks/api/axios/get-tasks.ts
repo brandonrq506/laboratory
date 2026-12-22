@@ -1,6 +1,5 @@
+import type { TaskAPI, TaskStatus } from "../../types/task";
 import type { QueryFunctionContext } from "@tanstack/react-query";
-import type { TaskAPI } from "../../types/task";
-import type { TaskStatus } from "../../types/task-status";
 import { apiV1 } from "@/libs/axios";
 import type { taskKeys } from "../queries";
 

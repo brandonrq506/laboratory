@@ -5,8 +5,8 @@ import { ActivityComboBox } from "@/features/activities/components";
 import { Button } from "@/components/core";
 import { CategoryBadge } from "@/features/categories/components";
 import type { DirtyFields } from "@/types/core";
-import type { InProgressFormType } from "../types/in-progress-form-type";
-import type { InProgressTaskAPI } from "../types/in-progress-task";
+import type { InProgressFormType } from "../types/task-form";
+import type { InProgressTaskAPI } from "../types/task";
 
 import { TASK } from "@/constants/entities";
 import { UPDATE } from "@/constants/actions";

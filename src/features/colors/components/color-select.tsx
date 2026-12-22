@@ -1,12 +1,21 @@
-import { COLOR_NAME } from "../types/colors";
+import { COLOR_NAME, type Colors } from "../types/color";
 import { Select } from "@/components/form/select/select";
 
-import { type FieldValues, useController } from "react-hook-form";
-import type { ColorSelectProps } from "../types/color-select";
+import {
+  type FieldPathByValue,
+  type FieldValues,
+  type UseControllerProps,
+  useController,
+} from "react-hook-form";
+
+type Props<T extends FieldValues> = UseControllerProps<
+  T,
+  FieldPathByValue<T, Colors>
+>;
 
 export const ColorSelect = <T extends FieldValues>({
   ...controllerProps
-}: ColorSelectProps<T>) => {
+}: Props<T>) => {
   const {
     field: { onChange, onBlur, value, name, ref, disabled },
     fieldState,

@@ -1,15 +1,19 @@
 /* eslint-disable max-lines */
-import type { CompletedTaskAPI } from "@/features/tasks/types/completed-task";
-import type { InProgressTaskAPI } from "@/features/tasks/types/in-progress-task";
-import type { ScheduledTaskAPI } from "@/features/tasks/types/scheduled-task";
-import type { ScheduledTaskWithEST } from "@/features/tasks/types/scheduled-task-with-est";
-import type { WrappedRoutineRenderCard } from "@/features/tasks/types/scheduled-grouped-card";
+import {
+  CARD_TYPE,
+  type WrappedRoutineRenderCard,
+} from "@/features/tasks/types/scheduled-list";
+import {
+  type CompletedTaskAPI,
+  type InProgressTaskAPI,
+  type ScheduledTaskAPI,
+  type ScheduledTaskWithEST,
+  TASK_STATUS,
+} from "@/features/tasks/types/task";
 
-import { CARD_TYPE } from "@/features/tasks/types/card-types";
-import { TASK_STATUS } from "@/features/tasks/types/task-status";
 import { wrapSortableId } from "@/features/routines/utils/wrap-sortable-id";
 
-import { COLOR_NAME } from "@/features/colors/types/colors";
+import { COLOR_NAME } from "@/features/colors/types/color";
 
 /** Fixed future day for specs bound to a scheduled date; never read from the clock. */
 export const SCHEDULED_LIST_DATE = "2030-01-15";

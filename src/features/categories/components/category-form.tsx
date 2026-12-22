@@ -2,15 +2,15 @@ import { useForm } from "react-hook-form";
 
 import { Button } from "@/components/core";
 import { CategoryFormTaskExample } from "./category-form-task-example";
+import type { CategoryFormValues } from "../types/category-form";
 import { ColorSelect } from "@/features/colors/components";
-import type { EditForm } from "../types/edit-form";
 import { TextInput } from "@/components/form";
 
-import { COLOR_NAME } from "@/features/colors/types/colors";
+import { COLOR_NAME } from "@/features/colors/types/color";
 
 type Props = {
-  initialValues?: Partial<EditForm>;
-  onSubmit: (data: EditForm) => void;
+  initialValues?: Partial<CategoryFormValues>;
+  onSubmit: (data: CategoryFormValues) => void;
   submitButtonText: string;
 };
 
@@ -19,9 +19,10 @@ export const CategoryForm = ({
   onSubmit,
   submitButtonText,
 }: Props) => {
-  const { control, formState, handleSubmit, register } = useForm<EditForm>({
-    values: { name: "", color: COLOR_NAME.WHITE, ...initialValues },
-  });
+  const { control, formState, handleSubmit, register } =
+    useForm<CategoryFormValues>({
+      values: { name: "", color: COLOR_NAME.WHITE, ...initialValues },
+    });
 
   const { errors, isDirty, isSubmitting } = formState;
 

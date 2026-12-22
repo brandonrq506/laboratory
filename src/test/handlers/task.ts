@@ -6,7 +6,7 @@ import {
   scheduledTasks,
 } from "../store/tasks";
 
-import { TASK_STATUS } from "@/features/tasks/types/task-status";
+import { TASK_STATUS } from "@/features/tasks/types/task";
 import { apiRoutes } from "./api-routes";
 
 export const taskHandlers = [

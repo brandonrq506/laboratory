@@ -8,7 +8,7 @@ import { Dot } from "@/components/core";
 import { activityListQueryOptions } from "../api/queries";
 import { getColorByName } from "@/features/colors/utils/get-color-by-name";
 
-import type { ActivityWithCategory } from "../types/activity-with-category";
+import type { ActivityWithCategory } from "../types/activity";
 
 type ActivityComboBoxWithDotProps = Omit<ComboBoxType, "options" | "label">;
 

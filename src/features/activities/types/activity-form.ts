@@ -1,6 +1,6 @@
 import type { Option } from "@/types/core";
 
-export type CreateForm = {
+export type ActivityFormValues = {
   category_id: Option | null;
   display_name: string;
   exp_time_hours: number;

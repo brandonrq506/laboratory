@@ -1,5 +1,7 @@
-import type { UserPreference } from "../types/user-preference";
-import type { UserPreferenceKeys } from "../types/user-preference-keys";
+import type {
+  UserPreference,
+  UserPreferenceKeys,
+} from "../types/user-preference";
 
 export function matchUserPreference(
   userPreferences: UserPreference[],

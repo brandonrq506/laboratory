@@ -1,9 +1,9 @@
 import { useNavigateBack } from "@/hooks";
 import { useUpdateTask } from "../api/tanstack/use-update-task";
 
-import type { CompletedTaskAPI } from "../types/completed-task";
+import type { CompletedTaskAPI } from "../types/task";
 import { CompletedTaskForm } from "./completed-task-form";
-import type { CompletedTaskFormType } from "../types/completed-task-form-type";
+import type { CompletedTaskFormType } from "../types/task-form";
 import type { NavigateOptions } from "@tanstack/react-router";
 
 type Props = {

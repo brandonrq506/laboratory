@@ -1,7 +1,9 @@
 /* eslint-disable no-magic-numbers */
-import type { InProgressTaskAPI } from "../types/in-progress-task";
-import type { ScheduledTaskAPI } from "../types/scheduled-task";
-import type { ScheduledTaskWithEST } from "../types/scheduled-task-with-est";
+import type {
+  InProgressTaskAPI,
+  ScheduledTaskAPI,
+  ScheduledTaskWithEST,
+} from "../types/task";
 import { floorMilliseconds } from "@/utils";
 
 /**

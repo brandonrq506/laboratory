@@ -1,5 +1,5 @@
 import { Dot } from "@/components/core";
-import type { InProgressTaskAPI } from "@/features/tasks/types/in-progress-task";
+import type { InProgressTaskAPI } from "@/features/tasks/types/task";
 import { Link } from "@tanstack/react-router";
 import { RunningTimerButton } from "./running-timer-button";
 import { TimerTime } from "./timer-time";

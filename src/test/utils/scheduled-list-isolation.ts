@@ -6,7 +6,7 @@ import {
 } from "@/features/tasks/api/queries";
 import { SCHEDULED_LIST_DATE } from "@/test/store/tasks";
 
-import type { ScheduledListQueryOptions } from "@/features/tasks/types/scheduled-list-query-options";
+import type { ScheduledListQueryOptions } from "@/features/tasks/types/scheduled-list";
 
 // Fixed past timestamp: any write to the bystander cache replaces it with Date.now().
 const BYSTANDER_SEEDED_AT = new Date("2026-01-01T00:00:00.000Z").getTime();

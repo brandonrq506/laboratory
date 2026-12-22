@@ -1,9 +1,10 @@
 import { roundToNearestMinutes } from "date-fns";
 
-import type { CompletedTaskAPI } from "../types/completed-task";
-import type { InProgressTaskAPI } from "../types/in-progress-task";
-
-import { TASK_STATUS } from "@/features/tasks/types/task-status";
+import {
+  type CompletedTaskAPI,
+  type InProgressTaskAPI,
+  TASK_STATUS,
+} from "../types/task";
 
 interface Props {
   task: InProgressTaskAPI;

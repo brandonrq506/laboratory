@@ -8,7 +8,7 @@ import { IdleTimerButton } from "./idle-timer-button";
 import type { Option } from "@/types/core";
 import { floorMilliseconds } from "@/utils";
 
-import { TASK_STATUS } from "@/features/tasks/types/task-status";
+import { TASK_STATUS } from "@/features/tasks/types/task";
 
 type FormValues = {
   activity_id: Option | null;

@@ -4,11 +4,15 @@ import userEvent from "@testing-library/user-event";
 
 import type * as TanStackReactRouter from "@tanstack/react-router";
 import {
+  INSERT_MODE,
+  type ScheduledTaskAPI,
+  TASK_STATUS,
+} from "@/features/tasks/types/task";
+import {
   routineApplication,
   scheduledTasks,
   withApplication,
 } from "@/test/store/tasks";
-import type { ScheduledTaskAPI } from "@/features/tasks/types/scheduled-task";
 import { ScheduledTaskList } from "../scheduled-task-list";
 import { activities } from "@/test/store/activities";
 
@@ -18,9 +22,6 @@ import { server } from "@/test/server";
 
 import { addSeconds } from "date-fns";
 import { formatDatetimeTo12hTime } from "@/utils";
-
-import { INSERT_MODE } from "@/features/tasks/types/insert-mode";
-import { TASK_STATUS } from "@/features/tasks/types/task-status";
 
 vi.mock("@tanstack/react-router", async (importOriginal) => ({
   ...(await importOriginal<typeof TanStackReactRouter>()),

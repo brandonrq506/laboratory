@@ -8,10 +8,10 @@ import { getTasks } from "./axios/get-tasks";
 import type {
   DateFilterOperators,
   ExactFilterOperators,
-} from "@/types/core/filters";
-import type { SortParams } from "@/types/core";
+  SortParams,
+} from "@/types/core";
 
-import { TASK_STATUS, type TaskStatus } from "../types/task-status";
+import { TASK_STATUS, type TaskStatus } from "../types/task";
 
 type TaskApiFilters<S extends TaskStatus> = {
   status: { eq: S };

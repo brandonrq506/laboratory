@@ -1,5 +1,5 @@
 import { VARIANT_HASH_OFFSET, VARIANT_HASH_PRIME } from "../constants/variants";
-import type { Variants } from "../types/variants";
+import type { Variants } from "../types/phrase";
 
 /** FNV-1a: spreads similar seeds (consecutive dates, counts) across variants. */
 const hashSeed = (seed: string) =>

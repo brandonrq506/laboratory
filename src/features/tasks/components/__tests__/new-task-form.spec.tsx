@@ -1,12 +1,12 @@
 import { render, screen, waitFor } from "@/test/test-utils";
 import userEvent from "@testing-library/user-event";
 
-import type { NewTaskForm as FormType } from "../../types/new-task-form";
+import type { NewTaskForm as FormType } from "../../types/task-form";
 import { NewTaskForm } from "../new-task-form";
 
 import { activities } from "@/test/store/activities";
 
-import { TASK_STATUS } from "@/features/tasks/types/task-status";
+import { TASK_STATUS } from "@/features/tasks/types/task";
 
 describe("NewTaskForm", () => {
   const date = new Date(2026, 9, 19);

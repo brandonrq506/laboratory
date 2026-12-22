@@ -1,6 +1,8 @@
 import { ACTIVITIES_ENDPOINT, apiV1 } from "@/libs/axios";
-import type { ActivityPatchPayload } from "../../types/activity-patch-payload";
-import type { ActivityWithCategory } from "../../types/activity-with-category";
+import type {
+  ActivityPatchPayload,
+  ActivityWithCategory,
+} from "../../types/activity";
 
 type Props = {
   activity: ActivityPatchPayload;

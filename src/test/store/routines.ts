@@ -1,10 +1,11 @@
 /* eslint-disable max-lines */
-import type { RoutineNestableCandidate } from "@/features/routines/types/routine-nestable-candidates";
-import type { RoutineWithItems } from "@/features/routines/types/routine-with-items";
+import {
+  ROUTINE_ITEM_TYPE,
+  type RoutineNestableCandidate,
+  type RoutineWithItems,
+} from "@/features/routines/types/routine";
 
-import { ROUTINE_ITEM_TYPE } from "@/features/routines/types/routine-item";
-
-import { COLOR_NAME } from "@/features/colors/types/colors";
+import { COLOR_NAME } from "@/features/colors/types/color";
 
 export const routines: RoutineWithItems[] = [
   {

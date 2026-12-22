@@ -14,10 +14,11 @@ import { apiRoutes } from "@/test/handlers/api-routes";
 import { server } from "@/test/server";
 
 import type * as TanStackReactRouter from "@tanstack/react-router";
-import type { ScheduledRenderItem } from "../../types/scheduled-grouped-card";
-import type { ScheduledTaskWithEST } from "../../types/scheduled-task-with-est";
-
-import { CARD_TYPE } from "../../types/card-types";
+import {
+  CARD_TYPE,
+  type ScheduledRenderItem,
+} from "../../types/scheduled-list";
+import type { ScheduledTaskWithEST } from "../../types/task";
 
 vi.mock("@tanstack/react-router", async (importOriginal) => ({
   ...(await importOriginal<typeof TanStackReactRouter>()),

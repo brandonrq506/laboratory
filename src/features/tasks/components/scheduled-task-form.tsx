@@ -3,8 +3,8 @@ import { useForm } from "react-hook-form";
 import { Badge, Button, DurationLabel } from "@/components/core";
 import { DateInput, TextArea } from "@/components/form";
 import { HeadingLarge } from "@/components/layout";
-import type { ScheduleForm } from "../types/schedule-form";
-import type { ScheduledTaskAPI } from "../types/scheduled-task";
+import type { ScheduleForm } from "../types/task-form";
+import type { ScheduledTaskAPI } from "../types/task";
 
 import { getToday } from "@/utils";
 

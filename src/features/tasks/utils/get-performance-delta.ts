@@ -2,7 +2,7 @@ import {
   PERFORMANCE_TIER,
   type PerformanceTier,
 } from "../types/performance-tier";
-import type { ActivityWithCategory } from "@/features/activities/types/activity-with-category";
+import type { ActivityWithCategory } from "@/features/activities/types/activity";
 import { secondsInMinute } from "date-fns/constants";
 
 interface Props {

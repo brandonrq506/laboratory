@@ -1,10 +1,7 @@
 import { ROUTINES_ENDPOINT } from "@/libs/axios";
 import { queryOptions } from "@tanstack/react-query";
 
-import type {
-  DateFilterOperators,
-  StringFilterOperators,
-} from "@/types/core/filters";
+import type { DateFilterOperators, StringFilterOperators } from "@/types/core";
 import { getNestableCandidateRoutines } from "./axios/get-nestable-candidate-routines";
 import { getRoutine } from "./axios/get-routine";
 import { getRoutines } from "./axios/get-routines";

@@ -10,7 +10,7 @@ import {
   futureTasksQueryOptions,
   timerScheduledTasksQueryOptions,
 } from "../../queries";
-import { INSERT_MODE } from "@/features/tasks/types/insert-mode";
+import { INSERT_MODE } from "@/features/tasks/types/task";
 import { activities } from "@/test/store/activities";
 import { apiRoutes } from "@/test/handlers/api-routes";
 import { server } from "@/test/server";

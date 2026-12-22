@@ -16,7 +16,7 @@ import { server } from "@/test/server";
 import { formatDatetimeTo12hTime } from "@/utils";
 
 import type * as TanStackReactRouter from "@tanstack/react-router";
-import type { ScheduledTaskAPI } from "@/features/tasks/types/scheduled-task";
+import type { ScheduledTaskAPI } from "@/features/tasks/types/task";
 
 vi.mock("@tanstack/react-router", async (importOriginal) => ({
   ...(await importOriginal<typeof TanStackReactRouter>()),

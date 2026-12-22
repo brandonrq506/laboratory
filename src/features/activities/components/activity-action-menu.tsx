@@ -6,7 +6,7 @@ import { DELETE, UPDATE } from "@/constants/actions";
 import { ACTIVITY } from "@/constants/entities";
 import { Link } from "@tanstack/react-router";
 
-import type { ActivityWithCategory } from "../types/activity-with-category";
+import type { ActivityWithCategory } from "../types/activity";
 
 type Props = {
   activity: ActivityWithCategory;

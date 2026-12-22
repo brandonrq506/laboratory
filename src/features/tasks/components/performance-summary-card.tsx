@@ -1,4 +1,4 @@
-import type { CompletedTaskAPI } from "@/features/tasks/types/completed-task";
+import type { CompletedTaskAPI } from "@/features/tasks/types/task";
 
 import { Card } from "@/components/layout/card";
 import { PerformanceDelta } from "./performance-delta";

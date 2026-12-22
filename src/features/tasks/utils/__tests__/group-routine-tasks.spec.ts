@@ -2,14 +2,15 @@
 import type {
   ScheduledGroupedItem,
   WrappedRoutineCard,
-} from "@/features/tasks/types/scheduled-grouped-card";
-import type { ScheduledTaskAPI } from "@/features/tasks/types/scheduled-task";
+} from "@/features/tasks/types/scheduled-list";
+import {
+  type ScheduledTaskAPI,
+  TASK_STATUS,
+} from "@/features/tasks/types/task";
 
 import { groupRoutineTasks } from "../group-routine-tasks";
 
-import { TASK_STATUS } from "@/features/tasks/types/task-status";
-
-import { COLOR_NAME } from "@/features/colors/types/colors";
+import { COLOR_NAME } from "@/features/colors/types/color";
 
 type MakeArgs = {
   id: number;

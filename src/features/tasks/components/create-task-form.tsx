@@ -1,11 +1,11 @@
 import { useCreateTask } from "../api/tanstack/use-create-task";
 
-import type { NewTaskForm as FormType } from "../types/new-task-form";
+import type { NewTaskForm as FormType } from "../types/task-form";
 import { NewTaskForm } from "./new-task-form";
 
 import { parse, startOfToday } from "date-fns";
 
-import { TASK_STATUS } from "@/features/tasks/types/task-status";
+import { TASK_STATUS } from "@/features/tasks/types/task";
 
 type CreateTaskFormProps = {
   date: string;

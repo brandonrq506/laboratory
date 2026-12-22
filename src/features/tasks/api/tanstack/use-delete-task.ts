@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import type { BaseTaskAPI } from "../../types/base-task";
+import type { BaseTaskAPI } from "../../types/task";
 import { deleteTask } from "../axios/delete-task";
 import { removeById } from "@/utils/array";
 import { snapshotQueries } from "@/utils/tanstack/helpers";

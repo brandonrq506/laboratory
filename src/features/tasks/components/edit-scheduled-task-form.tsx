@@ -7,8 +7,8 @@ import { ScheduledTaskForm } from "./scheduled-task-form";
 import { localDateToUtc, utcToLocalDate } from "@/utils";
 
 import type { DirtyFields } from "@/types/core";
-import type { ScheduleForm } from "../types/schedule-form";
-import type { ScheduledTaskAPI } from "../types/scheduled-task";
+import type { ScheduleForm } from "../types/task-form";
+import type { ScheduledTaskAPI } from "../types/task";
 
 interface Props {
   task: ScheduledTaskAPI;

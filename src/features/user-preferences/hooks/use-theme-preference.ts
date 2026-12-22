@@ -1,5 +1,5 @@
 import { parseThemePreference, resolveTheme } from "../utils/theme";
-import { USER_PREFERENCE_KEY } from "../types/user-preference-keys";
+import { USER_PREFERENCE_KEY } from "../types/user-preference";
 import { useQuery } from "@tanstack/react-query";
 import { useSystemPrefersDark } from "./use-system-prefers-dark";
 import { userPreferencesOptions } from "../api/queries";

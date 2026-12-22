@@ -1,12 +1,12 @@
-import { CARD_TYPE } from "@/features/tasks/types/card-types";
+import {
+  CARD_TYPE,
+  type ExpandedGroupMap,
+  type ScheduledGroupedItem,
+  type ScheduledRenderItem,
+  type SortableId,
+} from "@/features/tasks/types/scheduled-list";
 
-import type {
-  ScheduledGroupedItem,
-  ScheduledRenderItem,
-} from "@/features/tasks/types/scheduled-grouped-card";
-import type { ExpandedGroupMap } from "@/features/tasks/types/expanded-group-map";
-import type { ScheduledTaskAPI } from "@/features/tasks/types/scheduled-task";
-import type { SortableId } from "@/features/tasks/types/sortable-task-list";
+import type { ScheduledTaskAPI } from "@/features/tasks/types/task";
 
 /**
  * Flatten grouped items into render rows. A wrap is `expanded` when the user

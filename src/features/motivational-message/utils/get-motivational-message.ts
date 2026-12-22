@@ -5,7 +5,7 @@ import {
   NIGHT_PHRASES,
   PACE_TREND_PHRASES,
 } from "../constants/phrases";
-import type { CompletedTaskAPI } from "@/features/tasks/types/completed-task";
+import type { CompletedTaskAPI } from "@/features/tasks/types/task";
 import { DAY_PHASE } from "../types/day-phase";
 import { MILESTONE_STEP } from "../constants/motivational-message";
 import { PACE_TREND } from "../types/pace-trend";

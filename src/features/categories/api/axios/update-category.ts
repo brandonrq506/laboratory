@@ -1,6 +1,5 @@
 import { CATEGORIES_ENDPOINT, apiV1 } from "@/libs/axios";
-import type { CategoryModel } from "../../types/category-model";
-import type { CategoryPatchPayload } from "../../types/category-patch-payload";
+import type { CategoryModel, CategoryPatchPayload } from "../../types/category";
 
 type Props = {
   category: CategoryPatchPayload;

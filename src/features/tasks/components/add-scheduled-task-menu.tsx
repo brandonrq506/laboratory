@@ -10,13 +10,13 @@ import { PlusIcon } from "@heroicons/react/24/solid";
 import { activityListQueryOptions } from "@/features/activities/api/queries";
 import { routineVisibleListQueryOptions } from "@/features/routines/api/queries";
 
-import type { InsertMode } from "@/features/tasks/types/insert-mode";
+import type { InsertMode } from "@/features/tasks/types/task";
 
 import { ADD } from "@/constants/actions";
 import { TASKS } from "@/constants/entities";
 import clsx from "clsx";
 
-import { COLOR_NAME } from "@/features/colors/types/colors";
+import { COLOR_NAME } from "@/features/colors/types/color";
 
 type Props = {
   insertMode: InsertMode;

@@ -4,7 +4,10 @@ import { Suspense } from "react";
 import userEvent from "@testing-library/user-event";
 
 import type * as TanStackReactRouter from "@tanstack/react-router";
-import type { InProgressTaskAPI } from "@/features/tasks/types/in-progress-task";
+import {
+  type InProgressTaskAPI,
+  TASK_STATUS,
+} from "@/features/tasks/types/task";
 import { TimerPanel } from "../timer-panel";
 import type { UserPreference } from "@/features/user-preferences/types/user-preference";
 import { activities } from "@/test/store/activities";
@@ -14,8 +17,6 @@ import { userPreferences } from "@/test/store/user-preferences";
 import { HttpResponse, http } from "msw";
 import { apiRoutes } from "@/test/handlers/api-routes";
 import { server } from "@/test/server";
-
-import { TASK_STATUS } from "@/features/tasks/types/task-status";
 
 vi.mock("@tanstack/react-router", async (importOriginal) => ({
   ...(await importOriginal<typeof TanStackReactRouter>()),

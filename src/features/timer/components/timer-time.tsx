@@ -5,7 +5,7 @@ import { Stopwatch } from "./stopwatch";
 import { Timer } from "./timer";
 import { TimerTimeTab } from "./timer-time-tab";
 
-import { USER_PREFERENCE_KEY } from "@/features/user-preferences/types/user-preference-keys";
+import { USER_PREFERENCE_KEY } from "@/features/user-preferences/types/user-preference";
 
 interface Props {
   start_time: string;

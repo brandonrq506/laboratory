@@ -4,7 +4,7 @@ import { useUserPreference } from "../hooks";
 import { ArrowLeftIcon, ArrowRightIcon } from "@heroicons/react/24/outline";
 import { IconButton } from "@/components/core/button/icon-button";
 
-import { USER_PREFERENCE_KEY } from "@/features/user-preferences/types/user-preference-keys";
+import { USER_PREFERENCE_KEY } from "@/features/user-preferences/types/user-preference";
 
 export const DesktopSidebarToggle = () => {
   const sidebar_open = useUserPreference(USER_PREFERENCE_KEY.SIDEBAR_OPEN);

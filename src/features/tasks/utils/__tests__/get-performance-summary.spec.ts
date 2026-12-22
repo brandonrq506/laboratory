@@ -1,4 +1,4 @@
-import type { CompletedTaskAPI } from "@/features/tasks/types/completed-task";
+import type { CompletedTaskAPI } from "@/features/tasks/types/task";
 
 import { PERFORMANCE_TIER } from "../../types/performance-tier";
 import { completedTasks } from "@/test/store/tasks";

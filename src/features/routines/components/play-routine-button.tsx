@@ -6,7 +6,7 @@ import { PlayIcon } from "@heroicons/react/24/solid";
 import { ROUTINE } from "@/constants/entities";
 import { UPLOAD } from "@/constants/actions";
 
-import { INSERT_MODE } from "@/features/tasks/types/insert-mode";
+import { INSERT_MODE } from "@/features/tasks/types/task";
 
 const BTN_TEXT = `${UPLOAD} ${ROUTINE}`;
 

@@ -1,4 +1,4 @@
-import { CARD_TYPE, type CardType } from "../types/card-types";
+import { CARD_TYPE, type CardType } from "../types/scheduled-list";
 
 /** Expanded children sit indented under their wrap: in the list and while dragged. */
 export const CARD_INDENT_CLASS = {

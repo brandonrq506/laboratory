@@ -1,10 +1,9 @@
 import { TimerRoutineGroupContent } from "@/features/routines/components";
 import { TimerScheduledTaskContent } from "./timer-scheduled-task-content";
 
-import { CARD_TYPE } from "../types/card-types";
+import { CARD_TYPE, type ScheduledRenderItem } from "../types/scheduled-list";
 
-import type { ScheduledRenderItem } from "../types/scheduled-grouped-card";
-import type { ScheduledTaskWithEST } from "../types/scheduled-task-with-est";
+import type { ScheduledTaskWithEST } from "../types/task";
 
 interface Props {
   item: ScheduledRenderItem<ScheduledTaskWithEST>;

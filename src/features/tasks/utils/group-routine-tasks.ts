@@ -1,11 +1,11 @@
-import type {
-  PlainScheduledCard,
-  ScheduledGroupedItem,
-  WrappedRoutineCard,
-} from "@/features/tasks/types/scheduled-grouped-card";
-import type { ScheduledTaskAPI } from "@/features/tasks/types/scheduled-task";
+import {
+  CARD_TYPE,
+  type PlainScheduledCard,
+  type ScheduledGroupedItem,
+  type WrappedRoutineCard,
+} from "@/features/tasks/types/scheduled-list";
+import type { ScheduledTaskAPI } from "@/features/tasks/types/task";
 
-import { CARD_TYPE } from "@/features/tasks/types/card-types";
 import { wrapSortableId } from "@/features/routines/utils/wrap-sortable-id";
 
 /**

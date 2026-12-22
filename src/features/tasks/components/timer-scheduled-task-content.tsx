@@ -3,7 +3,7 @@ import { Fragment } from "react/jsx-runtime";
 import { Link } from "@tanstack/react-router";
 import { QuickDeleteTask } from "./quick-delete-task";
 import { ScheduledTaskActionBtn } from "./scheduled-task-action-btn";
-import type { ScheduledTaskWithEST } from "../types/scheduled-task-with-est";
+import type { ScheduledTaskWithEST } from "../types/task";
 import { TaskNotePreview } from "./task-note-preview";
 
 import { getColorByName } from "@/features/colors/utils/get-color-by-name";

@@ -1,10 +1,11 @@
 import {
+  USER_PREFERENCE_KEY,
+  type UserPreference,
+} from "../../types/user-preference";
+import {
   getPreferencesFromLocalStorage,
   savePreferencesToLocalStorage,
 } from "../local-storage";
-import type { UserPreference } from "../../types/user-preference";
-
-import { USER_PREFERENCE_KEY } from "@/features/user-preferences/types/user-preference-keys";
 
 describe("userPreferences localStorage utils", () => {
   // implementation constant

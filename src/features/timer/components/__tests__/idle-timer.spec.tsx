@@ -10,7 +10,7 @@ import { apiRoutes } from "@/test/handlers/api-routes";
 import { createDeferred } from "@/test/utils/create-deferred";
 import { server } from "@/test/server";
 
-import { TASK_STATUS } from "@/features/tasks/types/task-status";
+import { TASK_STATUS } from "@/features/tasks/types/task";
 
 describe("IdleTimer", () => {
   it("should be focused on the activity input when the component is mounted", async () => {

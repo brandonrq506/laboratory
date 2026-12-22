@@ -6,7 +6,7 @@ import { TaskNotePreview } from "./task-note-preview";
 
 import { getColorByName } from "@/features/colors/utils/get-color-by-name";
 
-import type { ScheduledTaskAPI } from "../types/scheduled-task";
+import type { ScheduledTaskAPI } from "../types/task";
 
 const routeApi = getRouteApi("/__protected/scheduled");
 

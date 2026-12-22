@@ -11,6 +11,7 @@ Laboratory is a personal productivity app. This repo is its frontend; the Rails 
 
 - `.tsx` files hold components and their prop types. Other types and helper functions go in `.ts` files.
 - Code used by one feature goes in `src/features/[feature]`, with types in `types/` and helpers in `utils/`. Shared code goes in `src/types` and `src/utils`.
+- Group types that change together. `types/[entity].ts` holds everything about one entity: its constants, what the API returns and what it accepts. Form values go in `types/[entity]-form.ts`. Any other type that only one file uses lives in that file.
 - Before adding a file, open its closest existing equivalent and mirror its structure.
 
 ## Code style

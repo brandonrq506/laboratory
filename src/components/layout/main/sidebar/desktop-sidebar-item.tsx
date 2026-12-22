@@ -5,7 +5,7 @@ import clsx from "clsx";
 
 import type { SidebarLink } from "./links";
 
-import { USER_PREFERENCE_KEY } from "@/features/user-preferences/types/user-preference-keys";
+import { USER_PREFERENCE_KEY } from "@/features/user-preferences/types/user-preference";
 
 type SidebarItemProps = SidebarLink & {
   onClose: () => void;

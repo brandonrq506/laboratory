@@ -28,7 +28,7 @@ import {
 import { RoutineItemContent } from "./routine-item-content";
 import { SortableItemCard } from "@/components/core";
 
-import type { RoutineItemWithExpectedStartTime } from "../types/routine-with-expected-time";
+import type { RoutineItemWithExpectedStartTime } from "../types/routine";
 
 type Props = {
   routineId: number;
