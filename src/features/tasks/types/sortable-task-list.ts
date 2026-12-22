@@ -1,6 +1,6 @@
-import type { UniqueIdentifier } from "@dnd-kit/core";
+import type { WrapCardSortableId } from "@/types/routines";
 
-export type SortableId = UniqueIdentifier;
+export type SortableId = number | WrapCardSortableId;
 
 export interface SortableListItem {
   id: string | number;

@@ -57,12 +57,7 @@ export const useScheduledMutationOps = ({ source, groupedItems }: Args) => {
       });
       return;
     }
-    const plan = planSingleMove(
-      rawItems,
-      groupedItems,
-      activeId as number,
-      prevItemId,
-    );
+    const plan = planSingleMove(rawItems, groupedItems, activeId, prevItemId);
     if (!plan) return;
     await runOptimistic(setTempItems, plan.nextRaw, moveTask, {
       taskId: plan.taskId,

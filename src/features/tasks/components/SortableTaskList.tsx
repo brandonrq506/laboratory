@@ -68,13 +68,13 @@ export const SortableTaskList = <T extends SortableListItem>({
   );
 
   const handleDragStart = (event: DragStartEvent) => {
-    setActiveId(event.active.id as T["id"]);
-    onDragStart(event.active.id as T["id"]);
+    setActiveId(event.active.id);
+    onDragStart(event.active.id);
   };
 
   const handleDragCancel = (event: DragCancelEvent) => {
     setActiveId(null);
-    onDragCancel(event.active.id as T["id"]);
+    onDragCancel(event.active.id);
   };
 
   const handleDragEnd = (event: DragEndEvent) => {
@@ -82,11 +82,11 @@ export const SortableTaskList = <T extends SortableListItem>({
     const { active, over } = event;
 
     if (!over) {
-      onDragCancel(active.id as T["id"]);
+      onDragCancel(active.id);
       return;
     }
     if (active.id === over.id) {
-      onDragCancel(active.id as T["id"]);
+      onDragCancel(active.id);
       return;
     }
 
@@ -94,7 +94,7 @@ export const SortableTaskList = <T extends SortableListItem>({
     const newIndex = items.findIndex((item) => item.id === over.id);
 
     if (oldIndex === -1 || newIndex === -1) {
-      onDragCancel(active.id as T["id"]);
+      onDragCancel(active.id);
       return;
     }
 
@@ -104,7 +104,7 @@ export const SortableTaskList = <T extends SortableListItem>({
     const nextItemId = newItems[newIndex + 1]?.id ?? null;
 
     onDragEnd({
-      itemId: active.id as T["id"],
+      itemId: active.id,
       prevItemId,
       nextItemId,
       items: newItems,
