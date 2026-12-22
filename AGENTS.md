@@ -1,103 +1,41 @@
 # AGENTS.md
 
-- In all interactions and commit messages, be extremely concise and sacrifice grammar for the sake of concision.
+Laboratory is a personal productivity app. This repo is its frontend; the Rails API it calls is the sibling repo `../laboratory-api`.
 
-## Project overview
+## Read first
 
-This is a **Vite + React + TypeScript + TailwindCSS + Tanstack** personal project. The application is a productivity tool featuring activity/task management, timers, routines, categories.
+- **Naming** a type, util, constant or test: `GLOSSARY.md`. Use its terms over the ones it lists under _Avoid_.
+- **Typing an API request or response**: the matching serializer, controller and model in `../laboratory-api/app`. Response types and MSW mocks here are handwritten, so they can be wrong.
 
-**Technology Stack:**
+## Where code goes
 
-It is critial that you leverage the latest and greatest of the current libraries.
-If you need to validate versions or commands, check the `package.json` file..
+- `.tsx` files hold components and their prop types. Other types and helper functions go in `.ts` files.
+- Code used by one feature goes in `src/features/[feature]`, with types in `types/` and helpers in `utils/`. Shared code goes in `src/types` and `src/utils`.
+- Before adding a file, open its closest existing equivalent and mirror its structure.
 
-## Domain language
+## Code style
 
-Domain terms live in `GLOSSARY.md`. Read it before naming types, utils, constants or tests, and use its terms over the ones it lists under _Avoid_.
+- Ask before adding a `useEffect`, and say which alternatives from React's "You Might Not Need an Effect" you ruled out.
+- Ask before using `any`, and say which alternatives you ruled out.
+- Use `interface` by default, and `type` for unions and computed types.
+- Let TypeScript infer types where it can, and build on a library's own types when wrapping it.
+- Use `date-fns` for date and time logic.
+- Put a blank line between the distinct blocks of a function: guards, setup, each rule, the result.
 
-## Project Architecture & Layout
+## Tests
 
-### Core Structure
+- Specs go in a `__tests__` folder beside the code they test.
+- Import `render` and `screen` from `@/test/test-utils`, which adds the app's providers.
+- Mock the API with MSW: default handlers in `src/test/handlers`, URLs from its `api-routes.ts`, and `server.use` for one spec's special case.
+- Reuse the data in `src/test/store` and the helpers in `src/test/utils` before writing new ones.
 
-```
-src/
-├── components/            # Reusable UI components
-│   ├── core/              # Basic UI (Button, Modal, Toggle, etc.)
-│   ├── form/              # Form components (TextInput, ComboBox, etc.)
-│   └── layout/            # Layout components (Card, Headers, etc.)
-├── constants/             # Application-wide constants
-├── features/              # Feature-based organization
-│   ├── activities/        # Activity management
-│   ├── auth/              # Authentication management
-│   ├── categories/        # Category management
-│   ├── motivationalMessage/ # Motivational Message on Today's summary
-│   ├── routines/          # Routine management
-│   ├── tasks/             # Task management
-│   ├── timer/             # Timer functionality
-│   └── userPreferences/   # Settings management
-├── routes/                # TanStack Router route definitions
-├── libs/                  # External lib configurations
-│   ├── axios.ts           # API client with interceptors
-│   └── tanstack.ts        # Query client setup
-├── test/                  # Testing infrastructure
-│   ├── handlers/          # MSW API mocks by feature
-│   ├── store/             # Test data by feature
-│   └── test-utils.ts      # Custom RTL render
-├── utils/                 # Utility functions
-```
+## Verification
 
-## Plan guidelines
+1. After each step, run `npm run check:changed`. It checks types, then lints uncommitted files and runs the tests they affect.
+2. When the whole change is done, review the full diff as a refactoring pass. Then use `/code-review` and `/simplify`.
+3. Finish with one passing run of `npm run linters`. It covers the whole project and also fixes formatting and lint in place.
 
-- Once there is no ambiguity in the requirements, breakn down into multiple logical and sensible stages, unless the task is simple enough to be done in one stage.
-- Stages should allow for incremental progress and testing, and should be as independent as possible from each other.
-- Add a list of verifications to be done at the end of each stage, to ensure that the implementation is correct and meets the requirements before moving on to the next stage.
+## Pull requests
 
-## Code style guidelines
-
-### General coding guidelines
-
-- Promote DRY code.
-- Promote Single Responsibility Principle design.
-- Promote the use of Single Source of Truth for data, types, constants.
-- Separate semantically different blocks inside a function (guards, setup, each rule, the result) with a blank line.
-- Do not use magic numbers or strings.
-- Component files .tsx should only contain the component code.
-- Do not declare utils functions or types in .tsx files.
-- Specify utils in the `utils` directory next to your component / feature.
-- Common utils / types must be declared in the `utils` or `types` directory within `src/`.
-- Date / time functionality should rely / use the `date-fns` library when possible.
-- Never use interpolation in className. Use `clsx` library instead.
-- Use `useMemo` and `useCallback` to optimize performance when necessary.
-- Ask permission before using `useEffect` in a component. First check `You Might Not Need an Effect` knowledge.
-- Follow the structure of the project when creating new files / folders.
-- Make smart choices that enhance and supports code readability and maintainability.
-- When creating types for something related to a library, consider extending / using the library own types.
-
-### Typescript
-
-- TypeScript strict mode
-- Create types in the src/features/[feature]/types directory.
-- General types can be created in the src/types directory.
-- Rely on TypeScript to infer types when possible.
-- Use `interface` by default and `type` for unions or more complex types.
-- Never use `any` type. If you need to use it, ask for permission and justify why it's necessary, but look for alternatives first.
-
-## Planning instructions
-
-- First make sure you understand the request. Explore the codebase as necessary.
-- Find relevant files by searching for keywords in the codebase / using project structure.
-- Create a plan for implementation, outlining the steps needed to complete the request in a To-Do list format.
-- Break each item in the To-Do list into actionable, manageable clear tasks (when applicable).
-- In all interactions and commit messages, be extremely concise and sacrifice grammar for the sake of concision.
-
-## Verification instructions
-
-- Make sure you run `npm run linters` to ensure code quality and correctness.
-- Review the diff changes, consider this a 'refactor' step in the implementation process.
-- Once you have finished the whole implementation, pass your changed files through the `qa.instructions.md` file for review.
-
-## PR instructions
-
-- Title format: [ISSUE_NUMBER] Short descriptive title. Fallback to [CODEX].
-- Descriptive title: Must convey that now something is different i.e. "Now only display active routines"
-- Body: Must use our `pull_request_template.md` template at the root of the repository.
+- Title: `[ISSUE_NUMBER] What is different now`, such as `[1731] Now only display active routines`. Without an issue, use `[CODEX]`.
+- Body: fill in `pull_request_template.md`.

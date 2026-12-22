@@ -13,6 +13,7 @@
     "serve-heroku": "npx serve -s dist -l $PORT",
     "lint": "eslint . --report-unused-disable-directives --max-warnings 0",
     "lint:fix": "eslint . --report-unused-disable-directives --max-warnings 0 --fix",
+    "lint:changed": "{ git diff -z --name-only --diff-filter=d HEAD -- '*.ts' '*.tsx'; git ls-files -z --others --exclude-standard -- '*.ts' '*.tsx'; } | xargs -0 -r eslint --report-unused-disable-directives --max-warnings 0 --no-warn-ignored",
     "prettier": "prettier --check \"src/**/*.{ts,tsx,html}\"",
     "prettier:fix": "prettier --write \"src/**/*.{ts,tsx,html}\"",
     "preview": "vite preview",
@@ -22,6 +23,7 @@
     "test:expert": "DEBUG_PRINT_LIMIT=10000 npm run test",
     "test:ui": "vitest --ui",
     "type-check": "tsc --noEmit",
+    "check:changed": "npm run type-check && npm run lint:changed && vitest run --changed",
     "linters": "npm run prettier:fix && npm run lint:fix && npm run type-check && npm run test:run"
   },
   "dependencies": {

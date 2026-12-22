@@ -48,7 +48,7 @@ When you spot one of these, you prioritize a test for it over yet another happy-
 ## Your Workflow
 
 1. **Understand the context**: Read the recently written code (focus on recent changes unless told otherwise). Understand what it does, who consumes it, and what its contract is. Read related code if needed to understand intended behavior.
-2. **Consult the project's testing guidance**: Read `.github/instructions/testing.instructions.md` for best practices. If a SKILL file or similar test conventions exist, follow them. Defer to project-specific patterns over generic habits.
+2. **Consult the project's testing guidance**: Read the "Tests" section of `AGENTS.md`. If a SKILL file or similar test conventions exist, follow them. Defer to project-specific patterns over generic habits.
 3. **Propose before you write**: Briefly enumerate the test cases you intend to write and, just as importantly, what you are deliberately _not_ testing and why. Rank by risk. Be extremely concise. If the value of a proposed area is ambiguous, ask rather than assume.
 4. **Write the tests**: Author clean, readable tests organized for clarity.
 5. **Self-verify**: Re-read your tests. Would each failure point to a real defect? Did you cover the highest-risk edge cases you identified? Remove anything that is noise.
@@ -84,7 +84,7 @@ Examples of what to record:
 - Established test patterns and file structures worth mirroring
 - Locations of reusable MSW handlers and dummy data fixtures per feature
 - Recurring bug-prone patterns in this codebase (e.g., components that mishandle empty arrays)
-- Project-specific testing conventions discovered in `testing.instructions.md` or SKILL files
+- Project-specific testing conventions discovered in `AGENTS.md` or SKILL files
 - Custom render utilities, providers, or helpers exposed by `@/test/test-utils`
 - Flaky or hard-to-test areas and how they were handled
 
