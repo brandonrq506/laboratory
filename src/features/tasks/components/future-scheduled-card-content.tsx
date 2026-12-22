@@ -3,10 +3,10 @@ import { FutureScheduledTaskContent } from "./future-scheduled-task-content";
 
 import { CARD_TYPE, type ScheduledRenderItem } from "../types/scheduled-list";
 
-import type { ScheduledTaskAPI } from "../types/task";
+import type { ScheduledTaskPreview } from "../types/task";
 
 interface Props {
-  item: ScheduledRenderItem<ScheduledTaskAPI>;
+  item: ScheduledRenderItem<ScheduledTaskPreview>;
   onToggleExpanded: (routineApplicationId: number) => void;
 }
 

@@ -47,7 +47,11 @@ export interface CompletedTaskAPI extends BaseTaskAPI {
 
 export type TaskAPI = ScheduledTaskAPI | InProgressTaskAPI | CompletedTaskAPI;
 
-export interface ScheduledTaskWithEST extends ScheduledTaskAPI {
+export interface ScheduledTaskPreview extends ScheduledTaskAPI {
+  expected_start_time?: Date;
+}
+
+export interface ScheduledTaskWithEST extends ScheduledTaskPreview {
   expected_start_time: Date;
 }
 

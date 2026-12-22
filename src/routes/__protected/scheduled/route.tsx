@@ -1,5 +1,8 @@
 import { Outlet, createFileRoute } from "@tanstack/react-router";
+import { useForm, useWatch } from "react-hook-form";
 
+import { TimeInput, wallClockTransform } from "@/components/form";
+import { Button } from "@/components/core";
 import { DateFilter } from "@/components/core/date";
 import { FutureScheduledTaskList } from "./-components/future-scheduled-task-list";
 import { HeadingLarge } from "@/components/layout";
@@ -33,6 +36,10 @@ export const Route = createFileRoute("/__protected/scheduled")({
 function RouteComponent() {
   const { date } = Route.useSearch();
   const scheduledAt = localDateToUtc(date);
+  const { control, resetField } = useForm({
+    defaultValues: { start_time: "" },
+  });
+  const startTime = useWatch({ control, name: "start_time" });
 
   return (
     <div>
@@ -47,8 +54,21 @@ function RouteComponent() {
         />
         <ScheduledTaskListActions scheduledAt={scheduledAt} />
       </div>
+      <div className="mb-3 flex items-end gap-2">
+        <TimeInput
+          control={control}
+          name="start_time"
+          label="Starting at"
+          transform={wallClockTransform}
+        />
+        {startTime && (
+          <Button type="button" onClick={() => resetField("start_time")}>
+            Clear
+          </Button>
+        )}
+      </div>
       {/* Remount per date: optimistic pin, drag and expansion state belong to one date; DateFilter stays mounted (unlike route remountDeps). */}
-      <FutureScheduledTaskList key={date} />
+      <FutureScheduledTaskList key={date} startTime={startTime} />
       <Outlet />
     </div>
   );
