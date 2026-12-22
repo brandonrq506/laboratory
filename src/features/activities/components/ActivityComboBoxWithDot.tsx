@@ -1,14 +1,15 @@
 import {
+  type FieldPathByValue,
   type FieldValues,
   type UseControllerProps,
   useController,
 } from "react-hook-form";
 import { useQuery } from "@tanstack/react-query";
 
+import type { EnhancedOption, Option } from "@/types/core";
 import type { ComboBoxType } from "@/components/form/ComboBox/types";
 import { ComboBoxWithRenderer } from "@/components/form";
 import { Dot } from "@/components/core";
-import type { EnhancedOption } from "@/types/core";
 import { activityListQueryOptions } from "../api/queries";
 import { getColorByName } from "@/features/colors/utils/getColorByName";
 
@@ -27,7 +28,8 @@ export const ActivityComboBoxWithDot = <T extends FieldValues>({
   showAsterisk,
   hideErrorMessage,
   ...controllerProps
-}: UseControllerProps<T> & ActivityComboBoxWithDotProps) => {
+}: UseControllerProps<T, FieldPathByValue<T, Option | null>> &
+  ActivityComboBoxWithDotProps) => {
   const { data } = useQuery(activityListQueryOptions());
   const {
     field: { onChange, onBlur, value, name, ref },

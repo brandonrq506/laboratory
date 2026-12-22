@@ -1,8 +1,13 @@
 import { useQuery } from "@tanstack/react-query";
 
-import type { FieldValues, UseControllerProps } from "react-hook-form";
+import type {
+  FieldPathByValue,
+  FieldValues,
+  UseControllerProps,
+} from "react-hook-form";
 import type { ComboBoxType } from "@/components/form/ComboBox/types";
 import { ControlComboBox } from "@/components/form";
+import type { Option } from "@/types/core";
 import { activityListQueryOptions } from "../api/queries";
 import { transformToOption } from "@/utils";
 
@@ -13,7 +18,8 @@ export const ActivityComboBox = <T extends FieldValues>({
   hideLabel,
   showAsterisk,
   ...controllerProps
-}: UseControllerProps<T> & ActivityComboBoxProps) => {
+}: UseControllerProps<T, FieldPathByValue<T, Option | null>> &
+  ActivityComboBoxProps) => {
   const { data } = useQuery(activityListQueryOptions());
 
   const options =
