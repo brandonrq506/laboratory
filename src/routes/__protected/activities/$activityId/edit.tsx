@@ -18,8 +18,8 @@ function RouteComponent() {
   const navigateBack = useNavigateBack({ fallback: "/activities" });
   const { data } = useSuspenseQuery(activityByIdQueryOptions(activityId));
 
-  const max_time = convertSecondsToHHandMM(data.max_seconds!);
-  const expected_time = convertSecondsToHHandMM(data.exp_seconds!);
+  const max_time = convertSecondsToHHandMM(data.max_seconds);
+  const expected_time = convertSecondsToHHandMM(data.exp_seconds);
 
   return (
     <Modal isOpen={true} onClose={() => navigateBack()}>
