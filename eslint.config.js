@@ -7,7 +7,6 @@ import eslintConfigPrettier from "eslint-config-prettier";
 import pluginReactHooks from "eslint-plugin-react-hooks";
 import { reactRefresh } from "eslint-plugin-react-refresh";
 import pluginRouter from "@tanstack/eslint-plugin-router";
-import { kebabCasePaths } from "./eslint-rules/kebab-case-paths.js";
 
 /** @type {import('eslint').Linter.Config[]} */
 export default [
@@ -104,12 +103,6 @@ export default [
       yoda: "error",
       ...pluginReactHooks.configs.recommended.rules,
     },
-  },
-  {
-    files: ["src/**/*.{ts,tsx}"],
-    ignores: ["src/routeTree.gen.ts"],
-    plugins: { local: { rules: { "kebab-case-paths": kebabCasePaths } } },
-    rules: { "local/kebab-case-paths": "error" },
   },
   {
     files: ["src/**/*.tsx"],
