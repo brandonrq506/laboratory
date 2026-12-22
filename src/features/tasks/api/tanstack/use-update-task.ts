@@ -1,8 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
+import type { BaseTaskAPI, TaskAPI } from "../../types/task";
 import { taskByIdQueryOptions, taskKeys } from "../queries";
-import type { BaseTaskAPI } from "../../types/base-task";
-import type { TaskAPI } from "../../types/task";
 import { snapshotQueries } from "@/utils/tanstack/helpers";
 import { updateTask } from "../axios/update-task";
 

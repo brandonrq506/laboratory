@@ -1,6 +1,6 @@
 import { Link, type LinkProps } from "@tanstack/react-router";
 import { Card } from "@/components/layout";
-import type { CompletedTaskAPI } from "../types/completed-task";
+import type { CompletedTaskAPI } from "../types/task";
 import { DeleteTask } from "./delete-task";
 import { Dot } from "@/components/core";
 import { TaskNotePreview } from "./task-note-preview";

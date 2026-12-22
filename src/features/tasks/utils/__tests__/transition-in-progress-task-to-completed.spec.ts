@@ -1,7 +1,7 @@
 import { inProgressTasks } from "@/test/store/tasks";
 import { transitionInProgressTaskToCompleted } from "../transition-in-progress-task-to-completed";
 
-import { TASK_STATUS } from "@/features/tasks/types/task-status";
+import { TASK_STATUS } from "@/features/tasks/types/task";
 
 describe("transitionInProgressTaskToCompleted", () => {
   it("preserves task identity and applies the completed state", () => {

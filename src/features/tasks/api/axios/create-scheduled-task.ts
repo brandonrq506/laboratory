@@ -1,8 +1,7 @@
+import type { InsertMode, ScheduledTaskAPI } from "../../types/task";
 import { TASKS_ENDPOINT, apiV1 } from "@/libs/axios";
-import type { ScheduledTaskAPI } from "../../types/scheduled-task";
 
-import type { ActivityWithCategory } from "@/features/activities/types/activity-with-category";
-import type { InsertMode } from "../../types/insert-mode";
+import type { ActivityWithCategory } from "@/features/activities/types/activity";
 
 type CreateScheduledTaskInput = {
   activity: ActivityWithCategory;

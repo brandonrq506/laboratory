@@ -1,9 +1,6 @@
 import { IconButton } from "@/components/core";
 
-import {
-  INSERT_MODE,
-  type InsertMode,
-} from "@/features/tasks/types/insert-mode";
+import { INSERT_MODE, type InsertMode } from "@/features/tasks/types/task";
 import { useState } from "react";
 
 import { BarsArrowDownIcon, BarsArrowUpIcon } from "@heroicons/react/24/solid";

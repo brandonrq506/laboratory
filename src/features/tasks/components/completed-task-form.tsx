@@ -4,8 +4,8 @@ import { TextArea, TimeInput, instantOnTransform } from "@/components/form";
 import { ActivityComboBox } from "@/features/activities/components";
 import { Button } from "@/components/core";
 import { CategoryBadge } from "@/features/categories/components";
-import type { CompletedTaskAPI } from "../types/completed-task";
-import type { CompletedTaskFormType } from "../types/completed-task-form-type";
+import type { CompletedTaskAPI } from "../types/task";
+import type { CompletedTaskFormType } from "../types/task-form";
 
 import { TASK } from "@/constants/entities";
 import { UPDATE } from "@/constants/actions";

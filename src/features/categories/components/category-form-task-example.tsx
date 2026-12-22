@@ -1,12 +1,12 @@
 import { type Control, useWatch } from "react-hook-form";
 
-import type { EditForm } from "../types/edit-form";
+import type { CategoryFormValues } from "../types/category-form";
 import { ExampleCompletedTask } from "@/features/tasks/components";
 
-import { TASK_STATUS } from "@/features/tasks/types/task-status";
+import { TASK_STATUS } from "@/features/tasks/types/task";
 
 type Props = {
-  control: Control<EditForm>;
+  control: Control<CategoryFormValues>;
 };
 
 export const CategoryFormTaskExample = ({ control }: Props) => {

@@ -1,6 +1,6 @@
 import { getColorByName } from "../get-color-by-name";
 
-import { COLOR_NAME } from "@/features/colors/types/colors";
+import { COLOR_NAME } from "@/features/colors/types/color";
 
 describe("getColorByName", () => {
   it("should return color object by name", () => {

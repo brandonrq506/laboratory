@@ -8,9 +8,11 @@ import {
 } from "@/features/routines/utils/wrap-sortable-id";
 import { arrayMoveSpan } from "@/features/tasks/utils/array-move-span";
 
-import type { ScheduledGroupedItem } from "@/features/tasks/types/scheduled-grouped-card";
-import type { ScheduledTaskAPI } from "@/features/tasks/types/scheduled-task";
-import type { SortableId } from "@/features/tasks/types/sortable-task-list";
+import type {
+  ScheduledGroupedItem,
+  SortableId,
+} from "@/features/tasks/types/scheduled-list";
+import type { ScheduledTaskAPI } from "@/features/tasks/types/task";
 
 export const sameOrder = (
   a: readonly ScheduledTaskAPI[],

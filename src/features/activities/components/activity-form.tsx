@@ -1,12 +1,12 @@
 import { FormProvider, useForm } from "react-hook-form";
 
 import { ActivityDurationFields } from "./activity-duration-fields";
+import type { ActivityFormValues } from "../types/activity-form";
 import { ActivityNameFields } from "./activity-name-fields";
 import { Button } from "@/components/core";
 import { CategorySelect } from "@/features/categories/components";
-import type { CreateForm } from "../types/create-form";
 
-const defaultActivity: CreateForm = {
+const defaultActivity: ActivityFormValues = {
   category_id: null,
   display_name: "",
   exp_time_hours: 0,
@@ -17,8 +17,8 @@ const defaultActivity: CreateForm = {
 };
 
 type Props = {
-  initialValues?: Partial<CreateForm>;
-  onSubmit: (data: CreateForm) => void;
+  initialValues?: Partial<ActivityFormValues>;
+  onSubmit: (data: ActivityFormValues) => void;
   submitButtonText: string;
 };
 
@@ -27,7 +27,7 @@ export const ActivityForm = ({
   onSubmit,
   submitButtonText,
 }: Props) => {
-  const methods = useForm<CreateForm>({
+  const methods = useForm<ActivityFormValues>({
     values: { ...defaultActivity, ...initialValues },
   });
   const {

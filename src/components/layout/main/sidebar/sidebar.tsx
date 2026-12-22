@@ -16,7 +16,7 @@ import { XMarkIcon } from "@heroicons/react/24/outline";
 import appLogo from "@/assets/app_logo.png";
 import clsx from "clsx";
 
-import { USER_PREFERENCE_KEY } from "@/features/user-preferences/types/user-preference-keys";
+import { USER_PREFERENCE_KEY } from "@/features/user-preferences/types/user-preference";
 
 type SidebarProps = {
   isOpen: boolean;

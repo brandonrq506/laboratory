@@ -3,7 +3,7 @@ import { useUserPreference } from "@/features/user-preferences/hooks";
 
 import type { PropsWithChildren } from "react";
 
-import { USER_PREFERENCE_KEY } from "@/features/user-preferences/types/user-preference-keys";
+import { USER_PREFERENCE_KEY } from "@/features/user-preferences/types/user-preference";
 
 export const TimerTimeTab = ({ children }: PropsWithChildren) => {
   const preference = useUserPreference(USER_PREFERENCE_KEY.SHOW_REMAINING_TIME);

@@ -1,5 +1,5 @@
 import { ROUTINES_ENDPOINT, apiV1 } from "@/libs/axios";
-import type { RoutineItem } from "../../types/routine-item";
+import type { RoutineItem } from "../../types/routine";
 
 interface Props {
   routine_id: number;

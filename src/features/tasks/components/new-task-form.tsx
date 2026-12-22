@@ -2,7 +2,7 @@ import { useForm } from "react-hook-form";
 
 import { TextArea, TimeInput, instantOnTransform } from "@/components/form";
 import { ActivityComboBox } from "@/features/activities/components";
-import type { NewTaskForm as FormType } from "../types/new-task-form";
+import type { NewTaskForm as FormType } from "../types/task-form";
 
 import { Button } from "@/components/core";
 import { CREATE } from "@/constants/actions";

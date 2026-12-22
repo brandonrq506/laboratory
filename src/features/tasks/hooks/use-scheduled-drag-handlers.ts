@@ -2,10 +2,10 @@ import { useState } from "react";
 
 import type {
   OnDragEndArgs,
+  ScheduledRenderItem,
   SortableId,
-} from "@/features/tasks/types/sortable-task-list";
-import type { ScheduledRenderItem } from "@/features/tasks/types/scheduled-grouped-card";
-import type { ScheduledTaskAPI } from "@/features/tasks/types/scheduled-task";
+} from "@/features/tasks/types/scheduled-list";
+import type { ScheduledTaskAPI } from "@/features/tasks/types/task";
 
 interface Args {
   performMove: (

@@ -8,7 +8,7 @@ import {
   withApplication,
 } from "@/test/store/tasks";
 
-import type { ScheduledTaskAPI } from "@/features/tasks/types/scheduled-task";
+import type { ScheduledTaskAPI } from "@/features/tasks/types/task";
 
 const makeTask = (id: number): ScheduledTaskAPI => ({
   ...scheduledTasks[0],

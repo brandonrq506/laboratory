@@ -1,4 +1,4 @@
-import type { RoutineWithItems } from "../../types/routine-with-items";
+import type { RoutineWithItems } from "../../types/routine";
 
 import { ROUTINES_ENDPOINT, apiV1 } from "@/libs/axios";
 

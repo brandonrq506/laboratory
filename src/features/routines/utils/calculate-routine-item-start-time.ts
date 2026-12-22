@@ -1,8 +1,10 @@
 import { set } from "date-fns";
 
+import type {
+  RoutineItem,
+  RoutineItemWithExpectedStartTime,
+} from "../types/routine";
 import { floorMilliseconds, splitHHMM } from "@/utils";
-import type { RoutineItem } from "../types/routine-item";
-import type { RoutineItemWithExpectedStartTime } from "../types/routine-with-expected-time";
 
 import { millisecondsInSecond } from "date-fns/constants";
 

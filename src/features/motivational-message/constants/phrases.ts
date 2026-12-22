@@ -4,10 +4,9 @@ import {
   type DayPhase,
   type DaytimePhase,
 } from "../types/day-phase";
+import type { MilestonePhrase, Variants } from "../types/phrase";
 import { NET_BAND, type NetBand } from "../types/net-band";
 import { PACE_TREND, type PaceTrend } from "../types/pace-trend";
-import type { MilestonePhrase } from "../types/milestone-phrase";
-import type { Variants } from "../types/variants";
 
 export const EMPTY_PHRASES = {
   [DAY_PHASE.MORNING]: ["Let's get started"],

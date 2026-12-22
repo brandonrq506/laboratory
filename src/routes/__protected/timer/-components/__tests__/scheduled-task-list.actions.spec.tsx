@@ -3,16 +3,17 @@ import { render, screen, waitFor } from "@/test/test-utils";
 import userEvent from "@testing-library/user-event";
 
 import type * as TanStackReactRouter from "@tanstack/react-router";
+import {
+  type ScheduledTaskAPI,
+  TASK_STATUS,
+} from "@/features/tasks/types/task";
 import { inProgressTasks, scheduledTasks } from "@/test/store/tasks";
-import type { ScheduledTaskAPI } from "@/features/tasks/types/scheduled-task";
 import { ScheduledTaskList } from "../scheduled-task-list";
 
 import { HttpResponse, http } from "msw";
 import { apiRoutes } from "@/test/handlers/api-routes";
 import { createDeferred } from "@/test/utils/create-deferred";
 import { server } from "@/test/server";
-
-import { TASK_STATUS } from "@/features/tasks/types/task-status";
 
 vi.mock("@tanstack/react-router", async (importOriginal) => ({
   ...(await importOriginal<typeof TanStackReactRouter>()),

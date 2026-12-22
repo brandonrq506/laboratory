@@ -1,6 +1,8 @@
 import { USER_PREFERENCES_ENDPOINT, apiV1 } from "@/libs/axios";
-import type { UserPreferenceModel } from "../../types/user-preference-model";
-import type { UserPreferenceUpdate } from "../../types/user-preference-update";
+import type {
+  UserPreferenceModel,
+  UserPreferenceUpdate,
+} from "../../types/user-preference";
 
 export const updateUserPreference = async ({
   key,

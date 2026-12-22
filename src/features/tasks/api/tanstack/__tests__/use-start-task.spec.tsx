@@ -16,9 +16,10 @@ import { scheduledTasks } from "@/test/store/tasks";
 import { server } from "@/test/server";
 import { useStartTask } from "../use-start-task";
 
-import type { InProgressTaskAPI } from "@/features/tasks/types/in-progress-task";
-
-import { TASK_STATUS } from "@/features/tasks/types/task-status";
+import {
+  type InProgressTaskAPI,
+  TASK_STATUS,
+} from "@/features/tasks/types/task";
 
 describe("useStartTask", () => {
   const inProgressKey = inProgressTasksQueryOptions().queryKey;

@@ -1,7 +1,9 @@
-import type { RoutineWithItems } from "../../types/routine-with-items";
+import type {
+  RoutineEditableColumns,
+  RoutineWithItems,
+} from "../../types/routine";
 
 import { ROUTINES_ENDPOINT, apiV1 } from "@/libs/axios";
-import type { RoutineEditableColumns } from "../../types/routine-editable-columns";
 
 type Props = {
   routine: Partial<RoutineEditableColumns>;

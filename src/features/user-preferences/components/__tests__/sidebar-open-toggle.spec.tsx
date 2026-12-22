@@ -16,7 +16,7 @@ vi.mock("../../api/tanstack/use-update-user-preference", () => ({
 import { useUpdateUserPreference } from "../../api/tanstack/use-update-user-preference";
 import { useUserPreference } from "../../hooks";
 
-import { USER_PREFERENCE_KEY } from "@/features/user-preferences/types/user-preference-keys";
+import { USER_PREFERENCE_KEY } from "@/features/user-preferences/types/user-preference";
 
 const mockUseUserPreference = vi.mocked(useUserPreference);
 const mockUseUpdateUserPreference = vi.mocked(useUpdateUserPreference);

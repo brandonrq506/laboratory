@@ -1,7 +1,7 @@
 import { render, screen, waitFor } from "@/test/test-utils";
 import userEvent from "@testing-library/user-event";
 
-import { COLOR_NAME } from "@/features/colors/types/colors";
+import { COLOR_NAME } from "@/features/colors/types/color";
 import { CreateCategoryForm } from "../create-category-form";
 import { EditCategoryForm } from "../edit-category-form";
 

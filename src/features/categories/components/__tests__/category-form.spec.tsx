@@ -2,8 +2,8 @@ import { render, screen } from "@testing-library/react";
 import { CategoryForm } from "../category-form";
 import userEvent from "@testing-library/user-event";
 
-import { COLOR_NAME } from "@/features/colors/types/colors";
-import type { CompletedTaskAPI } from "@/features/tasks/types/completed-task";
+import { COLOR_NAME } from "@/features/colors/types/color";
+import type { CompletedTaskAPI } from "@/features/tasks/types/task";
 
 vi.mock("@/features/tasks/components", () => ({
   ExampleCompletedTask: ({ task }: { task: CompletedTaskAPI }) => (

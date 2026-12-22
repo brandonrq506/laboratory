@@ -7,12 +7,13 @@ import {
   StopIcon,
   WifiIcon,
 } from "@heroicons/react/24/solid";
+import {
+  type InProgressTaskAPI,
+  TASK_STATUS,
+} from "@/features/tasks/types/task";
 import { IconButton } from "@/components/core";
-import type { InProgressTaskAPI } from "@/features/tasks/types/in-progress-task";
 
 import { calculateTimesOnCompletion } from "../utils/calculate-times-on-completion";
-
-import { TASK_STATUS } from "@/features/tasks/types/task-status";
 
 interface Props {
   task: InProgressTaskAPI;

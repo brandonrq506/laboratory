@@ -9,7 +9,7 @@ import { Outlet } from "@tanstack/react-router";
 import { Sidebar } from "./sidebar/sidebar";
 import clsx from "clsx";
 
-import { USER_PREFERENCE_KEY } from "@/features/user-preferences/types/user-preference-keys";
+import { USER_PREFERENCE_KEY } from "@/features/user-preferences/types/user-preference";
 
 export const MainLayout = () => {
   const { isOpen, onOpen, onClose } = useDisclosure();

@@ -1,6 +1,5 @@
 import { TASKS_ENDPOINT, apiV1 } from "@/libs/axios";
-import type { TaskAPI } from "../../types/task";
-import type { TaskPatchPayload } from "../../types/task-patch-payload";
+import type { TaskAPI, TaskPatchPayload } from "../../types/task";
 
 type Props = {
   task: TaskPatchPayload;

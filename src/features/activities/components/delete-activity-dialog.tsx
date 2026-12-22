@@ -4,7 +4,7 @@ import { Button, ConfirmationModal } from "@/components/core";
 import { CANCEL, CONFIRM, DELETE } from "@/constants/actions";
 import { ACTIVITY } from "@/constants/entities";
 
-import type { ActivityWithCategory } from "../types/activity-with-category";
+import type { ActivityWithCategory } from "../types/activity";
 
 type Props = {
   isOpen: boolean;

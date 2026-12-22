@@ -1,13 +1,13 @@
-import type {
-  PlainScheduledCard,
-  ScheduledGroupedItem,
-  ScheduledRenderItem,
-  WrappedRoutineCard,
-} from "@/features/tasks/types/scheduled-grouped-card";
-import type { ExpandedGroupMap } from "@/features/tasks/types/expanded-group-map";
-import type { ScheduledTaskWithEST } from "@/features/tasks/types/scheduled-task-with-est";
+import {
+  CARD_TYPE,
+  type ExpandedGroupMap,
+  type PlainScheduledCard,
+  type ScheduledGroupedItem,
+  type ScheduledRenderItem,
+  type WrappedRoutineCard,
+} from "@/features/tasks/types/scheduled-list";
+import type { ScheduledTaskWithEST } from "@/features/tasks/types/task";
 
-import { CARD_TYPE } from "@/features/tasks/types/card-types";
 import { projectScheduledItems } from "../project-scheduled-items";
 import { scheduledTasks } from "@/test/store/tasks";
 import { wrapSortableId } from "@/features/routines/utils/wrap-sortable-id";

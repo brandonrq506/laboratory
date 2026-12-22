@@ -2,7 +2,7 @@ import {
   PERFORMANCE_TIER,
   type PerformanceTier,
 } from "../types/performance-tier";
-import type { CompletedTaskAPI } from "@/features/tasks/types/completed-task";
+import type { CompletedTaskAPI } from "@/features/tasks/types/task";
 
 import { getCompletedTaskDelta } from "./get-completed-task-delta";
 

@@ -1,5 +1,7 @@
-import type { UserPreference } from "../types/user-preference";
-import type { UserPreferenceKeys } from "../types/user-preference-keys";
+import type {
+  UserPreference,
+  UserPreferenceKeys,
+} from "../types/user-preference";
 
 /**
  * Returns the list with a single preference's value replaced.

@@ -1,7 +1,7 @@
 import { render, screen, waitFor } from "@/test/test-utils";
 import userEvent from "@testing-library/user-event";
 
-import type { InProgressFormType } from "../../types/in-progress-form-type";
+import type { InProgressFormType } from "../../types/task-form";
 import { InProgressTaskForm } from "../in-progress-task-form";
 
 import { inProgressTasks } from "@/test/store/tasks";

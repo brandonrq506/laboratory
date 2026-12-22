@@ -13,8 +13,11 @@ import {
   tableFeatures,
 } from "@tanstack/react-table";
 
-import type { ActivityTableColumnMeta } from "../types/activity-table-column-meta";
-import type { ActivityWithCategory } from "../types/activity-with-category";
+import type { ActivityWithCategory } from "../types/activity";
+
+interface ActivityTableColumnMeta {
+  className?: string;
+}
 
 export const activityTableFeatures = tableFeatures({
   columnFilteringFeature,

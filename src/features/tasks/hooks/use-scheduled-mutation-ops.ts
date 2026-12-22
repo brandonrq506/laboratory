@@ -5,12 +5,12 @@ import { planSingleMove, planSpanMove } from "@/features/tasks/utils/plan-move";
 import { isWrapSortableId } from "@/features/routines/utils/wrap-sortable-id";
 
 import type {
+  ScheduledGroupedItem,
   ScheduledListSource,
   SetTempItems,
-} from "@/features/tasks/types/scheduled-list-source";
-import type { ScheduledGroupedItem } from "@/features/tasks/types/scheduled-grouped-card";
-import type { ScheduledTaskAPI } from "@/features/tasks/types/scheduled-task";
-import type { SortableId } from "@/features/tasks/types/sortable-task-list";
+  SortableId,
+} from "@/features/tasks/types/scheduled-list";
+import type { ScheduledTaskAPI } from "@/features/tasks/types/task";
 
 interface Args {
   /** The writable half of the list: never `displayTasks`, so derived fields can't reach the cache. */

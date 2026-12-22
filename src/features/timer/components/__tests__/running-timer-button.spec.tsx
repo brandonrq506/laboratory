@@ -4,7 +4,7 @@ import userEvent from "@testing-library/user-event";
 import { RunningTimerButton } from "../running-timer-button";
 import { inProgressTasks } from "@/test/store/tasks";
 
-import { TASK_STATUS } from "@/features/tasks/types/task-status";
+import { TASK_STATUS } from "@/features/tasks/types/task";
 
 const useOnlineStatusMock = vi.fn();
 const mutateSpy = vi.fn();

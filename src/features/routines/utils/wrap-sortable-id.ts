@@ -1,5 +1,5 @@
 import type { UniqueIdentifier } from "@dnd-kit/core";
-import type { WrapCardSortableId } from "@/types/routines";
+import type { WrapCardSortableId } from "@/features/tasks/types/scheduled-list";
 
 export const PREFIX = "wrap:" as const;
 

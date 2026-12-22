@@ -1,5 +1,4 @@
-import { COLOR_NAME } from "../types/colors";
-import type { Color } from "../types/color";
+import { COLOR_NAME, type Color } from "../types/color";
 import { colors } from "./color-objects";
 import { isColor } from "./is-color";
 

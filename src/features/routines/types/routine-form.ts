@@ -1,4 +1,4 @@
-import type { WallClockTime } from "./wall-clock-time";
+import type { WallClockTime } from "./routine";
 
 export interface EditRoutineForm {
   name: string;

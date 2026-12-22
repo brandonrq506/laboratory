@@ -1,4 +1,4 @@
-import type { CategoryModel } from "../types/category-model";
+import type { CategoryModel } from "../types/category";
 
 import { clsx } from "clsx";
 import { getColorByName } from "@/features/colors/utils/get-color-by-name";

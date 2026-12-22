@@ -12,10 +12,11 @@ import { FutureScheduledCardContent } from "../future-scheduled-card-content";
 import { formatDatetimeTo12hTime } from "@/utils";
 
 import type * as TanStackReactRouter from "@tanstack/react-router";
-import type { ScheduledRenderItem } from "../../types/scheduled-grouped-card";
-import type { ScheduledTaskAPI } from "../../types/scheduled-task";
-
-import { CARD_TYPE } from "../../types/card-types";
+import {
+  CARD_TYPE,
+  type ScheduledRenderItem,
+} from "../../types/scheduled-list";
+import type { ScheduledTaskAPI } from "../../types/task";
 
 vi.mock("@tanstack/react-router", async (importOriginal) => ({
   ...(await importOriginal<typeof TanStackReactRouter>()),

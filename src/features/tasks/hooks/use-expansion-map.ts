@@ -1,6 +1,6 @@
 import { useCallback, useState } from "react";
 
-import type { ExpandedGroupMap } from "../types/expanded-group-map";
+import type { ExpandedGroupMap } from "../types/scheduled-list";
 
 export const useExpansionMap = () => {
   const [map, setMap] = useState<ExpandedGroupMap>(() => new Map());

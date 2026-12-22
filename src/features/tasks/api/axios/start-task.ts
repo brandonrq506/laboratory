@@ -1,5 +1,5 @@
 import { TASKS_ENDPOINT, apiV1 } from "@/libs/axios";
-import type { InProgressTaskAPI } from "../../types/in-progress-task";
+import type { InProgressTaskAPI } from "../../types/task";
 
 export const startTask = async (task: InProgressTaskAPI) => {
   const URL = `${TASKS_ENDPOINT}/${task.id}`;

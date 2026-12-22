@@ -1,4 +1,4 @@
-import type { CompletedTaskAPI } from "@/features/tasks/types/completed-task";
+import type { CompletedTaskAPI } from "@/features/tasks/types/task";
 
 import { addHours, subMinutes } from "date-fns";
 import { completedTasks } from "@/test/store/tasks";

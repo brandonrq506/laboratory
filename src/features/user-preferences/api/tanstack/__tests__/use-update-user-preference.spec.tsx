@@ -6,7 +6,7 @@ import {
   userPreferences,
 } from "@/test/store/user-preferences";
 import type { ReactNode } from "react";
-import { USER_PREFERENCE_KEY } from "../../../types/user-preference-keys";
+import { USER_PREFERENCE_KEY } from "../../../types/user-preference";
 import { apiRoutes } from "@/test/handlers/api-routes";
 import { server } from "@/test/server";
 import { useUpdateUserPreference } from "../use-update-user-preference";

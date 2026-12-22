@@ -15,7 +15,7 @@ import { scheduledTasks } from "@/test/store/tasks";
 import { server } from "@/test/server";
 import { useDeleteTasks } from "../use-delete-tasks";
 
-import type { ScheduledTaskAPI } from "@/features/tasks/types/scheduled-task";
+import type { ScheduledTaskAPI } from "@/features/tasks/types/task";
 
 describe.each(SCHEDULED_LIST_CASES)(
   "useDeleteTasks on the $label list",

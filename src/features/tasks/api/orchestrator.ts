@@ -1,3 +1,8 @@
+import {
+  type CompletedTaskAPI,
+  type InProgressTaskAPI,
+  TASK_STATUS,
+} from "../types/task";
 import { addStart, removeById } from "@/utils/array";
 import {
   inProgressTasksQueryOptions,
@@ -5,12 +10,8 @@ import {
   timerScheduledTasksQueryOptions,
   todayCompletedTasksQueryOptions,
 } from "./queries";
-import type { CompletedTaskAPI } from "../types/completed-task";
-import type { InProgressTaskAPI } from "../types/in-progress-task";
 import type { QueryClient } from "@tanstack/react-query";
 import { transitionInProgressTaskToCompleted } from "../utils/transition-in-progress-task-to-completed";
-
-import { TASK_STATUS } from "@/features/tasks/types/task-status";
 
 interface StartParams {
   qc: QueryClient;

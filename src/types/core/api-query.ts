@@ -40,3 +40,8 @@ export type ExactFilterOperators<T = string> = {
   eq?: T;
   not_eq?: T;
 };
+
+export type SortParams<TField extends string> = {
+  sort_by: TField;
+  sort_order: "asc" | "desc";
+};

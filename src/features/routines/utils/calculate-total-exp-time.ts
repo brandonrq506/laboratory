@@ -1,4 +1,4 @@
-import type { RoutineItem } from "../types/routine-item";
+import type { RoutineItem } from "../types/routine";
 
 export const calculateTotalExpTime = (routineItems: RoutineItem[]) => {
   return routineItems.reduce((total, item) => {

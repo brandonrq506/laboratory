@@ -1,7 +1,7 @@
-import type { CategoryModel } from "../../types/category-model";
+import type { CategoryModel } from "../../types/category";
 import { getFirstCategoryAsOption } from "../get-first-category-as-option";
 
-import { COLOR_NAME } from "@/features/colors/types/colors";
+import { COLOR_NAME } from "@/features/colors/types/color";
 
 describe("getFirstCategoryAsOption", () => {
   it("should return null if categories is empty", () => {

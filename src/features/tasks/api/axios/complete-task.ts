@@ -1,5 +1,5 @@
 import { TASKS_ENDPOINT, apiV1 } from "@/libs/axios";
-import type { CompletedTaskAPI } from "../../types/completed-task";
+import type { CompletedTaskAPI } from "../../types/task";
 
 export const completeTask = async (task: CompletedTaskAPI) => {
   const URL = `${TASKS_ENDPOINT}/${task.id}`;

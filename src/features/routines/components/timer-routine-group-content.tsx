@@ -8,8 +8,8 @@ import { TaskCountLabel } from "./task-count-label";
 import { timerScheduledTasksQueryOptions } from "@/features/tasks/api/queries";
 import { useDeleteTasks } from "@/features/tasks/api/tanstack/use-delete-tasks";
 
-import type { ScheduledTaskWithEST } from "@/features/tasks/types/scheduled-task-with-est";
-import type { WrappedRoutineRenderCard } from "@/features/tasks/types/scheduled-grouped-card";
+import type { ScheduledTaskWithEST } from "@/features/tasks/types/task";
+import type { WrappedRoutineRenderCard } from "@/features/tasks/types/scheduled-list";
 
 interface Props {
   item: WrappedRoutineRenderCard<ScheduledTaskWithEST>;

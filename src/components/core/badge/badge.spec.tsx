@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 
 import { Badge } from "./badge";
 
-import { COLOR_NAME } from "@/features/colors/types/colors";
+import { COLOR_NAME } from "@/features/colors/types/color";
 
 describe("Badge", () => {
   it("should render with the correct color", () => {

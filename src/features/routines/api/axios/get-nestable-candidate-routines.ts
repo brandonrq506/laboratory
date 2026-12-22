@@ -1,4 +1,4 @@
-import type { RoutineNestableCandidate } from "../../types/routine-nestable-candidates";
+import type { RoutineNestableCandidate } from "../../types/routine";
 
 import type { QueryFunctionContext } from "@tanstack/react-query";
 import { apiV1 } from "@/libs/axios";

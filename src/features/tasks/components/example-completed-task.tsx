@@ -1,5 +1,5 @@
 import { Card } from "@/components/layout";
-import type { CompletedTaskAPI } from "../types/completed-task";
+import type { CompletedTaskAPI } from "../types/task";
 import { Dot } from "@/components/core";
 import { TrashIcon } from "@heroicons/react/24/outline";
 

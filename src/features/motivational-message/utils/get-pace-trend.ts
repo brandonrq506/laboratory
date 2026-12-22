@@ -4,7 +4,7 @@ import {
   PACE_TREND_MIN_TASKS,
   PACE_TREND_WINDOW,
 } from "../constants/pace-trend";
-import type { CompletedTaskAPI } from "@/features/tasks/types/completed-task";
+import type { CompletedTaskAPI } from "@/features/tasks/types/task";
 
 import { compareAsc } from "date-fns";
 import { getCompletedTaskDelta } from "@/features/tasks/utils/get-completed-task-delta";

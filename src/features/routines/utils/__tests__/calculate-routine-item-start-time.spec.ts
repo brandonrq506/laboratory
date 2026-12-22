@@ -2,7 +2,7 @@ import { calculateRoutineItemStartTime } from "../calculate-routine-item-start-t
 
 import { routines } from "@/test/store/routines";
 
-import { ROUTINE_ITEM_TYPE } from "@/features/routines/types/routine-item";
+import { ROUTINE_ITEM_TYPE } from "@/features/routines/types/routine";
 
 describe("calculateRoutineItemStartTime", () => {
   const FIXED_TEST_DATE = new Date("2025-05-03T04:00:00.000Z");

@@ -7,9 +7,10 @@ import {
 import { DeleteRoutineItem } from "./delete-routine-item";
 import { Fragment } from "react/jsx-runtime";
 
-import type { RoutineItemWithExpectedStartTime } from "../types/routine-with-expected-time";
-
-import { ROUTINE_ITEM_TYPE } from "@/features/routines/types/routine-item";
+import {
+  ROUTINE_ITEM_TYPE,
+  type RoutineItemWithExpectedStartTime,
+} from "../types/routine";
 
 type Props = {
   routineId: number;

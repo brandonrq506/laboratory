@@ -1,4 +1,4 @@
-import type { CategoryModel } from "../types/category-model";
+import type { CategoryModel } from "../types/category";
 import type { Option } from "@/types/core";
 
 import { transformToOption } from "@/utils";

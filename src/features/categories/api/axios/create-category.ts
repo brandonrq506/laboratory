@@ -1,6 +1,5 @@
 import { CATEGORIES_ENDPOINT, apiV1 } from "@/libs/axios";
-import type { CategoryModel } from "../../types/category-model";
-import type { CategoryPostPayload } from "../../types/category-post-payload";
+import type { CategoryModel, CategoryPostPayload } from "../../types/category";
 
 export const createCategory = async (category: CategoryPostPayload) => {
   const response = await apiV1.post<CategoryModel>(

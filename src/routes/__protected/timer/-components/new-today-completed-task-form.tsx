@@ -4,11 +4,11 @@ import { useNavigate } from "@tanstack/react-router";
 import { getNewTaskDefaultTimes } from "@/utils";
 import { instantOnTransform } from "@/components/form";
 
-import type { NewTaskForm as FormType } from "@/features/tasks/types/new-task-form";
+import type { NewTaskForm as FormType } from "@/features/tasks/types/task-form";
 import { NewTaskForm } from "@/features/tasks/components/new-task-form";
 import { useCreateCompletedTodayTask } from "@/features/tasks/api/tanstack/use-create-completed-today-task";
 
-import { TASK_STATUS } from "@/features/tasks/types/task-status";
+import { TASK_STATUS } from "@/features/tasks/types/task";
 
 export const NewTodayCompletedTaskForm = () => {
   const navigate = useNavigate();

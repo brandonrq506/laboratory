@@ -1,4 +1,4 @@
-import type { Colors } from "../types/colors";
+import type { Colors } from "../types/color";
 import { colors } from "./color-objects";
 
 export const isColor = (color: string): color is Colors =>

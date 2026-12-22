@@ -1,6 +1,6 @@
-import type { ActivityWithCategory } from "@/features/activities/types/activity-with-category";
+import type { ActivityWithCategory } from "@/features/activities/types/activity";
 
-import { COLOR_NAME } from "@/features/colors/types/colors";
+import { COLOR_NAME } from "@/features/colors/types/color";
 
 export const activities: ActivityWithCategory[] = [
   {

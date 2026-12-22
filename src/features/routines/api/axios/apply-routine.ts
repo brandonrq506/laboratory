@@ -1,5 +1,5 @@
-import type { InsertMode } from "@/features/tasks/types/insert-mode";
-import type { RoutineWithItems } from "../../types/routine-with-items";
+import type { InsertMode } from "@/features/tasks/types/task";
+import type { RoutineWithItems } from "../../types/routine";
 
 import { ROUTINES_ENDPOINT, apiV1 } from "@/libs/axios";
 

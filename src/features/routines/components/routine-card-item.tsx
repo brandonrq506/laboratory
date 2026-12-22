@@ -1,5 +1,5 @@
 import { Badge, RainbowBadge } from "@/components/core";
-import { ROUTINE_ITEM_TYPE, type RoutineItem } from "../types/routine-item";
+import { ROUTINE_ITEM_TYPE, type RoutineItem } from "../types/routine";
 import { secondsToTime } from "@/utils";
 
 interface Props {

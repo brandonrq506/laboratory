@@ -1,5 +1,5 @@
 import { TASKS_ENDPOINT, apiV1 } from "@/libs/axios";
-import type { ScheduledTaskAPI } from "../../types/scheduled-task";
+import type { ScheduledTaskAPI } from "../../types/task";
 
 type Props = {
   taskId: number;

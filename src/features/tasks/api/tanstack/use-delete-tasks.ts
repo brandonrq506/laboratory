@@ -3,7 +3,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { invalidateQueries, snapshotQueries } from "@/utils/tanstack/helpers";
 import { deleteTasks } from "../axios/delete-tasks";
 
-import type { ScheduledListQueryOptions } from "@/features/tasks/types/scheduled-list-query-options";
+import type { ScheduledListQueryOptions } from "@/features/tasks/types/scheduled-list";
 
 export const useDeleteTasks = (listQueryOptions: ScheduledListQueryOptions) => {
   const queryClient = useQueryClient();

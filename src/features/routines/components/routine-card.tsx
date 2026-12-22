@@ -1,4 +1,4 @@
-import type { RoutineWithItems } from "../types/routine-with-items";
+import type { RoutineWithItems } from "../types/routine";
 
 import { Card, SectionHeaderWithAction } from "@/components/layout";
 

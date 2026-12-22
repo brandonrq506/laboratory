@@ -1,4 +1,4 @@
-import type { CompletedTaskAPI } from "@/features/tasks/types/completed-task";
+import type { CompletedTaskAPI } from "@/features/tasks/types/task";
 
 import { getDurationInSeconds } from "./get-duration-in-seconds";
 import { getPerformanceDelta } from "./get-performance-delta";

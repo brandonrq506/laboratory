@@ -4,8 +4,8 @@ import { useExpansionMap } from "@/features/tasks/hooks/use-expansion-map";
 import { useScheduledDragHandlers } from "@/features/tasks/hooks/use-scheduled-drag-handlers";
 import { useScheduledMutationOps } from "@/features/tasks/hooks/use-scheduled-mutation-ops";
 
-import type { ScheduledListSource } from "@/features/tasks/types/scheduled-list-source";
-import type { ScheduledTaskAPI } from "@/features/tasks/types/scheduled-task";
+import type { ScheduledListSource } from "@/features/tasks/types/scheduled-list";
+import type { ScheduledTaskAPI } from "@/features/tasks/types/task";
 
 /**
  * Wires one sortable scheduled list: routine grouping, expansion, drag state,

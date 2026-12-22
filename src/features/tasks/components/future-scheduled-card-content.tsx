@@ -1,10 +1,9 @@
 import { FutureRoutineGroupContent } from "@/features/routines/components";
 import { FutureScheduledTaskContent } from "./future-scheduled-task-content";
 
-import { CARD_TYPE } from "../types/card-types";
+import { CARD_TYPE, type ScheduledRenderItem } from "../types/scheduled-list";
 
-import type { ScheduledRenderItem } from "../types/scheduled-grouped-card";
-import type { ScheduledTaskAPI } from "../types/scheduled-task";
+import type { ScheduledTaskAPI } from "../types/task";
 
 interface Props {
   item: ScheduledRenderItem<ScheduledTaskAPI>;

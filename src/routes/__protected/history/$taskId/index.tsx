@@ -6,7 +6,7 @@ import { Modal } from "@/components/core";
 import { createFileRoute } from "@tanstack/react-router";
 import { taskByIdQueryOptions } from "@/features/tasks/api/queries";
 
-import { TASK_STATUS } from "@/features/tasks/types/task-status";
+import { TASK_STATUS } from "@/features/tasks/types/task";
 
 export const Route = createFileRoute("/__protected/history/$taskId/")({
   component: RouteComponent,

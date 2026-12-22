@@ -12,10 +12,7 @@ import userEvent from "@testing-library/user-event";
 
 import { AddScheduledTaskMenu } from "../add-scheduled-task-menu";
 
-import {
-  INSERT_MODE,
-  type InsertMode,
-} from "@/features/tasks/types/insert-mode";
+import { INSERT_MODE, type InsertMode } from "@/features/tasks/types/task";
 import { apiRoutes } from "@/test/handlers/api-routes";
 import { createDeferred } from "@/test/utils/create-deferred";
 import { server } from "@/test/server";

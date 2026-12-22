@@ -4,18 +4,18 @@ import { useNavigate } from "@tanstack/react-router";
 import { ACTIVITY } from "@/constants/entities";
 import { ADD } from "@/constants/actions";
 import { ActivityForm } from "./activity-form";
-import type { CreateForm } from "../types/create-form";
+import type { ActivityFormValues } from "../types/activity-form";
 import { hhmmToSeconds } from "../utils/hhmm-to-seconds";
 
 type Props = {
-  initialValues?: Partial<CreateForm>;
+  initialValues?: Partial<ActivityFormValues>;
 };
 
 export const CreateActivityForm = ({ initialValues }: Props) => {
   const navigate = useNavigate();
   const { mutateAsync } = useCreateActivity();
 
-  const onSubmit = async (values: CreateForm) => {
+  const onSubmit = async (values: ActivityFormValues) => {
     if (!values.category_id) return;
 
     await mutateAsync({
