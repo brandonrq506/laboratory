@@ -75,10 +75,8 @@ describe("useUpdateTask", () => {
     expect(bodies).toEqual([edit]);
   });
 
-  /* Catches: a rejected edit leaving the task detail showing text the server never saved.
-     The list is not asserted: its snapshot is taken on the `lists()` prefix key, which has no
-     cache entry, so rollback never restores it (it only heals through the onSettled refetch). */
-  it("restores the detail cache on 422", async () => {
+  /* Catches: a rejected edit leaving the task detail or its list showing text the server never saved. */
+  it("restores the detail and list caches on 422", async () => {
     const { release } = interceptPatch(422);
     const queryClient = seedClient();
 
@@ -100,6 +98,10 @@ describe("useUpdateTask", () => {
       expect(result.current.isError).toBe(true);
     });
     expect(queryClient.getQueryData(detailKey)).toEqual(task);
+    expect(queryClient.getQueryData(listKey)).toEqual([
+      task,
+      ...otherScheduled,
+    ]);
   });
 
   it("still sends the edit when a future-date list failed to load", async () => {
