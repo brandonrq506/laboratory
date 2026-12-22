@@ -27,6 +27,8 @@ export type TaskApiFilters = {
   start_time?: DateFilterOperators;
 };
 
+type TaskSortField = "position" | "start_time";
+
 export const taskKeys = {
   all: [{ feature: TASKS_ENDPOINT }] as const,
   lists: () => [{ ...taskKeys.all[0], entity: "list" }] as const,
@@ -37,7 +39,10 @@ export const taskKeys = {
         filter: { status: { eq: TASK_STATUS.SCHEDULED } },
       },
     ] as const,
-  list: ({ filter = {}, sort = {} }: ApiQueryOptions<TaskApiFilters>) =>
+  list: ({
+    filter = {},
+    sort,
+  }: ApiQueryOptions<TaskApiFilters, TaskSortField>) =>
     [{ ...taskKeys.lists()[0], filter, sort }] as const,
   details: () => [{ ...taskKeys.all[0], entity: "details" }] as const,
   detail: (taskId: number) => [{ ...taskKeys.details()[0], taskId }] as const,

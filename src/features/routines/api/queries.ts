@@ -20,7 +20,7 @@ type RoutineFilters = {
 export const routineKeys = {
   all: [{ feature: ROUTINES_ENDPOINT }] as const,
   lists: () => [{ ...routineKeys.all[0], entity: "list" }] as const,
-  list: ({ filter = {}, sort = {} }: ApiQueryOptions<RoutineFilters>) =>
+  list: ({ filter = {}, sort }: ApiQueryOptions<RoutineFilters>) =>
     [{ ...routineKeys.lists()[0], filter, sort }] as const,
   details: () => [{ ...routineKeys.all[0], entity: "details" }] as const,
   detail: (routineId: number) =>

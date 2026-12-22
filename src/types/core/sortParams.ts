@@ -1,5 +1,4 @@
-export type SortParams = {
-  // TODO: Limit to specific fields. use EditableProps from Task type.
-  sort_by: string;
+export type SortParams<TField extends string> = {
+  sort_by: TField;
   sort_order: "asc" | "desc";
 };

@@ -1,6 +1,6 @@
 import type { SortParams } from "./sortParams";
 
-export type ApiQueryOptions<T> = {
-  filter?: T;
-  sort?: Partial<SortParams>;
+export type ApiQueryOptions<TFilter, TSortField extends string = never> = {
+  filter?: TFilter;
+  sort?: SortParams<TSortField>;
 };
