@@ -75,9 +75,9 @@ describe("NewTaskForm", () => {
     const onSubmit = vi.fn();
     renderForm(onSubmit);
 
-    await pickActivity(user);
     await setTime(user, "Start Time", "10:00");
     await setTime(user, "End Time", "09:00");
+    await pickActivity(user);
     await user.click(screen.getByRole("button", { name: "Create Task" }));
 
     expect(
@@ -92,10 +92,10 @@ describe("NewTaskForm", () => {
     const onSubmit = vi.fn();
     renderForm(onSubmit);
 
-    await pickActivity(user);
     await user.type(screen.getByLabelText("Notes"), "Pairing session");
     await setTime(user, "Start Time", "09:00");
     await setTime(user, "End Time", "10:15");
+    await pickActivity(user);
     await user.click(screen.getByRole("button", { name: "Create Task" }));
 
     await waitFor(() => expect(onSubmit).toHaveBeenCalledTimes(1));

@@ -1,4 +1,4 @@
-import { StringSelect } from "@/components/form/Select/StringSelect";
+import { Select } from "@/components/form/Select/Select";
 import { THEME_OPTIONS } from "../constants/theme";
 import { USER_PREFERENCE_KEY } from "../types/userPreferenceKeys";
 import { parseThemePreference } from "../utils/theme";
@@ -16,7 +16,7 @@ export const ThemeSelect = () => {
 
   return (
     <div className="max-w-sm">
-      <StringSelect
+      <Select
         label="Theme"
         name="theme"
         description="Choose a color theme. System follows your device settings."

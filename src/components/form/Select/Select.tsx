@@ -12,31 +12,34 @@ import type { Option } from "@/types/core";
 import type { SelectType } from "./types";
 import { clsx } from "clsx";
 
-type SelectRHFProps = {
-  value: Option | undefined;
-  onChange: (value: Option) => void;
-  onBlur: () => void;
+type SelectRHFProps<TValue extends number | string> = {
+  value: Option<TValue> | undefined;
+  onChange: (value: Option<TValue>) => void;
+  onBlur?: () => void;
+  disabled?: boolean;
   name: string;
   ref?: React.RefCallback<HTMLButtonElement>;
   error?: string;
 };
 
-type Props = SelectRHFProps & SelectType;
+type Props<TValue extends number | string> = SelectRHFProps<TValue> &
+  SelectType<TValue>;
 
-export const Select = ({
+export const Select = <TValue extends number | string>({
   ref,
   description,
+  label,
   hideErrorMessage = false,
   hideLabel = false,
-  label,
   options,
   showAsterisk,
   value,
   onChange,
   onBlur,
+  disabled = false,
   name,
   error,
-}: Props) => {
+}: Props<TValue>) => {
   return (
     <Field className="w-full">
       <Label
@@ -51,6 +54,7 @@ export const Select = ({
       <Listbox
         as="div"
         by="value"
+        disabled={disabled}
         name={name}
         value={value}
         onBlur={onBlur}
@@ -60,7 +64,7 @@ export const Select = ({
           ref={ref}
           data-invalid={error}
           className={clsx(
-            "bg-surface text-foreground ring-input-border focus:ring-focus-ring relative w-full cursor-pointer rounded-md py-1.5 pr-10 pl-3 text-left shadow-xs ring-1 ring-inset focus:ring-2 focus:outline-hidden sm:text-sm sm:leading-6",
+            "bg-surface text-foreground ring-input-border focus:ring-focus-ring relative w-full cursor-pointer rounded-md py-1.5 pr-10 pl-3 text-left shadow-xs ring-1 ring-inset focus:ring-2 focus:outline-hidden data-disabled:cursor-not-allowed data-disabled:opacity-60 sm:text-sm sm:leading-6",
             "data-invalid:text-invalid-text data-invalid:ring-invalid-border data-invalid:placeholder:text-invalid-placeholder data-invalid:focus:ring-danger-ring",
           )}>
           <span className="block truncate">
@@ -101,7 +105,9 @@ export const Select = ({
         </Description>
       )}
       {error && !hideErrorMessage && (
-        <Description className="text-danger-text mt-2 text-sm font-light">
+        <Description
+          role="alert"
+          className="text-danger-text mt-2 text-sm font-light">
           {error}
         </Description>
       )}

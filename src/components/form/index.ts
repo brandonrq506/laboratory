@@ -6,7 +6,6 @@ export { DateInput } from "./DateInput/DateInput";
 export { NumberInput } from "./NumerInput/NumberInput";
 export { Select } from "./Select/Select";
 export { StateInputText } from "./TextInput/StateInputText";
-export { StringSelect } from "./Select/StringSelect";
 export { TextArea } from "./Textarea/TextArea";
 export { TextInput } from "./TextInput/TextInput";
 export { TimeInput } from "./TimeInput/TimeInput";

@@ -1,17 +1,9 @@
-import {
-  type FieldPathByValue,
-  type FieldValues,
-  type UseControllerProps,
-  useController,
-} from "react-hook-form";
+import { type FieldValues, useController } from "react-hook-form";
 import { ComboBox } from "@/components/form";
 import type { ComboBoxType } from "./types";
-import type { Option } from "@/types/core";
+import type { OptionControllerProps } from "@/types/core";
 
-type ControlledComboBoxProps<T extends FieldValues> = UseControllerProps<
-  T,
-  FieldPathByValue<T, Option | null>
-> &
+type ControlledComboBoxProps<T extends FieldValues> = OptionControllerProps<T> &
   ComboBoxType;
 
 export const ControlComboBox = <T extends FieldValues>({

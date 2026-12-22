@@ -1,5 +1,5 @@
 import { COLOR_NAME } from "../types/colors";
-import { StringSelect } from "@/components/form/Select/StringSelect";
+import { Select } from "@/components/form/Select/Select";
 
 import { type FieldValues, useController } from "react-hook-form";
 import type { ColorSelectProps } from "../types/color-select";
@@ -17,7 +17,7 @@ export const ColorSelect = <T extends FieldValues>({
   }));
 
   return (
-    <StringSelect
+    <Select
       label="Color"
       options={options}
       value={options.find((option) => option.value === value)}
