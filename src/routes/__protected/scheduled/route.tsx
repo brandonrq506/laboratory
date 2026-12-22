@@ -17,7 +17,7 @@ type ScheduledSearch = {
 
 export const Route = createFileRoute("/__protected/scheduled")({
   validateSearch: (search): ScheduledSearch => {
-    return validateDateSearch(search.date as string | undefined);
+    return validateDateSearch(search.date);
   },
   loaderDeps: ({ search: { date } }) => ({ date }),
   beforeLoad: ({ search: { date } }) => redirectScheduledPastDate(date),

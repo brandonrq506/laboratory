@@ -2,8 +2,8 @@ import { format, isValid, parse } from "date-fns";
 import { getToday } from "../getToday";
 
 // Validates date search parameters
-export const validateDateSearch = (param: string | undefined) => {
-  if (!param) return { date: getToday() };
+export const validateDateSearch = (param: unknown) => {
+  if (typeof param !== "string" || param === "") return { date: getToday() };
 
   if (param === "today") return { date: getToday() };
 

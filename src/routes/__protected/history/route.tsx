@@ -19,7 +19,7 @@ type HistorySearch = {
 
 export const Route = createFileRoute("/__protected/history")({
   validateSearch: (search): HistorySearch => {
-    return validateDateSearch(search.date as string | undefined);
+    return validateDateSearch(search.date);
   },
   loaderDeps: ({ search: { date } }) => ({ date }),
   beforeLoad: ({ search: { date } }) => redirectHistoryFutureDate(date),
