@@ -1,1 +1,1 @@
-export { TimerPanel } from "./TimerPanel";
+export { TimerPanel } from "./timer-panel";

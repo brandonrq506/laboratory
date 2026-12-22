@@ -2,8 +2,8 @@ import { render, screen, waitFor } from "@/test/test-utils";
 import userEvent from "@testing-library/user-event";
 
 import { COLOR_NAME } from "@/features/colors/types/colors";
-import { CreateCategoryForm } from "../CreateCategoryForm";
-import { EditCategoryForm } from "../EditCategoryForm";
+import { CreateCategoryForm } from "../create-category-form";
+import { EditCategoryForm } from "../edit-category-form";
 
 import type * as TanstackRouter from "@tanstack/react-router";
 
@@ -18,11 +18,11 @@ vi.mock("@tanstack/react-router", async (importOriginal) => ({
   useNavigate: () => mocks.navigate,
 }));
 
-vi.mock("../../api/tanstack/useCreateCategory", () => ({
+vi.mock("../../api/tanstack/use-create-category", () => ({
   useCreateCategory: () => ({ mutateAsync: mocks.create }),
 }));
 
-vi.mock("../../api/tanstack/useUpdateCategory", () => ({
+vi.mock("../../api/tanstack/use-update-category", () => ({
   useUpdateCategory: () => ({ mutateAsync: mocks.update }),
 }));
 

@@ -1,2 +1,2 @@
-export { AdminProtectedContent } from "./AdminProtectedContent";
-export { Username } from "./Username";
+export { AdminProtectedContent } from "./admin-protected-content";
+export { Username } from "./username";

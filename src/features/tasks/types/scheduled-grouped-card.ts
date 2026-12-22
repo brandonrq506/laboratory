@@ -1,5 +1,5 @@
 import type { CARD_TYPE } from "./card-types";
-import type { ScheduledTaskAPI } from "./scheduledTask";
+import type { ScheduledTaskAPI } from "./scheduled-task";
 import type { WrapCardSortableId } from "@/types/routines";
 
 export interface PlainScheduledCard<T extends ScheduledTaskAPI> {

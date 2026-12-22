@@ -1,4 +1,4 @@
-import { useMoveTask } from "@/features/tasks/api/tanstack/useMoveTask";
+import { useMoveTask } from "@/features/tasks/api/tanstack/use-move-task";
 import { useMoveTasks } from "@/features/tasks/api/tanstack/use-move-tasks";
 
 import { planSingleMove, planSpanMove } from "@/features/tasks/utils/plan-move";
@@ -9,7 +9,7 @@ import type {
   SetTempItems,
 } from "@/features/tasks/types/scheduled-list-source";
 import type { ScheduledGroupedItem } from "@/features/tasks/types/scheduled-grouped-card";
-import type { ScheduledTaskAPI } from "@/features/tasks/types/scheduledTask";
+import type { ScheduledTaskAPI } from "@/features/tasks/types/scheduled-task";
 import type { SortableId } from "@/features/tasks/types/sortable-task-list";
 
 interface Args {

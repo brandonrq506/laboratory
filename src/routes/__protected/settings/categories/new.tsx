@@ -1,7 +1,7 @@
 import { useNavigateBack } from "@/hooks";
 
-import { CreateCategoryForm } from "@/features/categories/components/CreateCategoryForm";
-import { Modal } from "@/components/core/Modal/Modal";
+import { CreateCategoryForm } from "@/features/categories/components/create-category-form";
+import { Modal } from "@/components/core/modal/modal";
 import { createFileRoute } from "@tanstack/react-router";
 import { getPageTitle } from "@/utils";
 

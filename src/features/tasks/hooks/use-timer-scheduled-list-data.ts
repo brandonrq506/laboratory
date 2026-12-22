@@ -4,7 +4,7 @@ import {
   inProgressTasksQueryOptions,
   timerScheduledTasksQueryOptions,
 } from "@/features/tasks/api/queries";
-import { calculateExpectedStartTimes } from "@/features/tasks/utils/calculateExpectedStartTimes";
+import { calculateExpectedStartTimes } from "@/features/tasks/utils/calculate-expected-start-times";
 import { useScheduledListData } from "@/features/tasks/hooks/use-scheduled-list-data";
 
 /**

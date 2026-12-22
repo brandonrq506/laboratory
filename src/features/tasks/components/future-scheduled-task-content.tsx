@@ -1,12 +1,12 @@
 import { Dot, DurationLabel } from "@/components/core";
 import { Link, getRouteApi } from "@tanstack/react-router";
-import { DeleteTask } from "./DeleteTask";
+import { DeleteTask } from "./delete-task";
 import { Fragment } from "react/jsx-runtime";
-import { TaskNotePreview } from "./TaskNotePreview";
+import { TaskNotePreview } from "./task-note-preview";
 
-import { getColorByName } from "@/features/colors/utils/getColorByName";
+import { getColorByName } from "@/features/colors/utils/get-color-by-name";
 
-import type { ScheduledTaskAPI } from "../types/scheduledTask";
+import type { ScheduledTaskAPI } from "../types/scheduled-task";
 
 const routeApi = getRouteApi("/__protected/scheduled");
 

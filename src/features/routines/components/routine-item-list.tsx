@@ -5,7 +5,7 @@ import { EmptyList } from "@/components/core";
 import { SortableRoutineItemList } from "./sortable-routine-item-list";
 import { routineByIdQueryOptions } from "../api/queries";
 
-import { calculateRoutineItemStartTime } from "../utils/calculateRoutineItemStartTime";
+import { calculateRoutineItemStartTime } from "../utils/calculate-routine-item-start-time";
 
 const routeApi = getRouteApi("/__protected/routines/$routineId/edit");
 

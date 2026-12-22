@@ -4,7 +4,7 @@ import { FutureScheduledTaskContent } from "./future-scheduled-task-content";
 import { CARD_TYPE } from "../types/card-types";
 
 import type { ScheduledRenderItem } from "../types/scheduled-grouped-card";
-import type { ScheduledTaskAPI } from "../types/scheduledTask";
+import type { ScheduledTaskAPI } from "../types/scheduled-task";
 
 interface Props {
   item: ScheduledRenderItem<ScheduledTaskAPI>;

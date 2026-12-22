@@ -7,7 +7,7 @@ import { Modal } from "@/components/core";
 import { SectionHeaderWithAction } from "@/components/layout";
 import { TrashIcon } from "@heroicons/react/24/outline";
 import { categoryByIdQueryOptions } from "@/features/categories/api/queries";
-import { getColorByName } from "@/features/colors/utils/getColorByName";
+import { getColorByName } from "@/features/colors/utils/get-color-by-name";
 
 export const Route = createFileRoute(
   "/__protected/settings/categories/$categoryId/edit",

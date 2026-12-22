@@ -2,8 +2,8 @@ import { DATE_TOKEN_TODAY } from "@/constants/date-tokens";
 import { TASKS_ENDPOINT } from "@/libs/axios";
 import { queryOptions } from "@tanstack/react-query";
 
-import { getTask } from "./axios/getTask";
-import { getTasks } from "./axios/getTasks";
+import { getTask } from "./axios/get-task";
+import { getTasks } from "./axios/get-tasks";
 
 import type {
   DateFilterOperators,

@@ -1,5 +1,5 @@
 import { type RenderOptions, render } from "@testing-library/react";
-import { CommonProviders } from "./CommonWrapper";
+import { CommonProviders } from "./common-wrapper";
 import type { ReactElement } from "react";
 
 const customRender = (

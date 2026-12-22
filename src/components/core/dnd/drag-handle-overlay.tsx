@@ -1,5 +1,5 @@
 import { Bars3Icon } from "@heroicons/react/24/outline";
-import { IconButton } from "@/components/core/Button/IconButton";
+import { IconButton } from "@/components/core/button/icon-button";
 
 /**
  * Presentational twin of <DragHandle> for the drag-overlay clone. The overlay

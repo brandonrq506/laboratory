@@ -1,6 +1,6 @@
 import { useNavigateBack } from "@/hooks";
 
-import { CreateRoutineForm } from "@/features/routines/components/CreateRoutineForm";
+import { CreateRoutineForm } from "@/features/routines/components/create-routine-form";
 import { Modal } from "@/components/core";
 import { createFileRoute } from "@tanstack/react-router";
 import { getPageTitle } from "@/utils";

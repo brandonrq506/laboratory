@@ -5,7 +5,7 @@ import type {
   SortableId,
 } from "@/features/tasks/types/sortable-task-list";
 import type { ScheduledRenderItem } from "@/features/tasks/types/scheduled-grouped-card";
-import type { ScheduledTaskAPI } from "@/features/tasks/types/scheduledTask";
+import type { ScheduledTaskAPI } from "@/features/tasks/types/scheduled-task";
 
 interface Args {
   performMove: (

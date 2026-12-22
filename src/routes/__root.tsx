@@ -7,12 +7,12 @@ import {
 import { Fragment } from "react/jsx-runtime";
 import { TanStackDevtoolsWrapper } from "@/libs/tanstack-devtools";
 
-import type { AuthContextType } from "@/features/auth/stores/AuthContextType";
-import { NotFoundPage } from "./-components/NotFoundPage";
+import type { AuthContextType } from "@/features/auth/stores/auth-context-type";
+import { NotFoundPage } from "./-components/not-found-page";
 import type { QueryClient } from "@tanstack/react-query";
-import { RouteErrorPage } from "./-components/RouteErrorPage";
+import { RouteErrorPage } from "./-components/route-error-page";
 import { getPageTitle } from "@/utils";
-import { useApplyTheme } from "@/features/userPreferences/hooks";
+import { useApplyTheme } from "@/features/user-preferences/hooks";
 
 interface MyRouterContext {
   queryClient: QueryClient;

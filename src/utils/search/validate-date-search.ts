@@ -1,5 +1,5 @@
 import { format, isValid, parse } from "date-fns";
-import { getToday } from "../getToday";
+import { getToday } from "../get-today";
 
 // Validates date search parameters
 export const validateDateSearch = (param: unknown) => {

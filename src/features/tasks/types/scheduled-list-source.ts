@@ -1,5 +1,5 @@
 import type { ScheduledListQueryOptions } from "./scheduled-list-query-options";
-import type { ScheduledTaskAPI } from "./scheduledTask";
+import type { ScheduledTaskAPI } from "./scheduled-task";
 
 /** Pins an optimistic order over the server data; `null` releases the pin. */
 export type SetTempItems = (next: ScheduledTaskAPI[] | null) => void;

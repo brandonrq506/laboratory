@@ -1,7 +1,7 @@
 import { act, render, screen, waitFor } from "@/test/test-utils";
 
 import { SortableRoutineItemList } from "../sortable-routine-item-list";
-import { calculateRoutineItemStartTime } from "../../utils/calculateRoutineItemStartTime";
+import { calculateRoutineItemStartTime } from "../../utils/calculate-routine-item-start-time";
 import { routines } from "@/test/store/routines";
 
 import type * as DndKitCore from "@dnd-kit/core";

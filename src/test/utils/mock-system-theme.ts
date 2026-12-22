@@ -1,4 +1,4 @@
-import { SYSTEM_THEME_QUERY } from "@/features/userPreferences/constants/theme";
+import { SYSTEM_THEME_QUERY } from "@/features/user-preferences/constants/theme";
 
 export const mockSystemTheme = (dark = false) => {
   const media = Object.assign(new EventTarget(), {

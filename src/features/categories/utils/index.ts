@@ -1,1 +1,1 @@
-export { getFirstCategoryAsOption } from "./getFirstCategoryAsOption";
+export { getFirstCategoryAsOption } from "./get-first-category-as-option";

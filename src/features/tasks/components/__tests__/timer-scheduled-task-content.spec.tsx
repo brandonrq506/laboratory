@@ -4,7 +4,7 @@ import { TimerScheduledTaskContent } from "../timer-scheduled-task-content";
 import { scheduledTasks } from "@/test/store/tasks";
 
 import type * as TanStackReactRouter from "@tanstack/react-router";
-import type { ScheduledTaskWithEST } from "../../types/scheduledTaskWithEST";
+import type { ScheduledTaskWithEST } from "../../types/scheduled-task-with-est";
 
 vi.mock("@tanstack/react-router", async (importOriginal) => ({
   ...(await importOriginal<typeof TanStackReactRouter>()),

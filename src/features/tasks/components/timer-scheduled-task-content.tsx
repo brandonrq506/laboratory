@@ -1,12 +1,12 @@
 import { Dot, DurationLabel, StartTimeLabel } from "@/components/core";
 import { Fragment } from "react/jsx-runtime";
 import { Link } from "@tanstack/react-router";
-import { QuickDeleteTask } from "./QuickDeleteTask";
-import { ScheduledTaskActionBtn } from "./ScheduledTaskActionBtn";
-import type { ScheduledTaskWithEST } from "../types/scheduledTaskWithEST";
-import { TaskNotePreview } from "./TaskNotePreview";
+import { QuickDeleteTask } from "./quick-delete-task";
+import { ScheduledTaskActionBtn } from "./scheduled-task-action-btn";
+import type { ScheduledTaskWithEST } from "../types/scheduled-task-with-est";
+import { TaskNotePreview } from "./task-note-preview";
 
-import { getColorByName } from "@/features/colors/utils/getColorByName";
+import { getColorByName } from "@/features/colors/utils/get-color-by-name";
 
 type Props = {
   task: ScheduledTaskWithEST;

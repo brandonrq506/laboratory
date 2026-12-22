@@ -1,14 +1,14 @@
 import { Outlet, createFileRoute } from "@tanstack/react-router";
 
-import { DateFilter } from "@/components/core/Date";
-import { FutureScheduledTaskList } from "./-components/FutureScheduledTaskList";
+import { DateFilter } from "@/components/core/date";
+import { FutureScheduledTaskList } from "./-components/future-scheduled-task-list";
 import { HeadingLarge } from "@/components/layout";
-import { ScheduledTaskListActions } from "@/features/tasks/components/ScheduledTaskListActions";
+import { ScheduledTaskListActions } from "@/features/tasks/components/scheduled-task-list-actions";
 
 import { futureTasksQueryOptions } from "@/features/tasks/api/queries";
 import { getPageTitle } from "@/utils";
-import { localDateToUtc } from "@/utils/dateConversion";
-import { redirectScheduledPastDate } from "@/utils/taskDateRouting";
+import { localDateToUtc } from "@/utils/date-conversion";
+import { redirectScheduledPastDate } from "@/utils/task-date-routing";
 import { validateDateSearch } from "@/utils/search";
 
 type ScheduledSearch = {

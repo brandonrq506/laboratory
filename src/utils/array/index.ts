@@ -1,3 +1,3 @@
-export { addEnd } from "./addEnd";
-export { addStart } from "./addStart";
-export { removeById } from "./removeById";
+export { addEnd } from "./add-end";
+export { addStart } from "./add-start";
+export { removeById } from "./remove-by-id";
