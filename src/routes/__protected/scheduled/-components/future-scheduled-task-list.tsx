@@ -7,12 +7,15 @@ import {
 import { Loading } from "@/components/core";
 import { TaskErrorList } from "@/features/tasks/components/task-error-list";
 
-import { useFutureTasksQueryOptions } from "@/features/tasks/hooks/use-future-tasks-query-options";
+import { useFutureScheduledListData } from "@/features/tasks/hooks/use-future-scheduled-list-data";
 import { useScheduledListController } from "@/features/tasks/hooks/use-scheduled-list-controller";
-import { useScheduledListData } from "@/features/tasks/hooks/use-scheduled-list-data";
 
-export const FutureScheduledTaskList = () => {
-  const source = useScheduledListData(useFutureTasksQueryOptions());
+interface Props {
+  startTime: string;
+}
+
+export const FutureScheduledTaskList = ({ startTime }: Props) => {
+  const source = useFutureScheduledListData(startTime);
   const list = useScheduledListController(source);
 
   if (source.isPending) {

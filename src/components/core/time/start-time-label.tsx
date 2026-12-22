@@ -1,9 +1,8 @@
 import { formatDatetimeTo12hTime } from "@/utils";
 
 interface Props {
-  date: Date;
+  date?: Date;
 }
 
-export const StartTimeLabel = ({ date }: Props) => (
-  <p className="tabular-nums">{formatDatetimeTo12hTime(date)}</p>
-);
+export const StartTimeLabel = ({ date }: Props) =>
+  date && <p className="tabular-nums">{formatDatetimeTo12hTime(date)}</p>;

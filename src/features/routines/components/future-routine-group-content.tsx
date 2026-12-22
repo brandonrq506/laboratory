@@ -1,18 +1,16 @@
 import { ConfirmDeleteRoutineGroup } from "./confirm-delete-routine-group";
-import { DurationLabel } from "@/components/core";
 import { Fragment } from "react/jsx-runtime";
 import { RoutineGroupExpandToggle } from "./routine-group-expand-toggle";
-import { RoutineGroupName } from "./routine-group-name";
-import { TaskCountLabel } from "./task-count-label";
+import { RoutineGroupSummary } from "./routine-group-summary";
 
 import { useDeleteTasks } from "@/features/tasks/api/tanstack/use-delete-tasks";
 import { useFutureTasksQueryOptions } from "@/features/tasks/hooks/use-future-tasks-query-options";
 
-import type { ScheduledTaskAPI } from "@/features/tasks/types/task";
+import type { ScheduledTaskPreview } from "@/features/tasks/types/task";
 import type { WrappedRoutineRenderCard } from "@/features/tasks/types/scheduled-list";
 
 interface Props {
-  item: WrappedRoutineRenderCard<ScheduledTaskAPI>;
+  item: WrappedRoutineRenderCard<ScheduledTaskPreview>;
   onToggleExpanded: (routineApplicationId: number) => void;
 }
 
@@ -24,13 +22,7 @@ export const FutureRoutineGroupContent = ({
 
   return (
     <Fragment>
-      <div className="grow">
-        <RoutineGroupName name={item.routine_name} />
-        <div className="text-foreground-muted flex gap-2.5 text-xs">
-          <TaskCountLabel count={item.absorbed_tasks.length} />
-          <DurationLabel seconds={item.total_seconds} />
-        </div>
-      </div>
+      <RoutineGroupSummary item={item} />
       {/* Intentionally delete the entire absorbed group, including unrelated tasks. */}
       <ConfirmDeleteRoutineGroup
         routineName={item.routine_name}

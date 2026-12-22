@@ -13,6 +13,7 @@ import { HttpResponse, http } from "msw";
 import { apiRoutes } from "@/test/handlers/api-routes";
 import { server } from "@/test/server";
 
+import { calculateFutureTaskStartTimes } from "@/features/tasks/utils/calculate-future-task-start-times";
 import { formatDatetimeTo12hTime } from "@/utils";
 
 import type * as TanStackReactRouter from "@tanstack/react-router";
@@ -40,7 +41,7 @@ describe("FutureScheduledTaskList", () => {
   it("shows a spinner while the date's tasks load", async () => {
     setupServer([]);
 
-    render(<FutureScheduledTaskList />);
+    render(<FutureScheduledTaskList startTime="" />);
 
     expect(screen.getByRole("status")).toBeInTheDocument();
     expect(await screen.findByText("No Tasks")).toBeInTheDocument();
@@ -53,7 +54,7 @@ describe("FutureScheduledTaskList", () => {
       ),
     );
 
-    render(<FutureScheduledTaskList />);
+    render(<FutureScheduledTaskList startTime="" />);
 
     expect(
       await screen.findByText("There was an error loading your tasks"),
@@ -65,7 +66,7 @@ describe("FutureScheduledTaskList", () => {
     const members = scheduledTasks.slice(0, 3).map(withApplication);
     setupServer(members);
 
-    render(<FutureScheduledTaskList />);
+    render(<FutureScheduledTaskList startTime="" />);
 
     expect(
       await screen.findByText(members[0].activity.display_name),
@@ -86,7 +87,7 @@ describe("FutureScheduledTaskList", () => {
   it("displays empty state when the date has no tasks", async () => {
     setupServer([]);
 
-    render(<FutureScheduledTaskList />);
+    render(<FutureScheduledTaskList startTime="" />);
 
     expect(await screen.findByText("No Tasks")).toBeInTheDocument();
     expect(screen.queryByRole("status")).not.toBeInTheDocument();
@@ -103,7 +104,7 @@ describe("FutureScheduledTaskList with a routine group", () => {
   });
 
   it("renders a wrap card with the routine name and no time of day", async () => {
-    render(<FutureScheduledTaskList />);
+    render(<FutureScheduledTaskList startTime="" />);
 
     expect(await screen.findByText(routine_name)).toBeInTheDocument();
     expect(screen.getByText(`${members.length} tasks`)).toBeInTheDocument();
@@ -117,7 +118,7 @@ describe("FutureScheduledTaskList with a routine group", () => {
 
   it("expanding the wrap shows its children", async () => {
     const user = userEvent.setup();
-    render(<FutureScheduledTaskList />);
+    render(<FutureScheduledTaskList startTime="" />);
 
     await user.click(
       await screen.findByRole("button", { name: `${routine_name} tasks` }),
@@ -128,5 +129,27 @@ describe("FutureScheduledTaskList with a routine group", () => {
     expect(
       screen.getByRole("button", { name: `${routine_name} tasks` }),
     ).toHaveAttribute("aria-expanded", "true");
+  });
+
+  it("shows the first absorbed task's time on the group and preserves child times when expanded", async () => {
+    const user = userEvent.setup();
+    const timeline = calculateFutureTaskStartTimes(
+      [first, second, third, ...members],
+      SCHEDULED_LIST_DATE,
+      "08:00",
+    );
+    const groupTime = formatDatetimeTo12hTime(timeline[3].expected_start_time!);
+    const childTime = formatDatetimeTo12hTime(timeline[4].expected_start_time!);
+    render(<FutureScheduledTaskList startTime="08:00" />);
+
+    expect(await screen.findByText(routine_name)).toBeInTheDocument();
+    expect(screen.getByText(groupTime)).toBeInTheDocument();
+    expect(screen.queryByText(childTime)).not.toBeInTheDocument();
+    await user.click(
+      screen.getByRole("button", { name: `${routine_name} tasks` }),
+    );
+
+    expect(screen.getAllByText(groupTime)).toHaveLength(2);
+    expect(screen.getByText(childTime)).toBeInTheDocument();
   });
 });
