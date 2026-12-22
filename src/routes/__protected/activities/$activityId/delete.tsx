@@ -1,7 +1,7 @@
 import { useNavigateBack } from "@/hooks";
 import { useSuspenseQuery } from "@tanstack/react-query";
 
-import { DeleteActivityDialog } from "@/features/activities/components/DeleteActivityDialog";
+import { DeleteActivityDialog } from "@/features/activities/components/delete-activity-dialog";
 import { activityByIdQueryOptions } from "@/features/activities/api/queries";
 import { createFileRoute } from "@tanstack/react-router";
 

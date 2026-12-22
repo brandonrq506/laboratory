@@ -11,7 +11,7 @@ import { futureTasksQueryOptions } from "@/features/tasks/api/queries";
 import { server } from "@/test/server";
 import { useScheduledListData } from "../use-scheduled-list-data";
 
-import type { ScheduledTaskAPI } from "@/features/tasks/types/scheduledTask";
+import type { ScheduledTaskAPI } from "@/features/tasks/types/scheduled-task";
 
 const stubFreshGet = (data: ScheduledTaskAPI[]) => {
   server.use(

@@ -5,10 +5,10 @@ import {
   timerScheduledTasksQueryOptions,
   todayCompletedTasksQueryOptions,
 } from "./queries";
-import type { CompletedTaskAPI } from "../types/completedTask";
-import type { InProgressTaskAPI } from "../types/inProgressTask";
+import type { CompletedTaskAPI } from "../types/completed-task";
+import type { InProgressTaskAPI } from "../types/in-progress-task";
 import type { QueryClient } from "@tanstack/react-query";
-import { transitionInProgressTaskToCompleted } from "../utils/transitionInProgressTaskToCompleted";
+import { transitionInProgressTaskToCompleted } from "../utils/transition-in-progress-task-to-completed";
 
 import { TASK_STATUS } from "@/features/tasks/types/task-status";
 

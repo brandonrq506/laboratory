@@ -5,7 +5,7 @@ import type {
   ScheduledRenderItem,
 } from "@/features/tasks/types/scheduled-grouped-card";
 import type { ExpandedGroupMap } from "@/features/tasks/types/expanded-group-map";
-import type { ScheduledTaskAPI } from "@/features/tasks/types/scheduledTask";
+import type { ScheduledTaskAPI } from "@/features/tasks/types/scheduled-task";
 import type { SortableId } from "@/features/tasks/types/sortable-task-list";
 
 /**

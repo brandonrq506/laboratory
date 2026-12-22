@@ -8,7 +8,7 @@ import { TaskCountLabel } from "./task-count-label";
 import { useDeleteTasks } from "@/features/tasks/api/tanstack/use-delete-tasks";
 import { useFutureTasksQueryOptions } from "@/features/tasks/hooks/use-future-tasks-query-options";
 
-import type { ScheduledTaskAPI } from "@/features/tasks/types/scheduledTask";
+import type { ScheduledTaskAPI } from "@/features/tasks/types/scheduled-task";
 import type { WrappedRoutineRenderCard } from "@/features/tasks/types/scheduled-grouped-card";
 
 interface Props {

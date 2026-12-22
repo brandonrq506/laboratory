@@ -1,2 +1,2 @@
-export { invalidateQueries } from "./invalidateQueries";
-export { snapshotQueries } from "./snapshotQueries";
+export { invalidateQueries } from "./invalidate-queries";
+export { snapshotQueries } from "./snapshot-queries";

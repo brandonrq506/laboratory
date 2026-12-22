@@ -8,9 +8,9 @@ import { tanstackRouter } from "@tanstack/router-plugin/vite";
 const domTestFiles = [
   "src/components/**/*.{test,spec}.tsx",
   "src/hooks/**/*.{test,spec}.ts",
-  "src/features/userPreferences/components/**/*.{test,spec}.tsx",
-  "src/features/userPreferences/utils/__tests__/localStorage.{test,spec}.ts",
-  "src/features/userPreferences/utils/__tests__/applyResolvedTheme.{test,spec}.ts",
+  "src/features/user-preferences/components/**/*.{test,spec}.tsx",
+  "src/features/user-preferences/utils/__tests__/local-storage.{test,spec}.ts",
+  "src/features/user-preferences/utils/__tests__/apply-resolved-theme.{test,spec}.ts",
 ];
 
 const nodeTestFiles = ["src/**/{utils,-utils}/**/*.{test,spec}.ts"];

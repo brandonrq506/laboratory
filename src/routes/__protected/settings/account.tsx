@@ -1,10 +1,10 @@
-import { ThemeSelect } from "@/features/userPreferences/components/ThemeSelect";
-import { userPreferencesOptions } from "@/features/userPreferences/api/queries";
+import { ThemeSelect } from "@/features/user-preferences/components/theme-select";
+import { userPreferencesOptions } from "@/features/user-preferences/api/queries";
 
 import {
   RemainingTimeToggle,
   SidebarOpenToggle,
-} from "@/features/userPreferences/components";
+} from "@/features/user-preferences/components";
 import { HeadingLarge } from "@/components/layout";
 
 import { createFileRoute } from "@tanstack/react-router";

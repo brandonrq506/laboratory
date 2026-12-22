@@ -5,7 +5,7 @@ import { useScheduledDragHandlers } from "@/features/tasks/hooks/use-scheduled-d
 import { useScheduledMutationOps } from "@/features/tasks/hooks/use-scheduled-mutation-ops";
 
 import type { ScheduledListSource } from "@/features/tasks/types/scheduled-list-source";
-import type { ScheduledTaskAPI } from "@/features/tasks/types/scheduledTask";
+import type { ScheduledTaskAPI } from "@/features/tasks/types/scheduled-task";
 
 /**
  * Wires one sortable scheduled list: routine grouping, expansion, drag state,

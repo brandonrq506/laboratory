@@ -1,2 +1,2 @@
-export { AuthProvider } from "./AuthProvider";
-export { useAuth } from "./useAuth";
+export { AuthProvider } from "./auth-provider";
+export { useAuth } from "./use-auth";

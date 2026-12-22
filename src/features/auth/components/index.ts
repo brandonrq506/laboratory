@@ -1,2 +1,2 @@
-export { LoginForm } from "./LoginForm";
-export { LogoutButton } from "./LogoutButton";
+export { LoginForm } from "./login-form";
+export { LogoutButton } from "./logout-button";

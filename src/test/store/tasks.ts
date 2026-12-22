@@ -1,8 +1,8 @@
 /* eslint-disable max-lines */
-import type { CompletedTaskAPI } from "@/features/tasks/types/completedTask";
-import type { InProgressTaskAPI } from "@/features/tasks/types/inProgressTask";
-import type { ScheduledTaskAPI } from "@/features/tasks/types/scheduledTask";
-import type { ScheduledTaskWithEST } from "@/features/tasks/types/scheduledTaskWithEST";
+import type { CompletedTaskAPI } from "@/features/tasks/types/completed-task";
+import type { InProgressTaskAPI } from "@/features/tasks/types/in-progress-task";
+import type { ScheduledTaskAPI } from "@/features/tasks/types/scheduled-task";
+import type { ScheduledTaskWithEST } from "@/features/tasks/types/scheduled-task-with-est";
 import type { WrappedRoutineRenderCard } from "@/features/tasks/types/scheduled-grouped-card";
 
 import { CARD_TYPE } from "@/features/tasks/types/card-types";

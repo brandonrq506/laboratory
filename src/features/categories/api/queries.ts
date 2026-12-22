@@ -1,8 +1,8 @@
 import { CATEGORIES_ENDPOINT } from "@/libs/axios";
 import { queryOptions } from "@tanstack/react-query";
 
-import { getCategories } from "./axios/getCategories";
-import { getCategory } from "./axios/getCategory";
+import { getCategories } from "./axios/get-categories";
+import { getCategory } from "./axios/get-category";
 
 export const categoryKeys = {
   all: [{ feature: CATEGORIES_ENDPOINT }] as const,

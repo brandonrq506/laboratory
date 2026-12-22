@@ -6,8 +6,8 @@ import type {
   StringFilterOperators,
 } from "@/types/core/filters";
 import { getNestableCandidateRoutines } from "./axios/get-nestable-candidate-routines";
-import { getRoutine } from "./axios/getRoutine";
-import { getRoutines } from "./axios/getRoutines";
+import { getRoutine } from "./axios/get-routine";
+import { getRoutines } from "./axios/get-routines";
 
 type RoutineFilters = {
   hidden_at?: DateFilterOperators;

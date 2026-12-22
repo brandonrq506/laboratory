@@ -13,7 +13,7 @@ import { formatDatetimeTo12hTime } from "@/utils";
 
 import type * as TanStackReactRouter from "@tanstack/react-router";
 import type { ScheduledRenderItem } from "../../types/scheduled-grouped-card";
-import type { ScheduledTaskAPI } from "../../types/scheduledTask";
+import type { ScheduledTaskAPI } from "../../types/scheduled-task";
 
 import { CARD_TYPE } from "../../types/card-types";
 

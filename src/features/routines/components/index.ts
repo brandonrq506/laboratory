@@ -1,11 +1,11 @@
 export { AddRoutineItemMenu } from "./add-routine-item-menu";
-export { DeleteRoutineDialog } from "./DeleteRoutineDialog";
+export { DeleteRoutineDialog } from "./delete-routine-dialog";
 export { DeleteRoutineItem } from "./delete-routine-item";
-export { EditRoutineForm } from "./EditRoutineForm";
+export { EditRoutineForm } from "./edit-routine-form";
 export { FutureRoutineGroupContent } from "./future-routine-group-content";
 export { HideRoutineButton } from "./hide-routine-btn";
-export { PlayRoutineButton } from "./PlayRoutineButton";
-export { RoutineCard } from "./RoutineCard";
+export { PlayRoutineButton } from "./play-routine-button";
+export { RoutineCard } from "./routine-card";
 export { RoutineItemList } from "./routine-item-list";
 export { TimerRoutineGroupContent } from "./timer-routine-group-content";
 export { UnhideRoutineButton } from "./unhide-routine-btn";

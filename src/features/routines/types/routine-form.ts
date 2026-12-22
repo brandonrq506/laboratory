@@ -4,3 +4,7 @@ export interface EditRoutineForm {
   name: string;
   start_time: WallClockTime | "";
 }
+
+export interface RoutineForm {
+  name: string;
+}

@@ -1,8 +1,8 @@
 import { ACTIVITIES_ENDPOINT } from "@/libs/axios";
 import { queryOptions } from "@tanstack/react-query";
 
-import { getActivities } from "./axios/getActivities";
-import { getActivity } from "./axios/getActivity";
+import { getActivities } from "./axios/get-activities";
+import { getActivity } from "./axios/get-activity";
 
 export const activityKeys = {
   all: [{ feature: ACTIVITIES_ENDPOINT }] as const,

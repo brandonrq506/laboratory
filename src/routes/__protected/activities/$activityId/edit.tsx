@@ -4,7 +4,7 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { EditActivityForm } from "@/features/activities/components";
 import { Modal } from "@/components/core";
 import { activityByIdQueryOptions } from "@/features/activities/api/queries";
-import { convertSecondsToHHandMM } from "@/features/activities/utils/convertSecondsToHHandMM";
+import { convertSecondsToHHandMM } from "@/features/activities/utils/convert-seconds-to-hh-and-mm";
 import { createFileRoute } from "@tanstack/react-router";
 
 export const Route = createFileRoute(

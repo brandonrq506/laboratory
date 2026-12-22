@@ -15,7 +15,7 @@ import { scheduledTasks } from "@/test/store/tasks";
 import { server } from "@/test/server";
 import { useMoveTasks } from "../use-move-tasks";
 
-import type { ScheduledTaskAPI } from "@/features/tasks/types/scheduledTask";
+import type { ScheduledTaskAPI } from "@/features/tasks/types/scheduled-task";
 
 describe.each(SCHEDULED_LIST_CASES)(
   "useMoveTasks on the $label list",

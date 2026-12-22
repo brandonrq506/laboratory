@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 
 import type { ScheduledListQueryOptions } from "@/features/tasks/types/scheduled-list-query-options";
-import type { ScheduledTaskAPI } from "@/features/tasks/types/scheduledTask";
+import type { ScheduledTaskAPI } from "@/features/tasks/types/scheduled-task";
 
 const STABLE_EMPTY_ARRAY: ScheduledTaskAPI[] = [];
 

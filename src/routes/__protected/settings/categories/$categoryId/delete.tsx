@@ -1,4 +1,4 @@
-import { useDeleteCategory } from "@/features/categories/api/tanstack/useDeleteCategory";
+import { useDeleteCategory } from "@/features/categories/api/tanstack/use-delete-category";
 import { useNavigateBack } from "@/hooks";
 import { useSuspenseQuery } from "@tanstack/react-query";
 

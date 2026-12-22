@@ -3,7 +3,7 @@ import type {
   ScheduledGroupedItem,
   WrappedRoutineCard,
 } from "@/features/tasks/types/scheduled-grouped-card";
-import type { ScheduledTaskAPI } from "@/features/tasks/types/scheduledTask";
+import type { ScheduledTaskAPI } from "@/features/tasks/types/scheduled-task";
 
 import { groupRoutineTasks } from "../group-routine-tasks";
 

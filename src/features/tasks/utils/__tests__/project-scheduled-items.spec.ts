@@ -5,7 +5,7 @@ import type {
   WrappedRoutineCard,
 } from "@/features/tasks/types/scheduled-grouped-card";
 import type { ExpandedGroupMap } from "@/features/tasks/types/expanded-group-map";
-import type { ScheduledTaskWithEST } from "@/features/tasks/types/scheduledTaskWithEST";
+import type { ScheduledTaskWithEST } from "@/features/tasks/types/scheduled-task-with-est";
 
 import { CARD_TYPE } from "@/features/tasks/types/card-types";
 import { projectScheduledItems } from "../project-scheduled-items";

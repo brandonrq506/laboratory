@@ -24,7 +24,7 @@ import type {
   SetTempItems,
 } from "@/features/tasks/types/scheduled-list-source";
 import type { ScheduledRenderItem } from "@/features/tasks/types/scheduled-grouped-card";
-import type { ScheduledTaskAPI } from "@/features/tasks/types/scheduledTask";
+import type { ScheduledTaskAPI } from "@/features/tasks/types/scheduled-task";
 
 /** A list whose pin is a spy: lets specs read exactly what the controller pins. */
 const buildSource = (rawItems: ScheduledTaskAPI[]) =>

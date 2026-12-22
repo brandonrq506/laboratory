@@ -1,1 +1,1 @@
-export { ColorSelect } from "./ColorSelect";
+export { ColorSelect } from "./color-select";
