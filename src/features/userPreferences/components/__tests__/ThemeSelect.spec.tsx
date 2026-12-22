@@ -14,7 +14,7 @@ import { server } from "@/test/server";
 import userEvent from "@testing-library/user-event";
 
 // This suite runs in the DOM project, which does not start MSW globally.
-beforeAll(() => server.listen({ onUnhandledRequest: "error" }));
+beforeAll(() => server.listen({ onUnhandledFrame: "error" }));
 afterAll(() => server.close());
 
 beforeEach(() => localStorage.clear());

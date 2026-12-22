@@ -15,6 +15,8 @@ const domTestFiles = [
 
 const nodeTestFiles = ["src/**/{utils,-utils}/**/*.{test,spec}.ts"];
 
+const sameOriginApiUrl = "http://localhost:3000";
+
 export default defineConfig({
   resolve: {
     tsconfigPaths: true,
@@ -29,6 +31,8 @@ export default defineConfig({
     tailwindcss(),
   ],
   test: {
+    env: { VITE_API_URL: sameOriginApiUrl },
+    environmentOptions: { jsdom: { url: sameOriginApiUrl } },
     projects: [
       {
         extends: true,
