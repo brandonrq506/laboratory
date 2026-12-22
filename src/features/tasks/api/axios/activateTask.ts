@@ -1,5 +1,4 @@
 import { TASKS_ENDPOINT, apiV1 } from "@/libs/axios";
-import type { TaskActivateResponse } from "../../types/taskActivateResponse";
 
 export interface ActivateTaskInput {
   taskId: number;
@@ -12,6 +11,5 @@ export const activateTask = async ({
   timestamp,
 }: ActivateTaskInput) => {
   const URL = `${TASKS_ENDPOINT}/${taskId}/activate`;
-  const response = await apiV1.post<TaskActivateResponse>(URL, { timestamp });
-  return response.data;
+  await apiV1.post(URL, { timestamp });
 };
