@@ -5,6 +5,6 @@ export type CompletedTaskFormType = Pick<
   CompletedTaskAPI,
   "start_time" | "end_time"
 > & {
-  activity: Option;
+  activity: Option | null;
   note: string;
 };

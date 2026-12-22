@@ -18,6 +18,8 @@ export const EditActivityForm = ({ activityId, initialValues }: Props) => {
   const { mutateAsync } = useUpdateActivity();
 
   const onSubmit = async (values: CreateForm) => {
+    if (!values.category_id) return;
+
     await mutateAsync({
       activityId,
       activity: {
@@ -25,7 +27,7 @@ export const EditActivityForm = ({ activityId, initialValues }: Props) => {
           hours: values.exp_time_hours,
           minutes: values.exp_time_minutes,
         }),
-        category_id: values.category_id!.value,
+        category_id: values.category_id.value,
         max_seconds: hhmmToSeconds({
           hours: values.max_time_hours,
           minutes: values.max_time_minutes,

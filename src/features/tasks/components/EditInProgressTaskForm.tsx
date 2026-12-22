@@ -20,6 +20,8 @@ export const EditInProgressTaskForm = ({ task }: Props) => {
     data: InProgressFormType,
     dirtyFields: DirtyFields<InProgressFormType>,
   ) => {
+    if (!data.activity) return;
+
     mutate({
       taskId: task.id,
       task: {

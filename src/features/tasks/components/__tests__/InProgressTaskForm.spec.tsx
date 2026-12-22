@@ -95,4 +95,26 @@ describe("InProgressTaskForm", () => {
     expect(data.start_time).toBe(new Date(2026, 9, 19, 11, 30).toISOString());
     expect(dirtyFields.start_time).toBe(true);
   });
+
+  it("asks for an activity when it was cleared and does not submit", async () => {
+    const user = userEvent.setup();
+    const onSubmit = vi.fn();
+    render(
+      <InProgressTaskForm
+        task={task}
+        initialValues={initialValues(new Date(2026, 9, 19, 11, 0))}
+        onSubmit={onSubmit}
+      />,
+    );
+
+    await user.click(screen.getByRole("combobox"));
+    await user.clear(screen.getByRole("combobox"));
+    await user.keyboard("{Escape}");
+    await user.click(screen.getByRole("button", { name: "Update Task" }));
+
+    expect(
+      await screen.findByText("Please select an activity"),
+    ).toBeInTheDocument();
+    expect(onSubmit).not.toHaveBeenCalled();
+  });
 });

@@ -16,6 +16,8 @@ export const EditCompletedTaskForm = ({ task, fallbackNavigation }: Props) => {
   const navigateBack = useNavigateBack({ fallback: fallbackNavigation });
 
   const handleSubmit = (data: CompletedTaskFormType) => {
+    if (!data.activity) return;
+
     mutate({
       taskId: task.id,
       task: {
