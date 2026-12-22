@@ -1,99 +1,171 @@
-import {
-  Outlet,
-  RouterProvider,
-  createMemoryHistory,
-  createRootRoute,
-  createRoute,
-  createRouter,
-} from "@tanstack/react-router";
-import { fireEvent, render, screen, waitFor, within } from "@/test/test-utils";
+import { act, fireEvent, screen, waitFor } from "@/test/test-utils";
 import userEvent from "@testing-library/user-event";
 
 import { HttpResponse, http } from "msw";
 import { SCHEDULED_LIST_DATE, scheduledTasks } from "@/test/store/tasks";
-import { Route } from "@/routes/__protected/scheduled/route";
+import { ISO_DAY } from "@/features/day-windows/types/day-window";
 import { apiRoutes } from "@/test/handlers/api-routes";
+import { enterTimeAndLeaveInput } from "@/test/utils/enter-time-and-leave-input";
+import { renderScheduledPage } from "@/test/utils/render-scheduled-page";
 import { server } from "@/test/server";
-import { validateDateSearch } from "@/utils/search";
+import { unsetDayWindows } from "@/test/store/day-windows";
 
-const NEXT_DATE = "2030-01-16";
+const TUESDAY = SCHEDULED_LIST_DATE;
+const SATURDAY = "2030-01-19";
+const SUNDAY = "2030-01-20";
+const DAY_STARTS = new Map<number, string>([
+  [ISO_DAY.TUESDAY, "08:00"],
+  [ISO_DAY.WEDNESDAY, "10:00"],
+  [ISO_DAY.SATURDAY, "09:15"],
+]);
 
-const renderPage = async () => {
-  const root = createRootRoute({ component: Outlet });
-  const protectedRoute = createRoute({
-    getParentRoute: () => root,
-    id: "__protected",
-    component: Outlet,
-  });
-  const scheduled = createRoute({
-    getParentRoute: () => protectedRoute,
-    path: "scheduled",
-    component: Route.options.component,
-    validateSearch: (search) => validateDateSearch(search.date),
-  });
-  const timer = createRoute({
-    getParentRoute: () => protectedRoute,
-    path: "timer",
-    component: () => <p>Timer page</p>,
-  });
-  const router = createRouter({
-    routeTree: root.addChildren([
-      protectedRoute.addChildren([scheduled, timer]),
-    ]),
-    history: createMemoryHistory({
-      initialEntries: [`/scheduled?date=${SCHEDULED_LIST_DATE}`],
-    }),
-  });
-  await router.load();
-  render(<RouterProvider router={router} />);
-  return { router };
-};
+const typeStart = (value: string) =>
+  fireEvent.change(screen.getByLabelText("Start at"), { target: { value } });
 
-describe("scheduled page start time lifetime", () => {
+const findFirstTask = (time: string) =>
+  screen.findByRole("link", {
+    name: new RegExp(`${scheduledTasks[0].activity.display_name}.*${time}`),
+  });
+
+describe("scheduled page start time", () => {
   beforeEach(() => {
     vi.spyOn(window, "scrollTo").mockImplementation(() => undefined);
+    server.use(
+      http.get(apiRoutes.dayWindows, () =>
+        HttpResponse.json(
+          unsetDayWindows.map((dayWindow) => ({
+            ...dayWindow,
+            day_start: DAY_STARTS.get(dayWindow.day_of_week) ?? null,
+          })),
+        ),
+      ),
+    );
   });
 
   afterEach(() => vi.restoreAllMocks());
 
-  it("updates immediately, survives date changes, clears, and resets after leaving", async () => {
-    const user = userEvent.setup();
-    const { router } = await renderPage();
-    const input = await screen.findByLabelText("Starting at");
-    fireEvent.change(input, { target: { value: "06:30" } });
+  it.each([
+    { date: TUESDAY, value: "08:00", time: "08:00 AM" },
+    { date: SATURDAY, value: "09:15", time: "09:15 AM" },
+  ])("starts $date at that day's Day Start", async ({ date, value, time }) => {
+    const { input } = await renderScheduledPage(`/scheduled?date=${date}`);
 
-    const task = await screen.findByRole("link", {
-      name: new RegExp(scheduledTasks[0].activity.display_name),
-    });
-    expect(within(task).getByText("06:30 AM")).toBeInTheDocument();
-
-    await user.click(screen.getByRole("button", { name: "Next date" }));
-    await waitFor(() => {
-      expect(screen.getByLabelText("Date Filter")).toHaveValue(NEXT_DATE);
-    });
-    expect(screen.getByLabelText("Starting at")).toHaveValue("06:30");
-    expect(await screen.findByText("06:30 AM")).toBeInTheDocument();
-
-    await user.click(screen.getByRole("button", { name: "Clear" }));
-    expect(screen.getByLabelText("Starting at")).toHaveValue("");
-    expect(screen.queryByText("06:30 AM")).not.toBeInTheDocument();
-
-    fireEvent.change(input, { target: { value: "07:00" } });
-    await router.navigate({ to: "/timer" });
-    expect(await screen.findByText("Timer page")).toBeInTheDocument();
-    await router.navigate({ to: "/scheduled", search: { date: NEXT_DATE } });
-    expect(await screen.findByLabelText("Starting at")).toHaveValue("");
+    expect(input).toHaveValue(value);
+    expect(await findFirstTask(time)).toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: /^Reset to/ }),
+    ).not.toBeInTheDocument();
   });
 
-  it("keeps the input usable on an empty day", async () => {
-    server.use(http.get(apiRoutes.tasks, () => HttpResponse.json([])));
-    await renderPage();
+  it("resets a changed start to the Day Start", async () => {
+    const user = userEvent.setup();
+    const { input } = await renderScheduledPage(`/scheduled?date=${TUESDAY}`);
+    typeStart("06:30");
+    expect(await findFirstTask("06:30 AM")).toBeInTheDocument();
 
-    const input = await screen.findByLabelText("Starting at");
-    fireEvent.change(input, { target: { value: "00:00" } });
+    await user.click(screen.getByRole("button", { name: "Reset to 8:00 AM" }));
 
-    expect(await screen.findByText("No Tasks")).toBeInTheDocument();
-    expect(input).toHaveValue("00:00");
-    expect(screen.getByRole("button", { name: "Clear" })).toBeInTheDocument();
+    expect(await findFirstTask("08:00 AM")).toBeInTheDocument();
+    expect(input).toHaveValue("08:00");
+    expect(
+      screen.queryByRole("button", { name: /^Reset to/ }),
+    ).not.toBeInTheDocument();
+  });
+
+  it("has nothing to reset once the Day Start is typed back", async () => {
+    await renderScheduledPage(`/scheduled?date=${TUESDAY}`);
+    typeStart("06:30");
+    expect(
+      await screen.findByRole("button", { name: "Reset to 8:00 AM" }),
+    ).toBeInTheDocument();
+
+    typeStart("08:00");
+
+    expect(
+      screen.queryByRole("button", { name: /^Reset to/ }),
+    ).not.toBeInTheDocument();
+  });
+
+  it.each([
+    { changedStart: null, value: "08:00", time: "08:00 AM" },
+    { changedStart: "06:30", value: "06:30", time: "06:30 AM" },
+  ])(
+    "ignores an unfinished time and brings $value back on leaving",
+    async ({ changedStart, value, time }) => {
+      const { input } = await renderScheduledPage(`/scheduled?date=${TUESDAY}`);
+
+      if (changedStart) typeStart(changedStart);
+      typeStart("");
+      expect(await findFirstTask(time)).toBeInTheDocument();
+      expect(input).toHaveValue("");
+      fireEvent.blur(input);
+
+      await waitFor(() => expect(input).toHaveValue(value));
+      expect(await findFirstTask(time)).toBeInTheDocument();
+    },
+  );
+
+  it("keeps each date's changed start while moving between dates", async () => {
+    const user = userEvent.setup();
+    const { input } = await renderScheduledPage(`/scheduled?date=${TUESDAY}`);
+    typeStart("06:30");
+
+    await user.click(screen.getByRole("button", { name: "Next date" }));
+    expect(await findFirstTask("10:00 AM")).toBeInTheDocument();
+    expect(input).toHaveValue("10:00");
+
+    await user.click(screen.getByRole("button", { name: "Previous date" }));
+    expect(await findFirstTask("06:30 AM")).toBeInTheDocument();
+    expect(input).toHaveValue("06:30");
+  });
+
+  it("keeps a changed start after opening and closing a task", async () => {
+    const user = userEvent.setup();
+    const { input, router } = await renderScheduledPage(
+      `/scheduled?date=${TUESDAY}`,
+    );
+    typeStart("06:30");
+
+    await user.click(await findFirstTask("06:30 AM"));
+    expect(await screen.findByText("Open task")).toBeInTheDocument();
+    expect(input).toHaveValue("06:30");
+    act(() => router.history.back());
+
+    await waitFor(() => {
+      expect(screen.queryByText("Open task")).not.toBeInTheDocument();
+    });
+    expect(input).toHaveValue("06:30");
+  });
+
+  it("uses a Day Start changed in settings without a reload", async () => {
+    const { router } = await renderScheduledPage(`/scheduled?date=${TUESDAY}`);
+    const { href } = router.state.location;
+
+    await act(() => router.history.push("/settings"));
+    await screen.findByLabelText("Tuesday Day Start");
+    enterTimeAndLeaveInput("Tuesday Day Start", "07:45");
+    await act(() => router.history.push(href));
+
+    expect(await findFirstTask("07:45 AM")).toBeInTheDocument();
+    expect(screen.getByLabelText("Start at")).toHaveValue("07:45");
+  });
+
+  it("shows times only while a start is typed on a day without a Day Start", async () => {
+    const { input } = await renderScheduledPage(`/scheduled?date=${SUNDAY}`);
+    const { display_name } = scheduledTasks[0].activity;
+    expect(await screen.findByText(display_name)).toBeInTheDocument();
+    expect(input).toHaveValue("");
+    expect(screen.queryByText(/\d (AM|PM)$/)).not.toBeInTheDocument();
+
+    typeStart("07:00");
+    expect(await findFirstTask("07:00 AM")).toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: /^Reset to/ }),
+    ).not.toBeInTheDocument();
+
+    typeStart("");
+    await waitFor(() => {
+      expect(screen.queryByText(/\d (AM|PM)$/)).not.toBeInTheDocument();
+    });
   });
 });

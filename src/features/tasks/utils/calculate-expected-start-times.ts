@@ -6,22 +6,16 @@ import type {
 import { addSeconds, differenceInSeconds } from "date-fns";
 import { calculateTimelineStartTimes } from "@/utils/calculate-timeline-start-times";
 import { floorMilliseconds } from "@/utils";
-import { secondsInMinute } from "date-fns/constants";
-
-const DEFAULT_TASK_DURATION_MINUTES = 30;
-const DEFAULT_TASK_DURATION_SECONDS =
-  DEFAULT_TASK_DURATION_MINUTES * secondsInMinute;
-
-const getReservedSeconds = ({ activity }: ScheduledTaskAPI) =>
-  activity.exp_seconds > 0
-    ? activity.exp_seconds
-    : DEFAULT_TASK_DURATION_SECONDS;
 
 export const calculateScheduledTaskStartTimes = (
   tasks: readonly ScheduledTaskAPI[],
   startsAt: Date,
 ): ScheduledTaskWithEST[] =>
-  calculateTimelineStartTimes(tasks, startsAt, getReservedSeconds);
+  calculateTimelineStartTimes(
+    tasks,
+    startsAt,
+    ({ activity }) => activity.exp_seconds,
+  );
 
 /**
  * Calculates the expected start times for scheduled tasks

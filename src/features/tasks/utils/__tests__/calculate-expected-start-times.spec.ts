@@ -79,6 +79,18 @@ describe("calculateExpectedStartTimes", () => {
     );
   });
 
+  it("adds no time for a task without an expected time", () => {
+    const [first, second] = scheduledTasks;
+    const untimed = {
+      ...first,
+      activity: { ...first.activity, exp_seconds: 0 },
+    };
+
+    const result = calculateExpectedStartTimes([untimed, second], undefined);
+
+    expect(result[1].expected_start_time).toEqual(FIXED_TEST_DATE);
+  });
+
   it("works with no scheduled tasks", () => {
     const result = calculateExpectedStartTimes(undefined, undefined);
     expect(result).toEqual([]);
