@@ -21,10 +21,7 @@ export const ColorSelect = <T extends FieldValues>({
       label="Color"
       options={options}
       value={options.find((option) => option.value === value)}
-      onChange={(option) => {
-        const color = options.find((color) => color.value === option.value);
-        if (color) onChange(color.value);
-      }}
+      onChange={(option) => onChange(option.value)}
       onBlur={onBlur}
       name={name}
       ref={ref}

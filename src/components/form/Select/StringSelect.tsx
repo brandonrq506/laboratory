@@ -8,13 +8,13 @@ import {
   ListboxOption,
   ListboxOptions,
 } from "@headlessui/react";
-import type { StringOption } from "@/types/core";
+import type { Option } from "@/types/core";
 import type { StringSelectType } from "./types";
 import { clsx } from "clsx";
 
-type SelectRHFProps = {
-  value: StringOption | undefined;
-  onChange: (value: StringOption) => void;
+type SelectRHFProps<TValue extends string> = {
+  value: Option<TValue> | undefined;
+  onChange: (value: Option<TValue>) => void;
   onBlur?: () => void;
   disabled?: boolean;
   name: string;
@@ -22,9 +22,10 @@ type SelectRHFProps = {
   error?: string;
 };
 
-type Props = SelectRHFProps & StringSelectType;
+type Props<TValue extends string> = SelectRHFProps<TValue> &
+  StringSelectType<TValue>;
 
-export const StringSelect = ({
+export const StringSelect = <TValue extends string>({
   ref,
   description,
   label,
@@ -38,7 +39,7 @@ export const StringSelect = ({
   disabled = false,
   name,
   error,
-}: Props) => {
+}: Props<TValue>) => {
   return (
     <Field className="w-full">
       <Label
