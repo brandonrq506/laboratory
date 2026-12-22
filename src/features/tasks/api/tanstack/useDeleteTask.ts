@@ -24,7 +24,7 @@ export const useDeleteTask = () => {
       ]);
 
       // Remove task from all lists optimistically
-      queryClient.setQueriesData(listsQuery, (oldTasks: BaseTaskAPI[]) =>
+      queryClient.setQueriesData<BaseTaskAPI[]>(listsQuery, (oldTasks) =>
         removeById(oldTasks, taskId),
       );
 

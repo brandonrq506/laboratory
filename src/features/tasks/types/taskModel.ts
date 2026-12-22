@@ -6,7 +6,7 @@ export type TaskModel = BaseEntity & {
   end_time: string | null;
   note: string;
   optional_name: string | null;
-  position: number | null;
+  position: string | null;
   scheduled_at: string | null;
   start_time: string;
   status: TaskStatus;
