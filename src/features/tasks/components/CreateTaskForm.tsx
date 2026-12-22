@@ -21,8 +21,10 @@ export const CreateTaskForm = ({
   const date = parse(dateParam, "yyyy-MM-dd", startOfToday());
 
   const handleSubmit = async (data: FormType) => {
+    if (!data.activity) return;
+
     await mutateAsync({
-      activity_id: data.activity!.value,
+      activity_id: data.activity.value,
       start_time: data.start_time,
       end_time: data.end_time,
       status: data.status,

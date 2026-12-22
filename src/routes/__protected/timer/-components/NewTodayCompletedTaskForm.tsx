@@ -20,8 +20,10 @@ export const NewTodayCompletedTaskForm = () => {
   );
 
   const handleSubmit = (data: FormType) => {
+    if (!data.activity) return;
+
     mutate({
-      activity_id: data.activity!.value,
+      activity_id: data.activity.value,
       start_time: data.start_time,
       end_time: data.end_time,
       status: data.status,

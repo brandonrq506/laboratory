@@ -15,9 +15,8 @@ export const moveRoutineItem = async ({
   routine_id,
 }: Props) => {
   const URL = `${ROUTINES_ENDPOINT}/${routine_id}/items/move_drag`;
-  const response = await apiV1.patch(URL, {
+  await apiV1.patch(URL, {
     routine_item_id,
     new_position,
   });
-  return response.data;
 };

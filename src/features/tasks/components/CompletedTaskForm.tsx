@@ -30,7 +30,12 @@ export const CompletedTaskForm = ({ initialValues, task, onSubmit }: Props) => {
       onSubmit={handleSubmit((data) => onSubmit(data))}
       className="flex flex-col gap-y-2">
       <div className="flex items-center justify-between gap-2">
-        <ActivityComboBox control={control} name="activity" hideLabel />
+        <ActivityComboBox
+          control={control}
+          name="activity"
+          hideLabel
+          rules={{ required: "Please select an activity" }}
+        />
         <CategoryBadge category={task.activity.category} />
       </div>
 

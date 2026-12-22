@@ -20,6 +20,7 @@ describe("validateDateSearch", () => {
     ["a wrong format", "02-28-2026"],
     ["an empty string", ""],
     ["undefined", undefined],
+    ["a number, as the router parses ?date=2026", 2026],
   ])("falls back to today for %s", (_label, input) => {
     expect(validateDateSearch(input)).toEqual({ date: "2026-06-15" });
   });

@@ -1,6 +1,7 @@
 import type { BaseEntity } from "@/types/core";
-import type { CategoryEditableColumns } from "./category-editable-columns";
 
-export interface CategoryModel extends BaseEntity, CategoryEditableColumns {
+export interface CategoryModel extends BaseEntity {
+  color: string;
+  name: string;
   user_id: number;
 }

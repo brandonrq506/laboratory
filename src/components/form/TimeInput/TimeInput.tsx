@@ -6,7 +6,7 @@ import {
   Label,
 } from "@headlessui/react";
 import {
-  type FieldPath,
+  type FieldPathByValue,
   type FieldValues,
   type UseControllerProps,
   useController,
@@ -40,10 +40,13 @@ type CustomTimeProps = CustomTimeField & {
 
 type ControlledTimeInputProps<
   T extends FieldValues,
-  TName extends FieldPath<T>,
+  TName extends FieldPathByValue<T, string | null>,
 > = UseControllerProps<T, TName> & CustomTimeProps;
 
-export const TimeInput = <T extends FieldValues, TName extends FieldPath<T>>({
+export const TimeInput = <
+  T extends FieldValues,
+  TName extends FieldPathByValue<T, string | null>,
+>({
   defaultValue,
   disabled,
   name,

@@ -1,10 +1,10 @@
 import type { RoutineWithItems } from "../../types/routine-with-items";
 
 import { ROUTINES_ENDPOINT, apiV1 } from "@/libs/axios";
-import type { PostRoutineForm } from "../../types/routine-form";
+import type { RoutineEditableColumns } from "../../types/routine-editable-columns";
 
 type Props = {
-  routine: Partial<PostRoutineForm>;
+  routine: Partial<RoutineEditableColumns>;
   routineId: number;
 };
 

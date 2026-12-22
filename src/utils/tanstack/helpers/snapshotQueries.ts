@@ -16,10 +16,11 @@ type SnapshotQueriesFn = (
 ) => CacheSnapshot;
 
 export const snapshotQueries: SnapshotQueriesFn = (queryClient, queryKeys) => {
-  const entries = queryKeys.map((queryKey) => ({
-    queryKey,
-    value: queryClient.getQueryData(queryKey),
-  }));
+  const entries = queryKeys.flatMap((queryKey) =>
+    queryClient
+      .getQueriesData({ queryKey })
+      .map(([matchedKey, value]) => ({ queryKey: matchedKey, value })),
+  );
 
   const rollback = () => {
     for (const { queryKey, value } of entries) {

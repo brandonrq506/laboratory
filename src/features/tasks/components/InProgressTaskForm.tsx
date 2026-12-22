@@ -39,7 +39,12 @@ export const InProgressTaskForm = ({
       onSubmit={handleSubmit((data) => onSubmit(data, dirtyFields))}
       className="flex flex-col gap-y-2">
       <div className="flex items-center justify-between gap-2">
-        <ActivityComboBox control={control} name="activity" hideLabel />
+        <ActivityComboBox
+          control={control}
+          name="activity"
+          hideLabel
+          rules={{ required: "Please select an activity" }}
+        />
         <CategoryBadge category={task.activity.category} />
       </div>
 

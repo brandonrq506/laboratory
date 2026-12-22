@@ -24,8 +24,8 @@ export const useUpdateTask = () => {
       ]);
 
       // Update task on all lists optimistically
-      queryClient.setQueriesData(listsQuery, (oldTasks: BaseTaskAPI[]) =>
-        oldTasks.map((ot) => (ot.id === taskId ? { ...ot, ...task } : ot)),
+      queryClient.setQueriesData<BaseTaskAPI[]>(listsQuery, (oldTasks) =>
+        oldTasks?.map((ot) => (ot.id === taskId ? { ...ot, ...task } : ot)),
       );
 
       // Update details in case user clicks on task

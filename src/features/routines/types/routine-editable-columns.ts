@@ -1,4 +1,6 @@
+import type { WallClockTime } from "./wall-clock-time";
+
 export interface RoutineEditableColumns {
   name: string;
-  start_time: `${number}${number}:${number}${number}` | null;
+  start_time: WallClockTime | null;
 }

@@ -104,4 +104,36 @@ describe("CompletedTaskForm", () => {
     const notesTextArea = screen.getByLabelText("Notes");
     expect(notesTextArea).toHaveAttribute("rows", "4");
   });
+
+  it("asks for an activity when it was cleared and does not submit", async () => {
+    const user = userEvent.setup();
+    const onSubmit = vi.fn();
+    const task = completedTasks[0];
+
+    render(
+      <CompletedTaskForm
+        task={task}
+        onSubmit={onSubmit}
+        initialValues={{
+          start_time: task.start_time,
+          end_time: task.end_time,
+          activity: {
+            label: task.activity.display_name,
+            value: task.activity.id,
+          },
+          note: task.note,
+        }}
+      />,
+    );
+
+    await user.click(screen.getByRole("combobox"));
+    await user.clear(screen.getByRole("combobox"));
+    await user.keyboard("{Escape}");
+    await user.click(screen.getByRole("button", { name: "Update Task" }));
+
+    expect(
+      await screen.findByText("Please select an activity"),
+    ).toBeInTheDocument();
+    expect(onSubmit).not.toHaveBeenCalled();
+  });
 });

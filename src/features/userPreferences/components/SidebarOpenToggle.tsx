@@ -17,7 +17,7 @@ export const SidebarOpenToggle = () => {
     <Toggle
       checked={value}
       onChange={(value) =>
-        mutate({ key: USER_PREFERENCE_KEY.SIDEBAR_OPEN, value: String(value) })
+        mutate({ key: USER_PREFERENCE_KEY.SIDEBAR_OPEN, value: `${value}` })
       }
       label="Sidebar Open"
       description="Display sidebar icons and text labels"

@@ -9,15 +9,12 @@ import type {
   DateFilterOperators,
   ExactFilterOperators,
 } from "@/types/core/filters";
-import type { ApiQueryOptions } from "@/types/core";
-import type { CompletedTaskAPI } from "../types/completedTask";
-import type { InProgressTaskAPI } from "../types/inProgressTask";
-import type { ScheduledTaskAPI } from "../types/scheduledTask";
+import type { SortParams } from "@/types/core";
 
 import { TASK_STATUS, type TaskStatus } from "../types/task-status";
 
-export type TaskApiFilters = {
-  status?: ExactFilterOperators<TaskStatus>;
+type TaskApiFilters<S extends TaskStatus> = {
+  status: { eq: S };
   category_id?: ExactFilterOperators<number>;
   category_name?: ExactFilterOperators<string>;
   created_at?: DateFilterOperators;
@@ -26,6 +23,13 @@ export type TaskApiFilters = {
   scheduled_at?: DateFilterOperators;
   start_time?: DateFilterOperators;
 };
+
+type TaskSortField = "position" | "start_time";
+
+interface TaskListOptions<S extends TaskStatus> {
+  filter: TaskApiFilters<S>;
+  sort?: SortParams<TaskSortField>;
+}
 
 export const taskKeys = {
   all: [{ feature: TASKS_ENDPOINT }] as const,
@@ -37,7 +41,7 @@ export const taskKeys = {
         filter: { status: { eq: TASK_STATUS.SCHEDULED } },
       },
     ] as const,
-  list: ({ filter = {}, sort = {} }: ApiQueryOptions<TaskApiFilters>) =>
+  list: <S extends TaskStatus>({ filter, sort }: TaskListOptions<S>) =>
     [{ ...taskKeys.lists()[0], filter, sort }] as const,
   details: () => [{ ...taskKeys.all[0], entity: "details" }] as const,
   detail: (taskId: number) => [{ ...taskKeys.details()[0], taskId }] as const,
@@ -51,7 +55,7 @@ export const scheduledListQueryOptions = (
       filter: { status: { eq: TASK_STATUS.SCHEDULED }, scheduled_at },
       sort: { sort_by: "position", sort_order: "asc" },
     }),
-    queryFn: getTasks<ScheduledTaskAPI[]>,
+    queryFn: getTasks,
   });
 };
 
@@ -64,7 +68,7 @@ export const inProgressTasksQueryOptions = () => {
     queryKey: taskKeys.list({
       filter: { status: { eq: TASK_STATUS.IN_PROGRESS } },
     }),
-    queryFn: getTasks<InProgressTaskAPI[]>,
+    queryFn: getTasks,
   });
 };
 
@@ -77,7 +81,7 @@ export const todayCompletedTasksQueryOptions = () => {
       },
       sort: { sort_by: "start_time", sort_order: "desc" },
     }),
-    queryFn: getTasks<CompletedTaskAPI[]>,
+    queryFn: getTasks,
   });
 };
 
@@ -97,7 +101,7 @@ export const historyTasksQueryOptions = (date: string) => {
       },
       sort: { sort_by: "start_time", sort_order: "asc" },
     }),
-    queryFn: getTasks<CompletedTaskAPI[]>,
+    queryFn: getTasks,
   });
 };
 

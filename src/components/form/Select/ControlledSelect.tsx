@@ -1,12 +1,17 @@
 import {
+  type FieldPathByValue,
   type FieldValues,
   type UseControllerProps,
   useController,
 } from "react-hook-form";
+import type { Option } from "@/types/core";
 import { Select } from "./Select";
 import type { SelectType } from "./types";
 
-type ControlledSelectType<T extends FieldValues> = UseControllerProps<T> &
+type ControlledSelectType<T extends FieldValues> = UseControllerProps<
+  T,
+  FieldPathByValue<T, Option | null>
+> &
   SelectType;
 
 export const ControlledSelect = <T extends FieldValues>({

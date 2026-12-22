@@ -1,4 +1,4 @@
-import type { Option, StringOption } from "@/types/core";
+import type { Option } from "@/types/core";
 
 export type SelectType = {
   description?: string;
@@ -9,11 +9,11 @@ export type SelectType = {
   showAsterisk?: boolean;
 };
 
-export type StringSelectType = {
+export type StringSelectType<TValue extends string> = {
   description?: string;
   label: string;
   hideErrorMessage?: boolean;
   hideLabel?: boolean;
-  options: StringOption[];
+  options: Option<TValue>[];
   showAsterisk?: boolean;
 };

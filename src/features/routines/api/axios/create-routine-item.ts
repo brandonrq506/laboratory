@@ -24,7 +24,5 @@ export const createRoutineItem = async (payload: CreateRoutineItemPayload) => {
       ? { activity_id: payload.activityId }
       : { nested_routine_id: payload.nestedRoutineId };
 
-  const response = await apiV1.post(URL, body);
-
-  return response.data;
+  await apiV1.post(URL, body);
 };

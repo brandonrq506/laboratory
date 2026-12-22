@@ -75,13 +75,15 @@ export const ActivityTable = () => {
     initialState: { sorting: [{ id: "display_name", desc: false }] },
   });
 
+  const globalFilter: unknown = table.state.globalFilter;
+
   return (
     <div>
       <div className="w-1/2 p-0.5 pb-2">
         <StateInputText
           role="search"
           placeholder="Search..."
-          value={table.state.globalFilter ?? ""}
+          value={typeof globalFilter === "string" ? globalFilter : ""}
           onChange={(e) => table.setGlobalFilter(String(e.target.value))}
         />
       </div>

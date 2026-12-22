@@ -9,17 +9,23 @@ type DateBetweenValue = {
   to: string;
 };
 
-// Date filter operators (string = ISO 8601 date | 'yesterday' | 'today' | 'tomorrow')
-export type DateFilterOperators = {
-  is_null?: boolean;
-  is_in_the_last?: DateInTheLastValue;
-  is_equal_to?: string;
-  is_between?: DateBetweenValue;
-  is_after?: string;
-  is_before?: string;
-  is_on_or_after?: string;
-  is_on_or_before?: string;
+type DateFilterValues = {
+  is_null: boolean;
+  is_in_the_last: DateInTheLastValue;
+  is_equal_to: string;
+  is_between: DateBetweenValue;
+  is_after: string;
+  is_before: string;
+  is_on_or_after: string;
+  is_on_or_before: string;
 };
+
+type ExactlyOne<T> = {
+  [K in keyof T]: Record<K, T[K]> & Partial<Record<Exclude<keyof T, K>, never>>;
+}[keyof T];
+
+// Date filter operators (string = ISO 8601 date | 'yesterday' | 'today' | 'tomorrow')
+export type DateFilterOperators = ExactlyOne<DateFilterValues>;
 
 // String filter operators
 export type StringFilterOperators = {
