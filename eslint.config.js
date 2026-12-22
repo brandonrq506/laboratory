@@ -5,7 +5,6 @@ import pluginQuery from "@tanstack/eslint-plugin-query";
 import testingLibrary from "eslint-plugin-testing-library";
 import eslintConfigPrettier from "eslint-config-prettier";
 import pluginReactHooks from "eslint-plugin-react-hooks";
-import reactCompiler from "eslint-plugin-react-compiler";
 import { reactRefresh } from "eslint-plugin-react-refresh";
 import pluginRouter from "@tanstack/eslint-plugin-router";
 
@@ -21,7 +20,6 @@ export default [
   {
     plugins: {
       "react-hooks": pluginReactHooks,
-      "react-compiler": reactCompiler,
     },
   },
   {
@@ -86,7 +84,7 @@ export default [
       "no-useless-concat": "error",
       "no-useless-return": "error",
       "no-var": "error",
-      "react-compiler/react-compiler": "error",
+      "react-hooks/hooks": "error",
       "object-shorthand": "error",
       "prefer-arrow-callback": "error",
       "prefer-const": "error",
