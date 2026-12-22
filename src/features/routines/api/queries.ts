@@ -5,7 +5,6 @@ import type {
   DateFilterOperators,
   StringFilterOperators,
 } from "@/types/core/filters";
-import type { ApiQueryOptions } from "@/types/core";
 import { getNestableCandidateRoutines } from "./axios/get-nestable-candidate-routines";
 import { getRoutine } from "./axios/getRoutine";
 import { getRoutines } from "./axios/getRoutines";
@@ -20,8 +19,8 @@ type RoutineFilters = {
 export const routineKeys = {
   all: [{ feature: ROUTINES_ENDPOINT }] as const,
   lists: () => [{ ...routineKeys.all[0], entity: "list" }] as const,
-  list: ({ filter = {}, sort }: ApiQueryOptions<RoutineFilters>) =>
-    [{ ...routineKeys.lists()[0], filter, sort }] as const,
+  list: (filter: RoutineFilters = {}) =>
+    [{ ...routineKeys.lists()[0], filter }] as const,
   details: () => [{ ...routineKeys.all[0], entity: "details" }] as const,
   detail: (routineId: number) =>
     [{ ...routineKeys.details()[0], routineId }] as const,
@@ -38,21 +37,21 @@ export const routineByIdQueryOptions = (routineId: number) => {
 
 export const routineListQueryOptions = () => {
   return queryOptions({
-    queryKey: routineKeys.list({}),
+    queryKey: routineKeys.list(),
     queryFn: getRoutines,
   });
 };
 
 export const routineVisibleListQueryOptions = () => {
   return queryOptions({
-    queryKey: routineKeys.list({ filter: { hidden_at: { is_null: true } } }),
+    queryKey: routineKeys.list({ hidden_at: { is_null: true } }),
     queryFn: getRoutines,
   });
 };
 
 export const routineHiddenListQueryOptions = () => {
   return queryOptions({
-    queryKey: routineKeys.list({ filter: { hidden_at: { is_null: false } } }),
+    queryKey: routineKeys.list({ hidden_at: { is_null: false } }),
     queryFn: getRoutines,
   });
 };

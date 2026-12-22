@@ -9,7 +9,7 @@ import {
   ListboxOptions,
 } from "@headlessui/react";
 import type { Option } from "@/types/core";
-import type { StringSelectType } from "./types";
+import type { SelectType } from "./types";
 import { clsx } from "clsx";
 
 type SelectRHFProps<TValue extends string> = {
@@ -22,8 +22,7 @@ type SelectRHFProps<TValue extends string> = {
   error?: string;
 };
 
-type Props<TValue extends string> = SelectRHFProps<TValue> &
-  StringSelectType<TValue>;
+type Props<TValue extends string> = SelectRHFProps<TValue> & SelectType<TValue>;
 
 export const StringSelect = <TValue extends string>({
   ref,
