@@ -1,4 +1,5 @@
 import type { UserPreference } from "../types/userPreference";
+import { isUserPreference } from "./is-user-preference";
 
 const PREFERENCES_KEY = "preferences";
 
@@ -24,7 +25,9 @@ export const getPreferencesFromLocalStorage = ():
     const preferences = localStorage.getItem(PREFERENCES_KEY);
     const parsed: unknown = preferences ? JSON.parse(preferences) : undefined;
 
-    return Array.isArray(parsed) ? (parsed as UserPreference[]) : undefined;
+    return Array.isArray(parsed) && parsed.every(isUserPreference)
+      ? parsed
+      : undefined;
   } catch (error) {
     console.error("Error retrieving preferences from localStorage:", error);
     return undefined;

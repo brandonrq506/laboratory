@@ -29,6 +29,17 @@ describe("userPreferences localStorage utils", () => {
     expect(getPreferencesFromLocalStorage()).toBeUndefined();
   });
 
+  it.each([
+    ["a null entry", [null]],
+    ["an entry missing its value", [{ preference_id: 1, key: "theme" }]],
+    ["one bad entry among good ones", [...sample, { key: "theme" }]],
+    ["something that is not a list", { theme: "dark" }],
+  ])("returns undefined when storage holds %s", (_label, stored) => {
+    localStorage.setItem(key, JSON.stringify(stored));
+
+    expect(getPreferencesFromLocalStorage()).toBeUndefined();
+  });
+
   it("swallows setItem errors and logs", () => {
     const spy = vi.spyOn(console, "error").mockImplementation(() => {});
     vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
