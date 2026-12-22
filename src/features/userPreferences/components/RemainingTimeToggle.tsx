@@ -21,7 +21,7 @@ export const RemainingTimeToggle = () => {
       onChange={(value) =>
         mutate({
           key: USER_PREFERENCE_KEY.SHOW_REMAINING_TIME,
-          value: String(value),
+          value: `${value}`,
         })
       }
       label="Show Remaining Time"

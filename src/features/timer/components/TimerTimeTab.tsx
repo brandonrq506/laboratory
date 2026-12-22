@@ -15,7 +15,7 @@ export const TimerTimeTab = ({ children }: PropsWithChildren) => {
     if (!preference) return;
     mutate({
       key: USER_PREFERENCE_KEY.SHOW_REMAINING_TIME,
-      value: String(!showRemainingTime),
+      value: `${!showRemainingTime}`,
     });
   };
 

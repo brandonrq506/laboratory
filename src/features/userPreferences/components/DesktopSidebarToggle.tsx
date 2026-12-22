@@ -15,7 +15,7 @@ export const DesktopSidebarToggle = () => {
   const isOpen = sidebar_open.value === "true";
 
   const handleToggle = () => {
-    mutate({ key: USER_PREFERENCE_KEY.SIDEBAR_OPEN, value: String(!isOpen) });
+    mutate({ key: USER_PREFERENCE_KEY.SIDEBAR_OPEN, value: `${!isOpen}` });
   };
 
   return (
