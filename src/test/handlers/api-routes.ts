@@ -6,6 +6,8 @@ export const apiRoutes = {
   activityOptions: `${API_V1_URL}/activities/*`,
   categories: `${API_V1_URL}/categories`,
   category: `${API_V1_URL}/categories/:categoryId`,
+  dayWindow: `${API_V1_URL}/day_windows/:dayOfWeek`,
+  dayWindows: `${API_V1_URL}/day_windows`,
   deleteScheduledTasks: `${API_V1_URL}/tasks/delete_scheduled`,
   me: `${API_V1_URL}/me`,
   protected: `${API_V1_URL}/protected`,

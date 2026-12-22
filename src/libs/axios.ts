@@ -36,6 +36,7 @@ apiV1.interceptors.response.use(
 // ENDPOINTS
 export const ACTIVITIES_ENDPOINT = "/activities";
 export const CATEGORIES_ENDPOINT = "/categories";
+export const DAY_WINDOWS_ENDPOINT = "/day_windows";
 export const ME_ENDPOINT = "/me";
 export const ROUTINES_ENDPOINT = "/routines";
 export const SESSION_ENDPOINT = "/session";
