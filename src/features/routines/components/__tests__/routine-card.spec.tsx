@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen } from "@/test/test-utils";
 import { RoutineCard } from "../routine-card";
 
 import { routines } from "@/test/store/routines";
