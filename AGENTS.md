@@ -1,41 +1,31 @@
 # AGENTS.md
 
-Laboratory is a personal productivity app. This repo is its frontend; the Rails API it calls is the sibling repo `../laboratory-api`.
+Laboratory is a personal productivity app. This repo is its frontend; the Rails API it calls is the sibling repo `../laboratory-api`. One person maintains it, so prefer less code and fewer new mechanisms.
 
-## Read first
+## Before code
 
-- **Naming** a type, util, constant or test: `GLOSSARY.md`. Use its terms over the ones it lists under _Avoid_.
-- **Typing an API request or response**: the matching serializer, controller and model in `../laboratory-api/app`. Response types and MSW mocks here are handwritten, so they can be wrong.
+When a ticket needs new files, write the plan first. For each file, give:
+
+- the job it does, its rough size and the requirement that needs it
+- the strongest existing way to do that job, in this app or its libraries, after opening its source
+
+Give the plan and the ticket to a fresh agent told only: "Follow `docs/design-review.md`". Apply its verdicts, then start coding. The pull request says which verdicts you rejected and why, and which requirement cost the most code.
+
+## What the code doesn't show
+
+- **Naming a type, util, constant or test:** use the terms in `GLOSSARY.md`, not the ones it lists under _Avoid_.
+- **Typing an API request or response:** check the serializer, controller and model in `../laboratory-api/app`. Response types and MSW mocks here are handwritten, so they can be wrong.
 - **Changing how a query or mutation fetches, caches or updates**: the current TanStack Query docs page for it. Search with `npx -y @tanstack/cli search-docs "<topic>" --library query --framework react`, pick a React guide or reference page, then read it with `npx -y @tanstack/cli doc query <path>`, where `<path>` is the URL after `/docs/`, minus any `#` anchor.
+- **Libraries own the hard parts:** TanStack Query owns server state, request order and save status. Headless UI owns keyboard and screen reader behavior.
+- **`useEffect`** is for syncing with something outside React. Before adding one, rule out the alternatives in React's "You Might Not Need an Effect". The pull request says why it is needed.
+- **Entity types:** `types/[entity].ts` holds everything about one entity, because those types change together. Form values go in `types/[entity]-form.ts`.
 
-## Where code goes
+## Finish
 
-- `.tsx` files hold components and their prop types. Other types and helper functions go in `.ts` files.
-- Code used by one feature goes in `src/features/[feature]`, with types in `types/` and helpers in `utils/`. Shared code goes in `src/types` and `src/utils`.
-- Group types that change together. `types/[entity].ts` holds everything about one entity: its constants, what the API returns and what it accepts. Form values go in `types/[entity]-form.ts`. Any other type that only one file uses lives in that file.
-- Before adding a file, open its closest existing equivalent and mirror its structure.
+`npm run check:changed` is the quick check while working. The change is done when:
 
-## Code style
-
-- Ask before adding a `useEffect`, and say which alternatives from React's "You Might Not Need an Effect" you ruled out.
-- Ask before using `any`, and say which alternatives you ruled out.
-- Use `interface` by default, and `type` for unions and computed types.
-- Let TypeScript infer types where it can, and build on a library's own types when wrapping it.
-- Use `date-fns` for date and time logic.
-- Put a blank line between the distinct blocks of a function: guards, setup, each rule, the result.
-
-## Tests
-
-- Specs go in a `__tests__` folder beside the code they test.
-- Import `render` and `screen` from `@/test/test-utils`, which adds the app's providers.
-- Mock the API with MSW: default handlers in `src/test/handlers`, URLs from its `api-routes.ts`, and `server.use` for one spec's special case.
-- Reuse the data in `src/test/store` and the helpers in `src/test/utils` before writing new ones.
-
-## Verification
-
-1. After each step, run `npm run check:changed`. It checks types, then lints uncommitted files and runs the tests they affect.
-2. When the whole change is done, review the full diff as a refactoring pass. Then use `/code-review` and `/simplify`.
-3. Finish with one passing run of `npm run linters`. It covers the whole project and also fixes formatting and lint in place.
+1. `npm run linters` passes. It also fixes formatting in place.
+2. `/code-review` has run, and a fresh agent has reviewed the diff the same way as the plan.
 
 ## Pull requests
 

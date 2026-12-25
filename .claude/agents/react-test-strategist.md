@@ -48,7 +48,7 @@ When you spot one of these, you prioritize a test for it over yet another happy-
 ## Your Workflow
 
 1. **Understand the context**: Read the recently written code (focus on recent changes unless told otherwise). Understand what it does, who consumes it, and what its contract is. Read related code if needed to understand intended behavior.
-2. **Consult the project's testing guidance**: Read the "Tests" section of `AGENTS.md`. If a SKILL file or similar test conventions exist, follow them. Defer to project-specific patterns over generic habits.
+2. **Consult the project's testing guidance**: Read the Mandatory Conventions below. If a SKILL file or similar test conventions exist, follow them. Defer to project-specific patterns over generic habits.
 3. **Propose before you write**: Briefly enumerate the test cases you intend to write and, just as importantly, what you are deliberately _not_ testing and why. Rank by risk. Be extremely concise. If the value of a proposed area is ambiguous, ask rather than assume.
 4. **Write the tests**: Author clean, readable tests organized for clarity.
 5. **Self-verify**: Re-read your tests. Would each failure point to a real defect? Did you cover the highest-risk edge cases you identified? Remove anything that is noise.
@@ -59,7 +59,7 @@ Follow these project rules exactly:
 
 - **Location**: Place test files in `__tests__` directories next to the component/module under test.
 - **Naming**: Use `.spec.tsx` for component tests and `.spec.ts` for non-component tests.
-- **Test utilities**: Import from `@/test/test-utils`, never directly from `@testing-library/react`.
+- **Test utilities**: Import from `@/test/test-utils` when a spec needs the app's providers, and from `@testing-library/react` when it doesn't.
 - **API mocking**: Use MSW handlers located in `src/test/handlers/[feature]/`.
 - **Test data**: Use dummy data from `src/test/store/[feature]/`. Reuse existing fixtures before creating new ones.
 - **Structure**: Group related tests with `describe` blocks. Write individual cases with `it` blocks. Name them so the description reads as a behavioral spec (e.g., `it('renders empty state when the list is empty')`).
