@@ -1,6 +1,6 @@
-import { SlashIcon, WifiIcon } from "@heroicons/react/24/outline";
 import { ComboboxInput } from "@headlessui/react";
 import { MagnifyingGlassIcon } from "@heroicons/react/20/solid";
+import { OfflineIcon } from "@/components/core";
 
 import { useOnlineStatus } from "@/hooks";
 
@@ -23,14 +23,13 @@ export const AddTasksSearch = ({
 
   return (
     <label className="flex h-full flex-1 cursor-text items-center pl-4">
-      <span className="text-foreground-subtle relative">
+      <span className="text-foreground-subtle">
         {isOnline ? (
           <MagnifyingGlassIcon className="size-5" aria-hidden />
         ) : (
           <>
             <span className="sr-only">No Network</span>
-            <WifiIcon className="size-5" aria-hidden />
-            <SlashIcon className="absolute inset-0 size-5" aria-hidden />
+            <OfflineIcon />
           </>
         )}
       </span>

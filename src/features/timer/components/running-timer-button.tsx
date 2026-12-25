@@ -1,17 +1,12 @@
 import { useCompleteTask } from "@/features/tasks/api/tanstack/use-complete-task";
 import { useOnlineStatus } from "@/hooks";
 
-import {
-  ArrowPathIcon,
-  SlashIcon,
-  StopIcon,
-  WifiIcon,
-} from "@heroicons/react/24/solid";
+import { ArrowPathIcon, StopIcon } from "@heroicons/react/24/solid";
+import { IconButton, OfflineIcon } from "@/components/core";
 import {
   type InProgressTaskAPI,
   TASK_STATUS,
 } from "@/features/tasks/types/task";
-import { IconButton } from "@/components/core";
 
 import { calculateTimesOnCompletion } from "../utils/calculate-times-on-completion";
 
@@ -25,14 +20,9 @@ export const RunningTimerButton = ({ task }: Props) => {
 
   if (!isOnline) {
     return (
-      <IconButton
-        shape="circle"
-        variant="primary"
-        disabled
-        className="relative">
+      <IconButton shape="circle" variant="primary" disabled>
         <span className="sr-only">No Network button</span>
-        <WifiIcon aria-hidden className="size-5" />
-        <SlashIcon aria-hidden className="absolute inset-0 m-auto size-6" />
+        <OfflineIcon />
       </IconButton>
     );
   }
