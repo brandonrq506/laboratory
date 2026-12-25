@@ -1,5 +1,6 @@
 import { ChevronDownIcon, ChevronRightIcon } from "@heroicons/react/24/outline";
 import { IconButton } from "@/components/core";
+import { TASKS } from "@/constants/entities";
 
 interface Props {
   routineApplicationId: number;
@@ -15,7 +16,7 @@ export const RoutineGroupExpandToggle = ({
   onToggle,
 }: Props) => (
   <IconButton
-    aria-label={`${routineName} tasks`}
+    aria-label={`${routineName} ${TASKS.toLowerCase()}`}
     aria-expanded={expanded}
     onClick={() => onToggle(routineApplicationId)}>
     {expanded ? (
