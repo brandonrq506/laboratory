@@ -4,17 +4,14 @@ import { PlusIcon } from "@heroicons/react/24/solid";
 import { ADD } from "@/constants/actions";
 import { TASKS } from "@/constants/entities";
 
-import type { InsertMode } from "../types/task";
-
 interface Props {
   date?: string;
-  insertMode: InsertMode;
 }
 
-export const AddTasksLink = ({ date, insertMode }: Props) => {
+export const AddTasksLink = ({ date }: Props) => {
   const target = date
-    ? linkOptions({ to: "/scheduled/add", search: { date, insertMode } })
-    : linkOptions({ to: "/timer/add", search: { insertMode } });
+    ? linkOptions({ to: "/scheduled/add", search: { date } })
+    : linkOptions({ to: "/timer/add" });
 
   return (
     <Link

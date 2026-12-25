@@ -5,8 +5,8 @@ import {
   SortableTaskList,
   TimerScheduledCardContent,
 } from "@/features/tasks/components";
+import { AddTasksLink } from "@/features/tasks/components/add-tasks-link";
 import { Loading } from "@/components/core";
-import { ScheduledTaskListActions } from "@/features/tasks/components/scheduled-task-list-actions";
 import { SectionHeaderWithAction } from "@/components/layout";
 import { TaskErrorList } from "@/features/tasks/components/task-error-list";
 
@@ -25,7 +25,7 @@ export const ScheduledTaskList = () => {
         <SectionHeaderWithAction
           title="Scheduled Tasks"
           className="pr-2.5"
-          action={<ScheduledTaskListActions />}
+          action={<AddTasksLink />}
         />
         <Loading className="mx-auto my-10" sizeStyles="size-10" />
       </div>
@@ -40,7 +40,7 @@ export const ScheduledTaskList = () => {
       <SectionHeaderWithAction
         title="Scheduled Tasks"
         className="pr-2.5"
-        action={<ScheduledTaskListActions />}
+        action={<AddTasksLink />}
       />
       <SortableTaskList
         items={list.items}
