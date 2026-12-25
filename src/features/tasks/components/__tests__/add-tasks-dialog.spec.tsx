@@ -197,6 +197,16 @@ describe("AddTasksDialog searching", () => {
     expect(search).toHaveValue("br");
   });
 
+  it("keeps the search text when the search loses focus", async () => {
+    const { dialog, user } = await openAddTasksDialog();
+    const search = dialog.getByRole("combobox", { name: "Search" });
+
+    await user.type(search, "br");
+    fireEvent.blur(search);
+
+    expect(search).toHaveValue("br");
+  });
+
   it("focuses the search on a computer, where Enter adds the first result", async () => {
     const { added, dialog, user } = await openAddTasksDialog();
 

@@ -40,7 +40,7 @@ export const AddTasksSearch = ({
         autoComplete="off"
         autoFocus={autoFocus}
         placeholder={placeholder}
-        value={query}
+        displayValue={() => query}
         onChange={(event) => onChange(event.target.value)}
         className="text-foreground placeholder:text-foreground-subtle h-full min-w-0 flex-1 border-0 bg-transparent px-2 focus:ring-0 [&::-webkit-search-cancel-button]:hidden"
       />
