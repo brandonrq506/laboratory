@@ -4,16 +4,16 @@ import { INSERT_MODE, type InsertMode } from "@/features/tasks/types/task";
 import { useState } from "react";
 
 import { BarsArrowDownIcon, BarsArrowUpIcon } from "@heroicons/react/24/solid";
-import { AddScheduledTaskMenu } from "./add-scheduled-task-menu";
+import { AddTasksLink } from "./add-tasks-link";
 
 const APPEND_BUTTON_TEXT = "Append new tasks";
 const PREPEND_BUTTON_TEXT = "Prepend new tasks";
 
 type Props = {
-  scheduledAt?: string;
+  date?: string;
 };
 
-export const ScheduledTaskListActions = ({ scheduledAt }: Props) => {
+export const ScheduledTaskListActions = ({ date }: Props) => {
   const [insertMode, setInsertMode] = useState<InsertMode>(INSERT_MODE.APPEND);
 
   return (
@@ -40,7 +40,7 @@ export const ScheduledTaskListActions = ({ scheduledAt }: Props) => {
         </IconButton>
       )}
 
-      <AddScheduledTaskMenu insertMode={insertMode} scheduledAt={scheduledAt} />
+      <AddTasksLink date={date} insertMode={insertMode} />
     </div>
   );
 };

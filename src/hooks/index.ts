@@ -1,3 +1,4 @@
+export { useAreaAboveKeyboard } from "./use-area-above-keyboard";
 export { useDisclosure } from "./use-disclosure";
 export { useKeyboardVisible } from "./use-keyboard-visible";
 export { useNavigateBack } from "./use-navigate-back";

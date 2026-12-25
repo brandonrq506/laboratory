@@ -35,13 +35,19 @@ export const QueryStatusIndicator = ({ status, reset, className }: Props) => {
     <div className={clsx("inline-flex items-center", className)}>
       {status === "pending" && <Loading sizeStyles="size-5" />}
       {status === "success" && (
-        <CheckCircleIcon className="text-success-text size-5" aria-hidden />
+        <>
+          <CheckCircleIcon className="text-success-text size-5" aria-hidden />
+          <span className="sr-only">Saved</span>
+        </>
       )}
       {status === "error" && (
-        <ExclamationCircleIcon
-          className="animate-shake text-danger-text size-5"
-          aria-hidden
-        />
+        <>
+          <ExclamationCircleIcon
+            className="animate-shake text-danger-text size-5"
+            aria-hidden
+          />
+          <span className="sr-only">Not saved</span>
+        </>
       )}
     </div>
   );

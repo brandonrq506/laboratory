@@ -7,6 +7,7 @@ export const useCreateScheduledTask = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
+    scope: { id: "task-order" },
     mutationFn: createScheduledTask,
 
     onSuccess: () => {

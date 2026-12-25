@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 
 export const useOnlineStatus = () => {
-  const [isOnline, setIsOnline] = useState(true);
+  const [isOnline, setIsOnline] = useState(() => navigator.onLine);
 
   useEffect(() => {
     const handleOnline = () => setIsOnline(true);
