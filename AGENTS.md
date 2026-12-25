@@ -6,6 +6,7 @@ Laboratory is a personal productivity app. This repo is its frontend; the Rails 
 
 - **Naming** a type, util, constant or test: `GLOSSARY.md`. Use its terms over the ones it lists under _Avoid_.
 - **Typing an API request or response**: the matching serializer, controller and model in `../laboratory-api/app`. Response types and MSW mocks here are handwritten, so they can be wrong.
+- **Changing how a query or mutation fetches, caches or updates**: the current TanStack Query docs page for it. Search with `npx -y @tanstack/cli search-docs "<topic>" --library query --framework react`, pick a React guide or reference page, then read it with `npx -y @tanstack/cli doc query <path>`, where `<path>` is the URL after `/docs/`, minus any `#` anchor.
 
 ## Where code goes
 

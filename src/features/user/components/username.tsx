@@ -1,9 +1,10 @@
-import { useUser } from "../api/tanstack/use-user";
+import { useQuery } from "@tanstack/react-query";
+import { userQueryOptions } from "../api/queries";
 
 import { formatUsername } from "../utils/format-username";
 
 export const Username = () => {
-  const { data, isSuccess } = useUser();
+  const { data, isSuccess } = useQuery(userQueryOptions());
 
   if (!isSuccess) return null;
 

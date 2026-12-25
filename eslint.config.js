@@ -43,7 +43,7 @@ const LIBRARIES_AND_SHARED_CODE_COME_FIRST = [
 /** @type {import('eslint').Linter.Config[]} */
 export default [
   ...pluginRouter.configs["flat/recommended"],
-  ...pluginQuery.configs["flat/recommended"],
+  ...pluginQuery.configs["flat/recommended-strict"],
   reactRefresh.configs.vite(),
   {
     files: ["**/*.spec.{ts,tsx}", "**/*.test.{ts,tsx}"],
