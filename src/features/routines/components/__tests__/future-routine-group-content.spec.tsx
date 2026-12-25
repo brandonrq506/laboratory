@@ -16,7 +16,7 @@ import {
   createTestQueryClient,
 } from "@/test/utils/query-client";
 import {
-  expectBystanderUntouched,
+  expectBystanderNotWritten,
   seedBystander,
 } from "@/test/utils/scheduled-list-isolation";
 import {
@@ -119,7 +119,7 @@ describe("FutureRoutineGroupContent", () => {
     await waitFor(() => {
       expect(queryClient.isMutating()).toBe(0);
     });
-    expectBystanderUntouched(queryClient, timerQueryOptions);
+    expectBystanderNotWritten(queryClient, timerQueryOptions);
   });
 
   it("cancel closes the dialog and deletes nothing", async () => {

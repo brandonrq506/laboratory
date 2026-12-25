@@ -35,12 +35,21 @@ export const seedBystander = (
 
 /* MSW serves the same tasks for both filters, so comparing data proves nothing;
    cache metadata does. */
-export const expectBystanderUntouched = (
+export const expectBystanderNotWritten = (
   queryClient: QueryClient,
   { queryKey }: ScheduledListQueryOptions,
 ) => {
-  const state = queryClient.getQueryState(queryKey);
+  expect(queryClient.getQueryState(queryKey)?.dataUpdatedAt).toBe(
+    BYSTANDER_SEEDED_AT,
+  );
+};
 
-  expect(state?.dataUpdatedAt).toBe(BYSTANDER_SEEDED_AT);
+export const expectBystanderUntouched = (
+  queryClient: QueryClient,
+  listQueryOptions: ScheduledListQueryOptions,
+) => {
+  const state = queryClient.getQueryState(listQueryOptions.queryKey);
+
+  expectBystanderNotWritten(queryClient, listQueryOptions);
   expect(state?.isInvalidated).toBe(false);
 };
