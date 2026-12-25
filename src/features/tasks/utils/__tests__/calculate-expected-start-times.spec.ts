@@ -1,4 +1,5 @@
 import { inProgressTasks, scheduledTasks } from "@/test/store/tasks";
+import type { TaskAPI } from "../../types/task";
 import { calculateExpectedStartTimes } from "../calculate-expected-start-times";
 
 describe("calculateExpectedStartTimes", () => {
@@ -15,23 +16,17 @@ describe("calculateExpectedStartTimes", () => {
   });
 
   it("handles when scheduled tasks go beyond the end of the day", () => {
-    // Using large exp_seconds values to ensure tasks extend past midnight
+    // Using large expected_seconds values to ensure tasks extend past midnight
     const longTasks = [
       {
         ...scheduledTasks[0],
-        activity: {
-          ...scheduledTasks[0].activity,
-          // 3 hours
-          exp_seconds: 3600 * 3,
-        },
+        // 3 hours
+        expected_seconds: 3600 * 3,
       },
       {
         ...scheduledTasks[1],
-        activity: {
-          ...scheduledTasks[1].activity,
-          // 4 hours
-          exp_seconds: 3600 * 4,
-        },
+        // 4 hours
+        expected_seconds: 3600 * 4,
       },
     ];
 
@@ -81,14 +76,29 @@ describe("calculateExpectedStartTimes", () => {
 
   it("adds no time for a task without an expected time", () => {
     const [first, second] = scheduledTasks;
-    const untimed = {
-      ...first,
-      activity: { ...first.activity, exp_seconds: 0 },
-    };
+    const untimed = { ...first, expected_seconds: 0 };
 
     const result = calculateExpectedStartTimes([untimed, second], undefined);
 
     expect(result[1].expected_start_time).toEqual(FIXED_TEST_DATE);
+  });
+
+  it("ignores a later change to the expected time of the activities", () => {
+    const changeActivity = <T extends TaskAPI>(task: T): T => ({
+      ...task,
+      activity: { ...task.activity, exp_seconds: 60 },
+    });
+
+    expect(
+      calculateExpectedStartTimes(
+        scheduledTasks.map(changeActivity),
+        changeActivity(inProgressTasks[0]),
+      ).map((task) => task.expected_start_time),
+    ).toEqual(
+      calculateExpectedStartTimes(scheduledTasks, inProgressTasks[0]).map(
+        (task) => task.expected_start_time,
+      ),
+    );
   });
 
   it("works with no scheduled tasks", () => {

@@ -7,20 +7,17 @@ import { TaskNotePreview } from "./task-note-preview";
 
 import { formatDatetimeTo12hTime, secondsToTime } from "@/utils";
 import { getColorByName } from "@/features/colors/utils/get-color-by-name";
+import { getCompletedTaskDelta } from "../utils/get-completed-task-delta";
 import { getDurationInSeconds } from "../utils/get-duration-in-seconds";
 
 import { PerformanceDelta } from "./performance-delta";
-import { getPerformanceDelta } from "../utils/get-performance-delta";
 
 type Props = { task: CompletedTaskAPI; linkProps: LinkProps };
 
 export const CompletedTask = ({ task, linkProps }: Props) => {
   const color = getColorByName(task.activity.category.color);
   const durationSeconds = getDurationInSeconds(task.start_time, task.end_time);
-  const { minutes, tier } = getPerformanceDelta({
-    activity: task.activity,
-    duration_seconds: durationSeconds,
-  });
+  const { minutes, tier } = getCompletedTaskDelta(task);
 
   return (
     <Card className="flex justify-between gap-1 shadow-xs">

@@ -33,6 +33,7 @@ export const CategoryFormTaskExample = ({ control }: Props) => {
           updated_at: "2024-01-01T00:00:00Z",
           id: 1,
         },
+        expected_seconds: 3800,
         note: "",
         optional_name: null,
         position: null,

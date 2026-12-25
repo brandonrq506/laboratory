@@ -168,7 +168,7 @@ const buildWrappedItem = <T extends ScheduledTaskAPI>(
     absorbed_task_ids: absorbedTasks.map((t) => t.id),
     absorbed_tasks: absorbedTasks,
     total_seconds: absorbedTasks.reduce(
-      (sum, t) => sum + t.activity.exp_seconds,
+      (sum, t) => sum + t.expected_seconds,
       0,
     ),
   };

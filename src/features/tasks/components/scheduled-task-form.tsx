@@ -34,7 +34,7 @@ export const ScheduledTaskForm = ({ initialValues, task, onSubmit }: Props) => {
         <div className="flex items-baseline gap-2">
           <HeadingLarge title={task.activity.display_name} />
           <div className="text-xs">
-            <DurationLabel seconds={task.activity.exp_seconds} />
+            <DurationLabel seconds={task.expected_seconds} />
           </div>
         </div>
         <Badge color={task.activity.category.color}>

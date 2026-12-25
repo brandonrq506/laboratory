@@ -14,7 +14,7 @@ export const calculateScheduledTaskStartTimes = (
   calculateTimelineStartTimes(
     tasks,
     startsAt,
-    ({ activity }) => activity.exp_seconds,
+    ({ expected_seconds }) => expected_seconds,
   );
 
 /**
@@ -38,7 +38,7 @@ export const calculateExpectedStartTimes: FnDef = (
   // If there's an in-progress task, calculate its expected end time
   if (inProgressTask) {
     const startTime = new Date(inProgressTask.start_time);
-    const expectedTimeSeconds = inProgressTask.activity.exp_seconds;
+    const expectedTimeSeconds = inProgressTask.expected_seconds;
 
     // Calculate elapsed time from start to now
     const elapsedSeconds = differenceInSeconds(nextStartTime, startTime);

@@ -20,9 +20,9 @@ const makeCompletedTask = (
     ...base,
     activity: {
       ...base.activity,
-      exp_seconds: EXP_MINUTES * secondsInMinute,
       max_seconds: MAX_MINUTES * secondsInMinute,
     },
+    expected_seconds: EXP_MINUTES * secondsInMinute,
     start_time: start.toISOString(),
     end_time: end.toISOString(),
   };

@@ -176,7 +176,7 @@ describe("ScheduledTaskList with a routine group", () => {
   const firstMemberStart = formatDatetimeTo12hTime(
     addSeconds(
       NOW,
-      plainTasks.reduce((sum, task) => sum + task.activity.exp_seconds, 0),
+      plainTasks.reduce((sum, task) => sum + task.expected_seconds, 0),
     ).toISOString(),
   );
 

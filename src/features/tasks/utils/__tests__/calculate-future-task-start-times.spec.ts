@@ -32,7 +32,7 @@ describe("future task timeline", () => {
 
     expect(result[0].expected_start_time).toEqual(startsAt);
     expect(result[1].expected_start_time).toEqual(
-      addSeconds(startsAt, scheduledTasks[0].activity.exp_seconds),
+      addSeconds(startsAt, scheduledTasks[0].expected_seconds),
     );
     expect(scheduledTasks[0]).not.toHaveProperty("expected_start_time");
     expect(result[0]).not.toBe(scheduledTasks[0]);
@@ -41,7 +41,7 @@ describe("future task timeline", () => {
   it("adds no time for a task without an expected time", () => {
     const tasks = scheduledTasks.slice(0, 2).map((task) => ({
       ...task,
-      activity: { ...task.activity, exp_seconds: 0 },
+      expected_seconds: 0,
     }));
     const result = calculateFutureTaskStartTimes(
       tasks,
