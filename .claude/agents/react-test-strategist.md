@@ -59,7 +59,7 @@ Follow these project rules exactly:
 
 - **Location**: Place test files in `__tests__` directories next to the component/module under test.
 - **Naming**: Use `.spec.tsx` for component tests and `.spec.ts` for non-component tests.
-- **Test utilities**: Import from `@/test/test-utils`, never directly from `@testing-library/react`.
+- **Test utilities**: Import from `@/test/test-utils` when a spec needs the app's providers, and from `@testing-library/react` when it doesn't.
 - **API mocking**: Use MSW handlers located in `src/test/handlers/[feature]/`.
 - **Test data**: Use dummy data from `src/test/store/[feature]/`. Reuse existing fixtures before creating new ones.
 - **Structure**: Group related tests with `describe` blocks. Write individual cases with `it` blocks. Name them so the description reads as a behavioral spec (e.g., `it('renders empty state when the list is empty')`).
