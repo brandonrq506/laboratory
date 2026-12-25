@@ -31,7 +31,7 @@ export const RunningTimer = ({ task }: Props) => {
       </Link>
       <TimerTime
         start_time={task.start_time}
-        exp_seconds={task.activity.exp_seconds}
+        exp_seconds={task.expected_seconds}
       />
 
       <RunningTimerButton task={task} />

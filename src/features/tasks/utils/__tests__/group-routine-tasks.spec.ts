@@ -28,7 +28,7 @@ const makeTask = ({
   id,
   activity: {
     id,
-    exp_seconds: expSeconds,
+    exp_seconds: 1,
     category: {
       id: 1,
       name: "Productive",
@@ -44,6 +44,7 @@ const makeTask = ({
     updated_at: "2025-01-01T00:00:00Z",
     user_id: 1,
   },
+  expected_seconds: expSeconds,
   created_at: "2025-01-01T00:00:00Z",
   end_time: null,
   optional_name: null,
@@ -135,6 +136,17 @@ describe("groupRoutineTasks — A. Basic wrap eligibility", () => {
     const wrap = wrappedAt(result, 3);
     expect(wrap.absorbed_tasks).toHaveLength(5);
     expect(wrap.member_ids).toEqual([4, 5, 6, 7, 8]);
+  });
+
+  it("A5: total time adds up the expected time of each task, not its activity's", () => {
+    const tasks = [
+      makeTask({ id: 1 }),
+      makeTask({ id: 2 }),
+      makeTask({ id: 3, applicationId: 1, expSeconds: 600 }),
+      makeTask({ id: 4, applicationId: 1, expSeconds: 900 }),
+    ];
+
+    expect(wrappedAt(groupRoutineTasks(tasks), 2).total_seconds).toBe(1500);
   });
 });
 

@@ -21,7 +21,7 @@ A Task with a start and end time.
 _Avoid_: Done task, finished task
 
 **Expected Time**:
-How long an Activity should take.
+How long a Task should take. It is copied from the Activity when the Task is created or switched to another Activity, and doesn't change when the Activity does.
 _Avoid_: Estimate, target
 
 **Max Time**:

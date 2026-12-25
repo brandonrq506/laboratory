@@ -20,7 +20,7 @@ export const ScheduledTaskSummary = ({ task }: Props) => {
       </div>
       <div className="text-foreground-muted flex gap-2.5 text-xs whitespace-nowrap">
         <StartTimeLabel date={task.expected_start_time} />
-        <DurationLabel seconds={task.activity.exp_seconds} />
+        <DurationLabel seconds={task.expected_seconds} />
         <TaskNotePreview note={task.note} />
       </div>
     </>

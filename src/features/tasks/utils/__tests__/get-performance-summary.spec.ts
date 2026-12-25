@@ -19,9 +19,9 @@ const makeTask = (
     ...base,
     activity: {
       ...base.activity,
-      exp_seconds: expSeconds,
       max_seconds: maxSeconds,
     },
+    expected_seconds: expSeconds,
     start_time: start,
     end_time: end,
   };

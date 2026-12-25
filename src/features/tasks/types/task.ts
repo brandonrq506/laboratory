@@ -11,6 +11,7 @@ export type TaskStatus = ObjectValues<typeof TASK_STATUS>;
 
 export interface BaseTaskAPI extends BaseEntity {
   activity: ActivityWithCategory;
+  expected_seconds: number;
   note: string;
   optional_name: string | null;
   scheduled_at: string | null;

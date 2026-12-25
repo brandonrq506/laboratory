@@ -18,6 +18,22 @@ const buildTask = (note: string): ScheduledTaskWithEST => ({
 });
 
 describe("TimerScheduledTaskContent", () => {
+  it("shows its own expected time after its activity's changes", () => {
+    const task = buildTask("");
+
+    render(
+      <TimerScheduledTaskContent
+        task={{
+          ...task,
+          expected_seconds: 1200,
+          activity: { ...task.activity, exp_seconds: 1800 },
+        }}
+      />,
+    );
+
+    expect(screen.getByText("20m")).toBeInTheDocument();
+  });
+
   it("shows the task note on its own note row", () => {
     const task = buildTask("Prepare the release notes");
 

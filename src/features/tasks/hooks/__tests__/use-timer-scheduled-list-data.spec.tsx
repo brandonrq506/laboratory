@@ -16,7 +16,7 @@ describe("useTimerScheduledListData", () => {
   // The in-progress task still has time left, so the list starts when it is expected to end.
   const firstStart = addSeconds(
     new Date(inProgress.start_time),
-    inProgress.activity.exp_seconds,
+    inProgress.expected_seconds,
   );
 
   beforeEach(() => {
@@ -45,7 +45,7 @@ describe("useTimerScheduledListData", () => {
     const { result } = await renderTimerListData();
 
     expect(result.current.displayTasks[1].expected_start_time).toEqual(
-      addSeconds(firstStart, scheduledTasks[0].activity.exp_seconds),
+      addSeconds(firstStart, scheduledTasks[0].expected_seconds),
     );
     expect(result.current.rawItems).toEqual(scheduledTasks);
     result.current.rawItems.forEach((task) => {
@@ -68,7 +68,7 @@ describe("useTimerScheduledListData", () => {
     );
     expect(pinnedFirst.expected_start_time).toEqual(firstStart);
     expect(pinnedSecond.expected_start_time).toEqual(
-      addSeconds(firstStart, third.activity.exp_seconds),
+      addSeconds(firstStart, third.expected_seconds),
     );
     expect(result.current.rawItems).toEqual(pinned);
   });

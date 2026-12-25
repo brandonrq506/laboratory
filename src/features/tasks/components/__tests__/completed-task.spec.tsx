@@ -63,4 +63,17 @@ describe("CompletedTask", () => {
     expect(screen.getByText("+2m")).toBeInTheDocument();
     expect(screen.getByText("2 minutes ahead")).toBeInTheDocument();
   });
+
+  it("keeps the minutes won after its activity's expected time changes", () => {
+    const task = completedTasks[2];
+
+    render(
+      <CompletedTask
+        task={{ ...task, activity: { ...task.activity, exp_seconds: 3600 } }}
+        linkProps={{ to: "/timer/$taskId/edit", params: { taskId: task.id } }}
+      />,
+    );
+
+    expect(screen.getByText("+2m")).toBeInTheDocument();
+  });
 });
