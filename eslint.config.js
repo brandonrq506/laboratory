@@ -8,6 +8,43 @@ import pluginReactHooks from "eslint-plugin-react-hooks";
 import { reactRefresh } from "eslint-plugin-react-refresh";
 import pluginRouter from "@tanstack/eslint-plugin-router";
 
+const CLASS_NAMES_USE_CLSX = {
+  selector:
+    "JSXAttribute[name.name=/[cC]lassName$/] TemplateLiteral[expressions.length>0]",
+  message: "Build conditional class names with clsx.",
+};
+
+const LIBRARIES_AND_SHARED_CODE_COME_FIRST = [
+  {
+    selector: "ClassDeclaration, ClassExpression",
+    message:
+      "Use a component, a hook or a function. Keep server state in TanStack Query.",
+  },
+  {
+    selector:
+      "AssignmentExpression[right.type='CallExpression'][right.callee.property.name='then']",
+    message:
+      "Give the mutations a shared `scope`, so TanStack Query sends them in order.",
+  },
+  {
+    selector:
+      ":matches(Literal[value=/^Arrow(Up|Down)$/], Property[key.name=/^Arrow(Up|Down)$/])",
+    message:
+      "Headless UI handles arrow keys. Use one of its components, such as Combobox or Menu.",
+  },
+  {
+    selector:
+      "ConditionalExpression[test.operator=/^[!=]==$/][test.right.value=1]:matches([consequent.raw=/^[\"']/], [alternate.raw=/^[\"']/], [consequent.type='TemplateLiteral'], [alternate.type='TemplateLiteral'])",
+    message:
+      "Choose between singular and plural in one shared helper in src/utils.",
+  },
+  {
+    selector:
+      ":matches(TemplateElement[value.raw=/^ (tasks?|activit(y|ies)|routines?|categor(y|ies)|items?)( |$)/], JSXExpressionContainer + JSXText[value=/^ (tasks?|activit(y|ies)|routines?|categor(y|ies)|items?)\\b/])",
+    message: "Use the words in src/constants/entities, such as TASKS.",
+  },
+];
+
 /** @type {import('eslint').Linter.Config[]} */
 export default [
   ...pluginRouter.configs["flat/recommended"],
@@ -71,14 +108,7 @@ export default [
       "no-multi-assign": "error",
       "no-negated-condition": "error",
       "no-nested-ternary": "error",
-      "no-restricted-syntax": [
-        "error",
-        {
-          selector:
-            "JSXAttribute[name.name=/[cC]lassName$/] TemplateLiteral[expressions.length>0]",
-          message: "Build conditional class names with clsx.",
-        },
-      ],
+      "no-restricted-syntax": ["error", CLASS_NAMES_USE_CLSX],
       "no-return-assign": ["error", "always"],
       "no-self-compare": "error",
       "no-template-curly-in-string": "error",
@@ -124,6 +154,29 @@ export default [
       "@typescript-eslint/no-unsafe-member-access": "error",
       "@typescript-eslint/no-unsafe-return": "error",
       "@typescript-eslint/no-unnecessary-type-assertion": "error",
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              group: ["@heroicons/react/*"],
+              importNames: ["SlashIcon"],
+              message: "Use OfflineIcon from @/components/core.",
+            },
+          ],
+        },
+      ],
+      "no-restricted-syntax": [
+        "error",
+        CLASS_NAMES_USE_CLSX,
+        ...LIBRARIES_AND_SHARED_CODE_COME_FIRST,
+      ],
+    },
+  },
+  {
+    files: ["src/components/core/network/offline-icon.tsx"],
+    rules: {
+      "no-restricted-imports": "off",
     },
   },
   {
@@ -140,6 +193,19 @@ export default [
         { max: 150, skipBlankLines: true, skipComments: true },
       ],
       "no-magic-numbers": "off",
+      "no-restricted-imports": [
+        "error",
+        {
+          paths: [
+            {
+              name: "@testing-library/react",
+              importNames: ["render", "screen"],
+              message:
+                "Import it from @/test/test-utils, which adds the app's providers.",
+            },
+          ],
+        },
+      ],
     },
   },
   {
