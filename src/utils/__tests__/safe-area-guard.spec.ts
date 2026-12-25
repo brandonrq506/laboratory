@@ -22,6 +22,7 @@ const SAFE_AREA_AWARE_FILES = [
   "src/components/core/network/network-badge.tsx",
   "src/components/layout/main/header.tsx",
   "src/components/layout/main/sidebar/sidebar.tsx",
+  "src/components/core/modal/responsive-dialog.tsx",
   "src/features/timer/components/timer-panel.tsx",
 ];
 

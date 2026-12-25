@@ -15,6 +15,7 @@ export { Modal } from "./modal/modal";
 export { NetworkBadge } from "./network/network-badge";
 export { ProtectiveModal } from "./modal/protective-modal";
 export { QueryStatusIndicator } from "./query-status-indicator/query-status-indicator";
+export { ResponsiveDialog } from "./modal/responsive-dialog";
 export { RainbowBadge } from "./badge/rainbow-badge";
 export { ResponsiveButton } from "./button/responsive-button";
 export { ResponsiveLinkButton } from "./button/responsive-link-button";
