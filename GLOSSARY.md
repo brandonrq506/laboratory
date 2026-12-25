@@ -34,6 +34,10 @@ _Avoid_: Limit, cap
 When a Scheduled Task should begin: right after the Task before it, given its Expected Time.
 _Avoid_: EST, ETA, estimated start
 
+**Insert Mode**:
+Whether new Scheduled Tasks go to the top or the bottom of their day's list.
+_Avoid_: Insert position, add order
+
 **Day Window**:
 A user's usual Day Start and Day End for one day of the week (Monday to Sunday). Either may be unset.
 _Avoid_: Schedule, schedule preferences, waking hours

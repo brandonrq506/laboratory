@@ -22,7 +22,7 @@ export const AddTasksSearch = ({
   const isOnline = useOnlineStatus();
 
   return (
-    <label className="flex h-full flex-1 cursor-text items-center pl-4">
+    <label className="flex h-full min-w-0 flex-1 cursor-text items-center pl-4">
       <span className="text-foreground-subtle">
         {isOnline ? (
           <MagnifyingGlassIcon className="size-5" aria-hidden />
@@ -42,7 +42,7 @@ export const AddTasksSearch = ({
         placeholder={placeholder}
         value={query}
         onChange={(event) => onChange(event.target.value)}
-        className="text-foreground placeholder:text-foreground-subtle h-full min-w-0 flex-1 border-0 bg-transparent px-2 focus:ring-0"
+        className="text-foreground placeholder:text-foreground-subtle h-full min-w-0 flex-1 border-0 bg-transparent px-2 focus:ring-0 [&::-webkit-search-cancel-button]:hidden"
       />
     </label>
   );

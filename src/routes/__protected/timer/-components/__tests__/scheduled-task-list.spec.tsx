@@ -63,29 +63,6 @@ describe("ScheduledTaskList", () => {
     ).toBeInTheDocument();
     expect(screen.queryByRole("status")).not.toBeInTheDocument();
   });
-
-  it("toggles insert mode button", async () => {
-    setupServer([]);
-    const user = userEvent.setup();
-
-    render(<ScheduledTaskList />);
-
-    const appendButton = screen.getByRole("button", {
-      name: "Append new tasks",
-    });
-
-    expect(appendButton).toHaveAttribute("title", "Append new tasks");
-    expect(appendButton).not.toHaveAttribute("aria-pressed");
-
-    await user.click(appendButton);
-
-    const prependButton = screen.getByRole("button", {
-      name: "Prepend new tasks",
-    });
-
-    expect(prependButton).toHaveAttribute("title", "Prepend new tasks");
-    expect(prependButton).not.toHaveAttribute("aria-pressed");
-  });
 });
 
 const NOW = new Date("2025-05-03T09:00:00.000Z");

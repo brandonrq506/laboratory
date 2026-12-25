@@ -2,10 +2,10 @@ import { Outlet, createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { useSuspenseQuery } from "@tanstack/react-query";
 
+import { AddTasksLink } from "@/features/tasks/components/add-tasks-link";
 import { DateFilter } from "@/components/core/date";
 import { FutureScheduledTaskList } from "./-components/future-scheduled-task-list";
 import { HeadingLarge } from "@/components/layout";
-import { ScheduledTaskListActions } from "@/features/tasks/components/scheduled-task-list-actions";
 import { StartTimeControl } from "./-components/start-time-control";
 
 import { dayWindowsQueryOptions } from "@/features/day-windows/api/queries";
@@ -70,7 +70,7 @@ function RouteComponent() {
           onChange={changeStartTime}
         />
         <div className="ml-auto">
-          <ScheduledTaskListActions date={date} />
+          <AddTasksLink date={date} />
         </div>
       </div>
       {/* Remount per date: optimistic pin, drag and expansion state belong to one date; DateFilter stays mounted (unlike route remountDeps). */}

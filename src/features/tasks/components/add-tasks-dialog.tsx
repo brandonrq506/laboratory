@@ -11,6 +11,7 @@ import {
 import { ActivityOptions } from "./activity-options";
 import { AddTasksSearch } from "./add-tasks-search";
 import { CreateActivityModal } from "@/features/activities/components";
+import { InsertModeButton } from "./insert-mode-button";
 import { RoutineOptions } from "./routine-options";
 import { XMarkIcon } from "@heroicons/react/24/outline";
 
@@ -23,18 +24,13 @@ import { useNavigate } from "@tanstack/react-router";
 
 interface Props {
   date?: string;
-  insertMode?: InsertMode;
   newActivityName?: string;
   onClose: () => void;
 }
 
-export const AddTasksDialog = ({
-  date,
-  insertMode = INSERT_MODE.APPEND,
-  newActivityName,
-  onClose,
-}: Props) => {
+export const AddTasksDialog = ({ date, newActivityName, onClose }: Props) => {
   const [query, setQuery] = useState("");
+  const [insertMode, setInsertMode] = useState<InsertMode>(INSERT_MODE.APPEND);
   const searchRef = useRef<HTMLInputElement>(null);
   const hasOnScreenKeyboard = window.matchMedia?.("(pointer: coarse)").matches;
   const navigate = useNavigate();
@@ -59,9 +55,8 @@ export const AddTasksDialog = ({
             query={query}
             onChange={setQuery}
           />
-          <div className="size-5">
-            <QueryStatusIndicator status={status} reset={reset} />
-          </div>
+          <QueryStatusIndicator status={status} reset={reset} />
+          <InsertModeButton insertMode={insertMode} onChange={setInsertMode} />
           <IconButton
             aria-label={CLOSE}
             className="grid size-11 shrink-0 place-items-center"

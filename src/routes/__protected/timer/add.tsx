@@ -13,14 +13,10 @@ export const Route = createFileRoute("/__protected/timer/add")({
 });
 
 function RouteComponent() {
-  const { insertMode, newActivity } = Route.useSearch();
+  const { newActivity } = Route.useSearch();
   const navigateBack = useNavigateBack({ fallback: "/timer" });
 
   return (
-    <AddTasksDialog
-      insertMode={insertMode}
-      newActivityName={newActivity}
-      onClose={navigateBack}
-    />
+    <AddTasksDialog newActivityName={newActivity} onClose={navigateBack} />
   );
 }

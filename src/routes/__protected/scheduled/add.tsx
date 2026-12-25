@@ -13,13 +13,12 @@ export const Route = createFileRoute("/__protected/scheduled/add")({
 });
 
 function RouteComponent() {
-  const { date, insertMode, newActivity } = Route.useSearch();
+  const { date, newActivity } = Route.useSearch();
   const navigateBack = useNavigateBack({ fallback: "/scheduled" });
 
   return (
     <AddTasksDialog
       date={date}
-      insertMode={insertMode}
       newActivityName={newActivity}
       onClose={navigateBack}
     />

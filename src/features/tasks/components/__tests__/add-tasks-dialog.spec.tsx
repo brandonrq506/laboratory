@@ -98,20 +98,50 @@ describe("AddTasksDialog adding", () => {
   });
 
   it("adds an activity and a routine to the top when that is selected", async () => {
-    const { added, applied } = fakeAddRequests();
-    const { user } = renderAppAt("/timer");
+    const { added, applied, dialog, user } = await openAddTasksDialog();
 
     await user.click(
-      await screen.findByRole("button", { name: "Append new tasks" }),
+      dialog.getByRole("button", { name: "New tasks go to the bottom" }),
     );
-    await user.click(screen.getByRole("link", { name: "Add Tasks" }));
-    await user.click(await screen.findByRole("option", { name: "Angular" }));
-    await user.click(screen.getByRole("option", { name: "Morning" }));
+    await user.click(dialog.getByRole("option", { name: "Angular" }));
+    await user.click(dialog.getByRole("option", { name: "Morning" }));
 
     await waitFor(() =>
       expect(applied).toEqual([{ insert_mode: INSERT_MODE.PREPEND }]),
     );
     expect(added).toMatchObject([{ insert_mode: INSERT_MODE.PREPEND }]);
+  });
+
+  it("adds to the bottom again when that is selected back", async () => {
+    const { added, dialog, user } = await openAddTasksDialog();
+
+    await user.click(
+      dialog.getByRole("button", { name: "New tasks go to the bottom" }),
+    );
+    await user.click(
+      dialog.getByRole("button", { name: "New tasks go to the top" }),
+    );
+    await user.click(dialog.getByRole("option", { name: "Angular" }));
+
+    await waitFor(() =>
+      expect(added).toMatchObject([{ insert_mode: INSERT_MODE.APPEND }]),
+    );
+  });
+
+  it("keeps the cursor in the search when switching to the top", async () => {
+    const { added, dialog, user } = await openAddTasksDialog();
+
+    await user.keyboard("bath");
+    await user.click(
+      dialog.getByRole("button", { name: "New tasks go to the bottom" }),
+    );
+    await user.keyboard("room{Enter}");
+
+    await waitFor(() =>
+      expect(added).toMatchObject([
+        { activity_id: bathroom.id, insert_mode: INSERT_MODE.PREPEND },
+      ]),
+    );
   });
 
   it("saves quick taps one at a time, ignoring a second tap on the same row", async () => {
@@ -255,6 +285,25 @@ describe("AddTasksDialog creating an activity", () => {
     expect(await screen.findByText("Saved")).toBeInTheDocument();
     expect(added).toMatchObject([{ activity_id: yoga.id }]);
     expect(router.state.location.pathname).toBe("/timer/add");
+  });
+
+  it("adds the new activity to the top when that is selected", async () => {
+    const { added, router, user } = await openForm();
+
+    router.history.back();
+    await user.click(
+      await screen.findByRole("button", { name: "New tasks go to the bottom" }),
+    );
+    await user.click(screen.getByRole("option", { name: "Create 'Yoga'" }));
+    await user.click(
+      await screen.findByRole("button", { name: "Add Activity" }),
+    );
+
+    await waitFor(() =>
+      expect(added).toMatchObject([
+        { activity_id: yoga.id, insert_mode: INSERT_MODE.PREPEND },
+      ]),
+    );
   });
 
   it("returns to the dialog without adding anything when left", async () => {
