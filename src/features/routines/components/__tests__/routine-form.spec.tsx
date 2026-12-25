@@ -1,4 +1,4 @@
-import { render, screen } from "@/test/test-utils";
+import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 
 import { RoutineForm } from "../routine-form";

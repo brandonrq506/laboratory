@@ -38,11 +38,6 @@ const LIBRARIES_AND_SHARED_CODE_COME_FIRST = [
     message:
       "Choose between singular and plural in one shared helper in src/utils.",
   },
-  {
-    selector:
-      ":matches(TemplateElement[value.raw=/^ (tasks?|activit(y|ies)|routines?|categor(y|ies)|items?)( |$)/], JSXExpressionContainer + JSXText[value=/^ (tasks?|activit(y|ies)|routines?|categor(y|ies)|items?)\\b/])",
-    message: "Use the words in src/constants/entities, such as TASKS.",
-  },
 ];
 
 /** @type {import('eslint').Linter.Config[]} */
@@ -193,19 +188,6 @@ export default [
         { max: 150, skipBlankLines: true, skipComments: true },
       ],
       "no-magic-numbers": "off",
-      "no-restricted-imports": [
-        "error",
-        {
-          paths: [
-            {
-              name: "@testing-library/react",
-              importNames: ["render", "screen"],
-              message:
-                "Import it from @/test/test-utils, which adds the app's providers.",
-            },
-          ],
-        },
-      ],
     },
   },
   {

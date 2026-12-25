@@ -1,4 +1,4 @@
-import { act, render, screen } from "@/test/test-utils";
+import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 
 import { MODAL_DURATION } from "@/constants/durations";
