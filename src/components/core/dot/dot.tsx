@@ -3,13 +3,13 @@ import { clsx } from "clsx";
 type Props = {
   className?: string;
   sizeStyles?: string;
-  colorStyles?: string;
+  colorStyles: string;
 };
 
 export const Dot = ({
   className,
   sizeStyles = "size-5",
-  colorStyles = "fill-danger-text-hover",
+  colorStyles,
 }: Props) => {
   return (
     <svg

@@ -15,6 +15,7 @@ Give the plan and the ticket to a fresh agent told only: "Follow `docs/design-re
 
 - **Naming a type, util, constant or test:** use the terms in `GLOSSARY.md`, not the ones it lists under _Avoid_.
 - **Typing an API request or response:** check the serializer, controller and model in `../laboratory-api/app`. Response types and MSW mocks here are handwritten, so they can be wrong.
+- **Changing how a query or mutation fetches, caches or updates**: the current TanStack Query docs page for it. Search with `npx -y @tanstack/cli search-docs "<topic>" --library query --framework react`, pick a React guide or reference page, then read it with `npx -y @tanstack/cli doc query <path>`, where `<path>` is the URL after `/docs/`, minus any `#` anchor.
 - **Libraries own the hard parts:** TanStack Query owns server state, request order and save status. Headless UI owns keyboard and screen reader behavior.
 - **`useEffect`** is for syncing with something outside React. Before adding one, rule out the alternatives in React's "You Might Not Need an Effect". The pull request says why it is needed.
 - **Entity types:** `types/[entity].ts` holds everything about one entity, because those types change together. Form values go in `types/[entity]-form.ts`.

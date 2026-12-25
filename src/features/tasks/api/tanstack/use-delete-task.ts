@@ -1,8 +1,11 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import type { BaseTaskAPI } from "../../types/task";
+import {
+  deleteTasksMutationKey,
+  hideTasks,
+  refetchTasksAfterLastDelete,
+} from "../task-deletion";
 import { deleteTask } from "../axios/delete-task";
-import { removeById } from "@/utils/array";
 import { snapshotQueries } from "@/utils/tanstack/helpers";
 import { taskKeys } from "../queries";
 
@@ -10,6 +13,7 @@ export const useDeleteTask = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
+    mutationKey: deleteTasksMutationKey,
     mutationFn: deleteTask,
     onMutate: async (taskId) => {
       const listsQuery = { queryKey: taskKeys.lists() };
@@ -18,27 +22,27 @@ export const useDeleteTask = () => {
       await queryClient.cancelQueries(listsQuery);
       await queryClient.cancelQueries(detailQuery);
 
-      const { rollback } = snapshotQueries(queryClient, [
-        listsQuery.queryKey,
+      const { rollback: restoreDetail } = snapshotQueries(queryClient, [
         detailQuery.queryKey,
       ]);
 
       // Remove task from all lists optimistically
-      queryClient.setQueriesData<BaseTaskAPI[]>(listsQuery, (oldTasks) =>
-        removeById(oldTasks, taskId),
-      );
+      const { restoreHiddenTasks } = hideTasks(queryClient, listsQuery, [
+        taskId,
+      ]);
 
       // Remove task detail cache
       queryClient.removeQueries({ queryKey: taskKeys.detail(taskId) });
 
-      return { rollback };
+      return { restoreDetail, restoreHiddenTasks };
     },
     onError: (_, __, context) => {
-      context?.rollback();
+      context?.restoreHiddenTasks();
+      context?.restoreDetail();
     },
     onSettled: () => {
       // Invalidate all task queries since we don't know the lists this task belongs to
-      queryClient.invalidateQueries({ queryKey: taskKeys.all });
+      refetchTasksAfterLastDelete(queryClient);
     },
   });
 };

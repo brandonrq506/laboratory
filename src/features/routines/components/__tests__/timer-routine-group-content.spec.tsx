@@ -17,7 +17,7 @@ import {
   createTestQueryClient,
 } from "@/test/utils/query-client";
 import {
-  expectBystanderUntouched,
+  expectBystanderNotWritten,
   seedBystander,
 } from "@/test/utils/scheduled-list-isolation";
 import {
@@ -114,7 +114,7 @@ describe("TimerRoutineGroupContent", () => {
     await waitFor(() => {
       expect(queryClient.isMutating()).toBe(0);
     });
-    expectBystanderUntouched(queryClient, futureQueryOptions);
+    expectBystanderNotWritten(queryClient, futureQueryOptions);
   });
 
   it("tab order across the row is handle, trash, chevron", async () => {
