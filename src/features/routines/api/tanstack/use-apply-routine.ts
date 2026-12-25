@@ -7,6 +7,7 @@ export const useApplyRoutine = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
+    scope: { id: "task-order" },
     mutationFn: applyRoutine,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: taskKeys.lists() });

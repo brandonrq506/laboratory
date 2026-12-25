@@ -1,10 +1,8 @@
-/* eslint-disable max-lines */
-import { render, screen, waitFor } from "@/test/test-utils";
+import { render, screen } from "@/test/test-utils";
 import userEvent from "@testing-library/user-event";
 
 import type * as TanStackReactRouter from "@tanstack/react-router";
 import {
-  INSERT_MODE,
   type ScheduledTaskAPI,
   TASK_STATUS,
 } from "@/features/tasks/types/task";
@@ -14,7 +12,6 @@ import {
   withApplication,
 } from "@/test/store/tasks";
 import { ScheduledTaskList } from "../scheduled-task-list";
-import { activities } from "@/test/store/activities";
 
 import { HttpResponse, http } from "msw";
 import { apiRoutes } from "@/test/handlers/api-routes";
@@ -35,25 +32,6 @@ describe("ScheduledTaskList", () => {
         return HttpResponse.json(tasks, { status: 200 });
       }),
     );
-  };
-
-  const setupCreateTaskServer = () => {
-    let requestBody: Record<string, unknown> | null = null;
-
-    server.use(
-      http.post(apiRoutes.tasks, async ({ request }) => {
-        requestBody = (await request.json()) as Record<string, unknown>;
-
-        return HttpResponse.json(
-          { ...scheduledTasks[0], activity: activities[0] },
-          { status: 201 },
-        );
-      }),
-    );
-
-    return {
-      getRequestBody: () => requestBody,
-    };
   };
 
   it("displays empty state when no tasks are present", async () => {
@@ -107,60 +85,6 @@ describe("ScheduledTaskList", () => {
 
     expect(prependButton).toHaveAttribute("title", "Prepend new tasks");
     expect(prependButton).not.toHaveAttribute("aria-pressed");
-  });
-
-  it("sends append by default and prepend after toggling insert mode", async () => {
-    setupServer([]);
-    const { getRequestBody } = setupCreateTaskServer();
-    const user = userEvent.setup();
-
-    render(<ScheduledTaskList />);
-
-    await user.click(screen.getByRole("button", { name: "Add Tasks" }));
-
-    await waitFor(() => {
-      expect(screen.getByText(activities[0].display_name)).toBeInTheDocument();
-    });
-
-    await user.click(
-      screen.getByRole("menuitem", {
-        name: new RegExp(activities[0].display_name),
-      }),
-    );
-
-    await waitFor(() => {
-      expect(getRequestBody()).toEqual({
-        activity_id: activities[0].id,
-        insert_mode: INSERT_MODE.APPEND,
-      });
-    });
-
-    await user.click(screen.getByRole("button", { name: "Add Tasks" }));
-    await waitFor(() => {
-      expect(
-        screen.queryByRole("menuitem", {
-          name: new RegExp(activities[0].display_name),
-        }),
-      ).not.toBeInTheDocument();
-    });
-
-    await user.click(screen.getByRole("button", { name: "Append new tasks" }));
-    expect(
-      screen.getByRole("button", { name: "Prepend new tasks" }),
-    ).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "Add Tasks" }));
-    await user.click(
-      screen.getByRole("menuitem", {
-        name: new RegExp(activities[0].display_name),
-      }),
-    );
-
-    await waitFor(() => {
-      expect(getRequestBody()).toEqual({
-        activity_id: activities[0].id,
-        insert_mode: INSERT_MODE.PREPEND,
-      });
-    });
   });
 });
 

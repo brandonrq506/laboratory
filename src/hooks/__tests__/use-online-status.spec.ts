@@ -25,4 +25,13 @@ describe("useOnlineStatus", () => {
       window.dispatchEvent(new Event("offline"));
     });
   });
+
+  it("starts offline when the device is already offline", () => {
+    const onLine = vi.spyOn(navigator, "onLine", "get").mockReturnValue(false);
+
+    const { result } = renderHook(() => useOnlineStatus());
+
+    expect(result.current).toBe(false);
+    onLine.mockRestore();
+  });
 });

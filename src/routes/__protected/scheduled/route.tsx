@@ -12,7 +12,6 @@ import { dayWindowsQueryOptions } from "@/features/day-windows/api/queries";
 import { futureTasksQueryOptions } from "@/features/tasks/api/queries";
 import { getDayStart } from "@/features/day-windows/utils/get-day-start";
 import { getPageTitle } from "@/utils";
-import { localDateToUtc } from "@/utils/date-conversion";
 import { redirectScheduledPastDate } from "@/utils/task-date-routing";
 import { validateDateSearch } from "@/utils/search";
 
@@ -40,7 +39,6 @@ export const Route = createFileRoute("/__protected/scheduled")({
 
 function RouteComponent() {
   const { date } = Route.useSearch();
-  const scheduledAt = localDateToUtc(date);
   const [startOverrides, setStartOverrides] = useState<
     Partial<Record<string, string>>
   >({});
@@ -72,7 +70,7 @@ function RouteComponent() {
           onChange={changeStartTime}
         />
         <div className="ml-auto">
-          <ScheduledTaskListActions scheduledAt={scheduledAt} />
+          <ScheduledTaskListActions date={date} />
         </div>
       </div>
       {/* Remount per date: optimistic pin, drag and expansion state belong to one date; DateFilter stays mounted (unlike route remountDeps). */}

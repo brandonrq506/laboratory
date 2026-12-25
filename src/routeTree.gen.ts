@@ -24,11 +24,13 @@ import { Route as _protectedHistoryTaskIdRouteRouteImport } from "./routes/__pro
 import { Route as _protectedRoutinesRoutineIdRouteRouteImport } from "./routes/__protected/routines/$routineId/route";
 import { Route as _protectedRoutinesNewRouteImport } from "./routes/__protected/routines/new";
 import { Route as _protectedScheduledTaskIdRouteRouteImport } from "./routes/__protected/scheduled/$taskId/route";
+import { Route as _protectedScheduledAddRouteImport } from "./routes/__protected/scheduled/add";
 import { Route as _protectedSettingsIndexRouteImport } from "./routes/__protected/settings/index";
 import { Route as _protectedSettingsAccountRouteImport } from "./routes/__protected/settings/account";
 import { Route as _protectedSettingsCategoriesRouteRouteImport } from "./routes/__protected/settings/categories/route";
 import { Route as _protectedSettingsNotificationsRouteImport } from "./routes/__protected/settings/notifications";
 import { Route as _protectedTimerTaskIdRouteRouteImport } from "./routes/__protected/timer/$taskId/route";
+import { Route as _protectedTimerAddRouteImport } from "./routes/__protected/timer/add";
 import { Route as _protectedTimerNewRouteImport } from "./routes/__protected/timer/new";
 import { Route as _protectedActivitiesActivityIdIndexRouteImport } from "./routes/__protected/activities/$activityId/index";
 import { Route as _protectedActivitiesActivityIdDeleteRouteImport } from "./routes/__protected/activities/$activityId/delete";
@@ -123,6 +125,11 @@ const _protectedScheduledTaskIdRouteRoute =
     path: "/$taskId",
     getParentRoute: () => _protectedScheduledRouteRoute,
   } as any);
+const _protectedScheduledAddRoute = _protectedScheduledAddRouteImport.update({
+  id: "/add",
+  path: "/add",
+  getParentRoute: () => _protectedScheduledRouteRoute,
+} as any);
 const _protectedSettingsIndexRoute = _protectedSettingsIndexRouteImport.update({
   id: "/",
   path: "/",
@@ -152,6 +159,11 @@ const _protectedTimerTaskIdRouteRoute =
     path: "/$taskId",
     getParentRoute: () => _protectedTimerRouteRoute,
   } as any);
+const _protectedTimerAddRoute = _protectedTimerAddRouteImport.update({
+  id: "/add",
+  path: "/add",
+  getParentRoute: () => _protectedTimerRouteRoute,
+} as any);
 const _protectedTimerNewRoute = _protectedTimerNewRouteImport.update({
   id: "/new",
   path: "/new",
@@ -247,8 +259,10 @@ export interface FileRoutesByFullPath {
   "/timer/$taskId": typeof _protectedTimerTaskIdRouteRouteWithChildren;
   "/activities/new": typeof _protectedActivitiesNewRoute;
   "/routines/new": typeof _protectedRoutinesNewRoute;
+  "/scheduled/add": typeof _protectedScheduledAddRoute;
   "/settings/account": typeof _protectedSettingsAccountRoute;
   "/settings/notifications": typeof _protectedSettingsNotificationsRoute;
+  "/timer/add": typeof _protectedTimerAddRoute;
   "/timer/new": typeof _protectedTimerNewRoute;
   "/settings/": typeof _protectedSettingsIndexRoute;
   "/settings/categories/$categoryId": typeof _protectedSettingsCategoriesCategoryIdRouteRouteWithChildren;
@@ -277,8 +291,10 @@ export interface FileRoutesByTo {
   "/timer/$taskId": typeof _protectedTimerTaskIdRouteRouteWithChildren;
   "/activities/new": typeof _protectedActivitiesNewRoute;
   "/routines/new": typeof _protectedRoutinesNewRoute;
+  "/scheduled/add": typeof _protectedScheduledAddRoute;
   "/settings/account": typeof _protectedSettingsAccountRoute;
   "/settings/notifications": typeof _protectedSettingsNotificationsRoute;
+  "/timer/add": typeof _protectedTimerAddRoute;
   "/timer/new": typeof _protectedTimerNewRoute;
   "/settings": typeof _protectedSettingsIndexRoute;
   "/settings/categories/$categoryId": typeof _protectedSettingsCategoriesCategoryIdRouteRouteWithChildren;
@@ -313,8 +329,10 @@ export interface FileRoutesById {
   "/__protected/timer/$taskId": typeof _protectedTimerTaskIdRouteRouteWithChildren;
   "/__protected/activities/new": typeof _protectedActivitiesNewRoute;
   "/__protected/routines/new": typeof _protectedRoutinesNewRoute;
+  "/__protected/scheduled/add": typeof _protectedScheduledAddRoute;
   "/__protected/settings/account": typeof _protectedSettingsAccountRoute;
   "/__protected/settings/notifications": typeof _protectedSettingsNotificationsRoute;
+  "/__protected/timer/add": typeof _protectedTimerAddRoute;
   "/__protected/timer/new": typeof _protectedTimerNewRoute;
   "/__protected/settings/": typeof _protectedSettingsIndexRoute;
   "/__protected/settings/categories/$categoryId": typeof _protectedSettingsCategoriesCategoryIdRouteRouteWithChildren;
@@ -349,8 +367,10 @@ export interface FileRouteTypes {
     | "/timer/$taskId"
     | "/activities/new"
     | "/routines/new"
+    | "/scheduled/add"
     | "/settings/account"
     | "/settings/notifications"
+    | "/timer/add"
     | "/timer/new"
     | "/settings/"
     | "/settings/categories/$categoryId"
@@ -379,8 +399,10 @@ export interface FileRouteTypes {
     | "/timer/$taskId"
     | "/activities/new"
     | "/routines/new"
+    | "/scheduled/add"
     | "/settings/account"
     | "/settings/notifications"
+    | "/timer/add"
     | "/timer/new"
     | "/settings"
     | "/settings/categories/$categoryId"
@@ -414,8 +436,10 @@ export interface FileRouteTypes {
     | "/__protected/timer/$taskId"
     | "/__protected/activities/new"
     | "/__protected/routines/new"
+    | "/__protected/scheduled/add"
     | "/__protected/settings/account"
     | "/__protected/settings/notifications"
+    | "/__protected/timer/add"
     | "/__protected/timer/new"
     | "/__protected/settings/"
     | "/__protected/settings/categories/$categoryId"
@@ -544,6 +568,13 @@ declare module "@tanstack/react-router" {
       preLoaderRoute: typeof _protectedScheduledTaskIdRouteRouteImport;
       parentRoute: typeof _protectedScheduledRouteRoute;
     };
+    "/__protected/scheduled/add": {
+      id: "/__protected/scheduled/add";
+      path: "/add";
+      fullPath: "/scheduled/add";
+      preLoaderRoute: typeof _protectedScheduledAddRouteImport;
+      parentRoute: typeof _protectedScheduledRouteRoute;
+    };
     "/__protected/settings/": {
       id: "/__protected/settings/";
       path: "/";
@@ -577,6 +608,13 @@ declare module "@tanstack/react-router" {
       path: "/$taskId";
       fullPath: "/timer/$taskId";
       preLoaderRoute: typeof _protectedTimerTaskIdRouteRouteImport;
+      parentRoute: typeof _protectedTimerRouteRoute;
+    };
+    "/__protected/timer/add": {
+      id: "/__protected/timer/add";
+      path: "/add";
+      fullPath: "/timer/add";
+      preLoaderRoute: typeof _protectedTimerAddRouteImport;
       parentRoute: typeof _protectedTimerRouteRoute;
     };
     "/__protected/timer/new": {
@@ -790,12 +828,14 @@ const _protectedScheduledTaskIdRouteRouteWithChildren =
 
 interface _protectedScheduledRouteRouteChildren {
   _protectedScheduledTaskIdRouteRoute: typeof _protectedScheduledTaskIdRouteRouteWithChildren;
+  _protectedScheduledAddRoute: typeof _protectedScheduledAddRoute;
 }
 
 const _protectedScheduledRouteRouteChildren: _protectedScheduledRouteRouteChildren =
   {
     _protectedScheduledTaskIdRouteRoute:
       _protectedScheduledTaskIdRouteRouteWithChildren,
+    _protectedScheduledAddRoute: _protectedScheduledAddRoute,
   };
 
 const _protectedScheduledRouteRouteWithChildren =
@@ -875,11 +915,13 @@ const _protectedTimerTaskIdRouteRouteWithChildren =
 
 interface _protectedTimerRouteRouteChildren {
   _protectedTimerTaskIdRouteRoute: typeof _protectedTimerTaskIdRouteRouteWithChildren;
+  _protectedTimerAddRoute: typeof _protectedTimerAddRoute;
   _protectedTimerNewRoute: typeof _protectedTimerNewRoute;
 }
 
 const _protectedTimerRouteRouteChildren: _protectedTimerRouteRouteChildren = {
   _protectedTimerTaskIdRouteRoute: _protectedTimerTaskIdRouteRouteWithChildren,
+  _protectedTimerAddRoute: _protectedTimerAddRoute,
   _protectedTimerNewRoute: _protectedTimerNewRoute,
 };
 

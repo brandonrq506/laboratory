@@ -63,6 +63,11 @@ export const INSERT_MODE = {
 
 export type InsertMode = ObjectValues<typeof INSERT_MODE>;
 
+export interface TaskPlacement {
+  insertMode: InsertMode;
+  scheduledAt?: string;
+}
+
 export interface TaskEditableColumns {
   activity_id: number;
   end_time: string;
