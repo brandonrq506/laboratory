@@ -19,7 +19,7 @@ export const Route = createFileRoute("/__protected/activities/$activityId")({
       ACTIVITY,
     ),
   head: ({ loaderData }) => ({
-    meta: [{ title: getPageTitle(loaderData?.display_name ?? "Activity") }],
+    meta: [{ title: getPageTitle(loaderData?.name ?? "Activity") }],
   }),
   component: RouteComponent,
 });

@@ -17,8 +17,7 @@ export const ActivityComboBox = <T extends FieldValues>({
 }: OptionControllerProps<T> & ActivityComboBoxProps) => {
   const { data } = useQuery(activityListQueryOptions());
 
-  const options =
-    data?.map((c) => transformToOption(c, "id", "display_name")) ?? [];
+  const options = data?.map((c) => transformToOption(c, "id", "name")) ?? [];
 
   return (
     <ControlComboBox

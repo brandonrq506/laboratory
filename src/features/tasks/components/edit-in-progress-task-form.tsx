@@ -42,7 +42,7 @@ export const EditInProgressTaskForm = ({ task }: Props) => {
         // Normalize to the "Z" format instantOnTransform emits so dirty-checking compares like with like.
         start_time: new Date(task.start_time).toISOString(),
         activity: {
-          label: task.activity.display_name,
+          label: task.activity.name,
           value: task.activity.id,
         },
         note: task.note,

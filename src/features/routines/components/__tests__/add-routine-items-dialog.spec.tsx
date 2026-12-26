@@ -134,7 +134,7 @@ describe("AddRoutineItemsDialog listing", () => {
 
 describe("AddRoutineItemsDialog creating an activity", () => {
   it("adds the new activity to the routine and returns to the dialog", async () => {
-    const yoga = { ...angular, id: 99, display_name: "Yoga" };
+    const yoga = { ...angular, id: 99, name: "Yoga" };
     const { added, dialog, router, user } = await openAddRoutineItemsDialog();
     server.use(
       http.post(apiRoutes.activities, () =>

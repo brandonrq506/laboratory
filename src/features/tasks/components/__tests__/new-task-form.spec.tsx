@@ -36,10 +36,10 @@ describe("NewTaskForm", () => {
   const pickActivity = async (user: ReturnType<typeof userEvent.setup>) => {
     await user.type(
       screen.getByRole("combobox", { name: "Activities" }),
-      activity.display_name,
+      activity.name,
     );
     await user.click(
-      await screen.findByRole("option", { name: activity.display_name }),
+      await screen.findByRole("option", { name: activity.name }),
     );
   };
 
@@ -103,7 +103,7 @@ describe("NewTaskForm", () => {
     await waitFor(() => expect(onSubmit).toHaveBeenCalledTimes(1));
     expect(onSubmit).toHaveBeenCalledWith({
       activity: expect.objectContaining({
-        label: activity.display_name,
+        label: activity.name,
         value: activity.id,
       }),
       end_time: timeOn(10, 15),

@@ -59,7 +59,7 @@ describe("FutureScheduledCardContent", () => {
 
       expect(
         screen.getByRole("link", {
-          name: (name) => name.startsWith(task.activity.display_name),
+          name: (name) => name.startsWith(task.activity.name),
         }),
       ).toHaveAttribute("href", "/scheduled/$taskId");
       expect(

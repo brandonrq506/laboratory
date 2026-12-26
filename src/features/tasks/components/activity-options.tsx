@@ -18,7 +18,7 @@ export const ActivityOptions = ({ onCreate, query, renderActivity }: Props) => {
 
   const options = activities.map((activity) => ({
     ...activity,
-    ...transformToOption(activity, "id", "display_name"),
+    ...transformToOption(activity, "id", "name"),
   }));
 
   const newName = query.trim();

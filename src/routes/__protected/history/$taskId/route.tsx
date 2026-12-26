@@ -21,7 +21,7 @@ export const Route = createFileRoute("/__protected/history/$taskId")({
   head: ({ loaderData }) => ({
     meta: [
       {
-        title: getPageTitle(loaderData?.activity.display_name || "Task"),
+        title: getPageTitle(loaderData?.activity.name || "Task"),
       },
     ],
   }),

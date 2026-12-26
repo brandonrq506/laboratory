@@ -24,7 +24,7 @@ export const CompletedTask = ({ task, linkProps }: Props) => {
       <Link {...linkProps} className="min-w-0 grow">
         <div className="flex items-center gap-1.5">
           <Dot sizeStyles="size-2" colorStyles={color.fillClass} />
-          <p className="text-sm font-semibold">{task.activity.display_name}</p>
+          <p className="text-sm font-semibold">{task.activity.name}</p>
           <p className="text-foreground-muted text-xs tabular-nums">
             {secondsToTime(durationSeconds)}
           </p>

@@ -28,7 +28,7 @@ export const EditActivityForm = ({ activityId, initialValues }: Props) => {
           minutes: values.exp_time_minutes,
         }),
         category_id: values.category_id.value,
-        display_name: values.display_name,
+        name: values.name,
       },
     });
 

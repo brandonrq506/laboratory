@@ -107,9 +107,7 @@ describe("ScheduledTaskList with a routine group", () => {
     expect(await screen.findByText(routine_name)).toBeInTheDocument();
     expect(screen.getByText(`${members.length} tasks`)).toBeInTheDocument();
     expect(screen.getByText(firstMemberStart)).toBeInTheDocument();
-    expect(
-      screen.queryByText(fourth.activity.display_name),
-    ).not.toBeInTheDocument();
+    expect(screen.queryByText(fourth.activity.name)).not.toBeInTheDocument();
   });
 
   it("expanding the wrap shows its children, the first one at the wrap's EST", async () => {
@@ -120,8 +118,8 @@ describe("ScheduledTaskList with a routine group", () => {
       await screen.findByRole("button", { name: `${routine_name} tasks` }),
     );
 
-    expect(screen.getByText(fourth.activity.display_name)).toBeInTheDocument();
-    expect(screen.getByText(fifth.activity.display_name)).toBeInTheDocument();
+    expect(screen.getByText(fourth.activity.name)).toBeInTheDocument();
+    expect(screen.getByText(fifth.activity.name)).toBeInTheDocument();
     // The wrap and its first child show the same time.
     expect(screen.getAllByText(firstMemberStart)).toHaveLength(2);
   });

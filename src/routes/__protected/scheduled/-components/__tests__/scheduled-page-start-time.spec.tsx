@@ -24,7 +24,7 @@ const typeStart = (value: string) =>
 
 const findFirstTask = (time: string) =>
   screen.findByRole("link", {
-    name: new RegExp(`${scheduledTasks[0].activity.display_name}.*${time}`),
+    name: new RegExp(`${scheduledTasks[0].activity.name}.*${time}`),
   });
 
 describe("scheduled page start time", () => {
@@ -152,8 +152,8 @@ describe("scheduled page start time", () => {
 
   it("shows times only while a start is typed on a day without a Day Start", async () => {
     const { input } = await renderScheduledPage(`/scheduled?date=${SUNDAY}`);
-    const { display_name } = scheduledTasks[0].activity;
-    expect(await screen.findByText(display_name)).toBeInTheDocument();
+    const { name } = scheduledTasks[0].activity;
+    expect(await screen.findByText(name)).toBeInTheDocument();
     expect(input).toHaveValue("");
     expect(screen.queryByText(/\d (AM|PM)$/)).not.toBeInTheDocument();
 

@@ -19,12 +19,9 @@ beforeEach(() => {
 afterEach(() => vi.restoreAllMocks());
 
 describe("EditActivityForm", () => {
-  it("renames the activity from the name the app was showing", async () => {
+  it("renames the activity", async () => {
     const edits: unknown[] = [];
     server.use(
-      http.get(apiRoutes.activity, () =>
-        HttpResponse.json({ ...activity, name: "Old internal name" }),
-      ),
       http.patch(apiRoutes.activity, async ({ request }) => {
         edits.push(await request.json());
         return HttpResponse.json(activity);
@@ -34,7 +31,7 @@ describe("EditActivityForm", () => {
     await screen.findByRole("dialog", { name: "Edit Activity" });
     const nameField = screen.getByLabelText("Name*");
 
-    expect(nameField).toHaveValue(activity.display_name);
+    expect(nameField).toHaveValue(activity.name);
 
     await user.clear(nameField);
     await user.type(nameField, "Yoga");
@@ -46,7 +43,7 @@ describe("EditActivityForm", () => {
     expect(edits).toEqual([
       {
         category_id: activity.category.id,
-        display_name: "Yoga",
+        name: "Yoga",
         exp_seconds: activity.exp_seconds,
       },
     ]);

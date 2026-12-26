@@ -69,10 +69,10 @@ describe("FutureScheduledTaskList", () => {
     render(<FutureScheduledTaskList startTime="" />);
 
     expect(
-      await screen.findByText(members[0].activity.display_name),
+      await screen.findByText(members[0].activity.name),
     ).toBeInTheDocument();
     members.forEach((task) => {
-      expect(screen.getByText(task.activity.display_name)).toBeInTheDocument();
+      expect(screen.getByText(task.activity.name)).toBeInTheDocument();
     });
     expect(
       screen.queryByText(routineApplication.routine_name),
@@ -111,9 +111,7 @@ describe("FutureScheduledTaskList with a routine group", () => {
     expect(
       screen.queryByText(formatDatetimeTo12hTime(fourth.scheduled_at)),
     ).not.toBeInTheDocument();
-    expect(
-      screen.queryByText(fourth.activity.display_name),
-    ).not.toBeInTheDocument();
+    expect(screen.queryByText(fourth.activity.name)).not.toBeInTheDocument();
   });
 
   it("expanding the wrap shows its children", async () => {
@@ -124,8 +122,8 @@ describe("FutureScheduledTaskList with a routine group", () => {
       await screen.findByRole("button", { name: `${routine_name} tasks` }),
     );
 
-    expect(screen.getByText(fourth.activity.display_name)).toBeInTheDocument();
-    expect(screen.getByText(fifth.activity.display_name)).toBeInTheDocument();
+    expect(screen.getByText(fourth.activity.name)).toBeInTheDocument();
+    expect(screen.getByText(fifth.activity.name)).toBeInTheDocument();
     expect(
       screen.getByRole("button", { name: `${routine_name} tasks` }),
     ).toHaveAttribute("aria-expanded", "true");

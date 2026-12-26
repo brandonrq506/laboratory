@@ -266,7 +266,7 @@ describe("AddTasksDialog when something goes wrong", () => {
 });
 
 describe("AddTasksDialog creating an activity", () => {
-  const yoga = { ...angular, id: 99, display_name: "Yoga" };
+  const yoga = { ...angular, id: 99, name: "Yoga" };
 
   const openForm = async () => {
     const view = await openAddTasksDialog();

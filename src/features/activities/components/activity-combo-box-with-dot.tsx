@@ -32,7 +32,7 @@ export const ActivityComboBoxWithDot = <T extends FieldValues>({
 
   const options = (data ?? []).map((activity) => ({
     value: activity.id,
-    label: activity.display_name,
+    label: activity.name,
     disabled: false,
     data: activity,
   })) satisfies EnhancedOption<ActivityWithCategory>[];

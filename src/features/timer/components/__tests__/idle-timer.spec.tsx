@@ -65,10 +65,10 @@ describe("IdleTimer", () => {
     const selectActivity = async (user: ReturnType<typeof userEvent.setup>) => {
       await user.type(
         screen.getByRole("combobox", { name: "Activities" }),
-        activity.display_name,
+        activity.name,
       );
       await user.click(
-        await screen.findByRole("option", { name: activity.display_name }),
+        await screen.findByRole("option", { name: activity.name }),
       );
     };
 

@@ -32,7 +32,7 @@ export const ScheduledTaskForm = ({ initialValues, task, onSubmit }: Props) => {
     <form onSubmit={handleSubmit((data) => onSubmit(data, dirtyFields))}>
       <div className="flex items-center justify-between">
         <div className="flex items-baseline gap-2">
-          <HeadingLarge title={task.activity.display_name} />
+          <HeadingLarge title={task.activity.name} />
           <div className="text-xs">
             <DurationLabel seconds={task.expected_seconds} />
           </div>

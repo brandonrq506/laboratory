@@ -23,7 +23,7 @@ describe("CompletedTask", () => {
     );
 
     expect(screen.getByRole("button", { name: "Delete Task" }));
-    expect(screen.getByText(task.activity.display_name)).toBeInTheDocument();
+    expect(screen.getByText(task.activity.name)).toBeInTheDocument();
   });
 
   it("shows the task note on its own note row", () => {

@@ -8,7 +8,7 @@ import { TextInput } from "@/components/form";
 
 const defaultActivity: ActivityFormValues = {
   category_id: null,
-  display_name: "",
+  name: "",
   exp_time_hours: 0,
   exp_time_minutes: 0,
 };
@@ -43,8 +43,8 @@ export const ActivityForm = ({
             className="sm:col-span-2"
             label="Name"
             placeholder="Shower"
-            error={errors.display_name?.message}
-            registration={register("display_name", {
+            error={errors.name?.message}
+            registration={register("name", {
               validate: (name) => Boolean(name.trim()) || "Name is required",
             })}
           />

@@ -55,7 +55,7 @@ describe("DeleteActivityDialog", () => {
 
     expect(confirm).toBeDisabled();
 
-    await user.type(screen.getByRole("textbox"), activity.display_name);
+    await user.type(screen.getByRole("textbox"), activity.name);
     await user.click(confirm);
 
     await waitFor(() => expect(onClose).toHaveBeenCalled());

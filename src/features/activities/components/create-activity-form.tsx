@@ -26,7 +26,7 @@ export const CreateActivityForm = ({ initialValues, onCreated }: Props) => {
 
     await mutateAsync(
       {
-        display_name: values.display_name,
+        name: values.name,
         category_id: values.category_id.value,
         exp_seconds: hhmmToSeconds({
           hours: values.exp_time_hours,
