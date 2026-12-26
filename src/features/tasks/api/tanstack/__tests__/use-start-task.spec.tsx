@@ -1,6 +1,7 @@
 import { HttpResponse, http } from "msw";
 import { renderHook, waitFor } from "@/test/test-utils";
 
+import { asInProgress, scheduledTasks } from "@/test/store/tasks";
 import {
   createQueryWrapper,
   createTestQueryClient,
@@ -12,14 +13,8 @@ import {
 } from "../../queries";
 import { apiRoutes } from "@/test/handlers/api-routes";
 import { createDeferred } from "@/test/utils/create-deferred";
-import { scheduledTasks } from "@/test/store/tasks";
 import { server } from "@/test/server";
 import { useStartTask } from "../use-start-task";
-
-import {
-  type InProgressTaskAPI,
-  TASK_STATUS,
-} from "@/features/tasks/types/task";
 
 describe("useStartTask", () => {
   const inProgressKey = inProgressTasksQueryOptions().queryKey;
@@ -28,12 +23,7 @@ describe("useStartTask", () => {
   const [task, ...otherScheduled] = scheduledTasks;
   const detailKey = taskByIdQueryOptions(task.id).queryKey;
 
-  const started: InProgressTaskAPI = {
-    ...task,
-    status: TASK_STATUS.IN_PROGRESS,
-    start_time: "2025-05-03T09:00:00.000Z",
-    position: null,
-  };
+  const started = asInProgress(task);
 
   it("restores the scheduled, in-progress and detail caches on 422", async () => {
     const response = createDeferred<void>();

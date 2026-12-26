@@ -1,12 +1,12 @@
 import {
-  computeRestDestIndex,
   findWrap,
+  lookupAnchorRawId,
 } from "@/features/tasks/utils/anchor-lookup";
 import {
   isWrapSortableId,
   parseWrapSortableId,
 } from "@/features/routines/utils/wrap-sortable-id";
-import { arrayMoveSpan } from "@/features/tasks/utils/array-move-span";
+import { moveTasksAfter } from "@/features/tasks/utils/move-tasks-after";
 
 import type {
   ScheduledGroupedItem,
@@ -26,7 +26,6 @@ export const sameOrder = (
 };
 
 export type SingleMovePlan = {
-  nextRaw: ScheduledTaskAPI[];
   taskId: number;
   prevTaskId: number | null;
   nextTaskId: number | null;
@@ -38,19 +37,15 @@ export const planSingleMove = (
   activeId: number,
   prevItemId: SortableId | null,
 ): SingleMovePlan | null => {
-  const spanIds: ReadonlySet<number> = new Set([activeId]);
-  const restDestIndex = computeRestDestIndex(
+  const nextRaw = moveTasksAfter(
     rawItems,
-    spanIds,
-    prevItemId,
-    groupedItems,
+    [activeId],
+    lookupAnchorRawId(prevItemId, groupedItems),
   );
-  const nextRaw = arrayMoveSpan(rawItems, spanIds, restDestIndex);
   if (sameOrder(nextRaw, rawItems)) return null;
 
   const taskIndex = nextRaw.findIndex((t) => t.id === activeId);
   return {
-    nextRaw,
     taskId: activeId,
     prevTaskId: nextRaw[taskIndex - 1]?.id ?? null,
     nextTaskId: nextRaw[taskIndex + 1]?.id ?? null,
@@ -58,7 +53,6 @@ export const planSingleMove = (
 };
 
 export type SpanMovePlan = {
-  nextRaw: ScheduledTaskAPI[];
   taskIds: number[];
   previousTaskId: number | null;
   nextTaskId: number | null;
@@ -77,20 +71,17 @@ export const planSpanMove = (
   if (!wrap) return null;
 
   const taskIds = wrap.absorbed_task_ids;
-  const spanIds: ReadonlySet<number> = new Set(taskIds);
-  const restDestIndex = computeRestDestIndex(
+  const nextRaw = moveTasksAfter(
     rawItems,
-    spanIds,
-    prevItemId,
-    groupedItems,
+    taskIds,
+    lookupAnchorRawId(prevItemId, groupedItems),
   );
-  const nextRaw = arrayMoveSpan(rawItems, spanIds, restDestIndex);
   if (sameOrder(nextRaw, rawItems)) return null;
 
+  const firstTaskIndex = nextRaw.findIndex(({ id }) => taskIds.includes(id));
   return {
-    nextRaw,
     taskIds,
-    previousTaskId: nextRaw[restDestIndex - 1]?.id ?? null,
-    nextTaskId: nextRaw[restDestIndex + taskIds.length]?.id ?? null,
+    previousTaskId: nextRaw[firstTaskIndex - 1]?.id ?? null,
+    nextTaskId: nextRaw[firstTaskIndex + taskIds.length]?.id ?? null,
   };
 };

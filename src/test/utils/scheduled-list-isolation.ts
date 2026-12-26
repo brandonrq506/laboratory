@@ -43,13 +43,3 @@ export const expectBystanderNotWritten = (
     BYSTANDER_SEEDED_AT,
   );
 };
-
-export const expectBystanderUntouched = (
-  queryClient: QueryClient,
-  listQueryOptions: ScheduledListQueryOptions,
-) => {
-  const state = queryClient.getQueryState(listQueryOptions.queryKey);
-
-  expectBystanderNotWritten(queryClient, listQueryOptions);
-  expect(state?.isInvalidated).toBe(false);
-};

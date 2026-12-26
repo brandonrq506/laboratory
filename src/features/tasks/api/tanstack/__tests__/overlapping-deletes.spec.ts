@@ -1,10 +1,8 @@
-import {
-  DELETE_ANSWER,
-  renderTimerListDeletes,
-} from "@/test/utils/render-timer-list-deletes";
+import { ANSWER } from "@/test/utils/serve-timer-changes";
+import { renderTimerListChanges } from "@/test/utils/render-timer-list-changes";
 import { scheduledTasks } from "@/test/store/tasks";
 
-const { DELETED, FAILED } = DELETE_ANSWER;
+const { SAVED, FAILED } = ANSWER;
 
 const [first, second, third, fourth, fifth, sixth] = scheduledTasks.map(
   ({ id }) => id,
@@ -12,34 +10,34 @@ const [first, second, third, fourth, fifth, sixth] = scheduledTasks.map(
 
 describe("overlapping deletes", () => {
   it("never shows a deleted task again and downloads the list once", async () => {
-    const view = await renderTimerListDeletes();
+    const view = await renderTimerListChanges();
 
-    [first, second, third, fourth, fifth].forEach(view.deleteTask);
+    [first, second, third, fourth, fifth].forEach((id) =>
+      view.list.current.deleteTask(id),
+    );
     await view.waitUntilShown([sixth]);
-    await view.answerDeleteStartingWith(first, DELETED);
-    await view.answerDeleteStartingWith(second, DELETED);
-    await view.answerDeleteStartingWith(third, DELETED);
-    await view.answerDeleteStartingWith(fourth, DELETED);
-    expect(view.downloadsSinceFirstDelete()).toBe(0);
-    await view.answerDeleteStartingWith(fifth, DELETED);
+    await view.answer(first, SAVED);
+    await view.answer(second, SAVED);
+    await view.answer(third, SAVED);
+    await view.answer(fourth, SAVED);
+    expect(view.downloadsSinceFirstChange()).toBe(0);
+    await view.answer(fifth, SAVED);
 
-    expect(view.taskIdsShownSince([sixth])).toEqual(new Set([sixth]));
-    expect(view.downloadsSinceFirstDelete()).toBe(1);
+    expect(view.listsShownSince([sixth])).toEqual([[sixth]]);
+    expect(view.downloadsSinceFirstChange()).toBe(1);
   });
 
   it("never shows a task of two deleted groups again", async () => {
-    const view = await renderTimerListDeletes();
+    const view = await renderTimerListChanges();
 
-    view.deleteGroup([first, second]);
-    view.deleteGroup([third, fourth]);
+    view.list.current.deleteGroup({ task_ids: [first, second] });
+    view.list.current.deleteGroup({ task_ids: [third, fourth] });
     await view.waitUntilShown([fifth, sixth]);
-    await view.answerDeleteStartingWith(first, DELETED);
-    await view.answerDeleteStartingWith(third, DELETED);
+    await view.answer(first, SAVED);
+    await view.answer(third, SAVED);
 
-    expect(view.taskIdsShownSince([fifth, sixth])).toEqual(
-      new Set([fifth, sixth]),
-    );
-    expect(view.downloadsSinceFirstDelete()).toBe(1);
+    expect(view.listsShownSince([fifth, sixth])).toEqual([[fifth, sixth]]);
+    expect(view.downloadsSinceFirstChange()).toBe(1);
   });
 
   it.each([
@@ -48,62 +46,64 @@ describe("overlapping deletes", () => {
   ])(
     "never shows a deleted group and task again when the $finishesFirst finishes first",
     async ({ answerOrder: [firstAnswered, lastAnswered] }) => {
-      const view = await renderTimerListDeletes();
+      const view = await renderTimerListChanges();
 
-      view.deleteGroup([first, second]);
-      view.deleteTask(third);
+      view.list.current.deleteGroup({ task_ids: [first, second] });
+      view.list.current.deleteTask(third);
       await view.waitUntilShown([fourth, fifth, sixth]);
-      await view.answerDeleteStartingWith(firstAnswered, DELETED);
-      await view.answerDeleteStartingWith(lastAnswered, DELETED);
+      await view.answer(firstAnswered, SAVED);
+      await view.answer(lastAnswered, SAVED);
 
-      expect(view.taskIdsShownSince([fourth, fifth, sixth])).toEqual(
-        new Set([fourth, fifth, sixth]),
-      );
-      expect(view.downloadsSinceFirstDelete()).toBe(1);
+      expect(view.listsShownSince([fourth, fifth, sixth])).toEqual([
+        [fourth, fifth, sixth],
+      ]);
+      expect(view.downloadsSinceFirstChange()).toBe(1);
     },
   );
 
   it("brings back only the task that failed, in its place", async () => {
-    const view = await renderTimerListDeletes();
+    const view = await renderTimerListChanges();
 
-    [first, third, fourth].forEach(view.deleteTask);
+    [first, third, fourth].forEach((id) => view.list.current.deleteTask(id));
     await view.waitUntilShown([second, fifth, sixth]);
-    await view.answerDeleteStartingWith(third, FAILED);
+    await view.answer(third, FAILED);
     await view.waitUntilShown([second, third, fifth, sixth]);
-    await view.answerDeleteStartingWith(first, DELETED);
-    await view.answerDeleteStartingWith(fourth, DELETED);
+    await view.answer(first, SAVED);
+    await view.answer(fourth, SAVED);
 
-    expect(view.taskIdsShownSince([second, fifth, sixth])).toEqual(
-      new Set([second, third, fifth, sixth]),
-    );
-    expect(view.downloadsSinceFirstDelete()).toBe(1);
+    expect(view.listsShownSince([second, fifth, sixth])).toEqual([
+      [second, fifth, sixth],
+      [second, third, fifth, sixth],
+    ]);
+    expect(view.downloadsSinceFirstChange()).toBe(1);
   });
 
   it("brings back only the group that failed, in its place", async () => {
-    const view = await renderTimerListDeletes();
+    const view = await renderTimerListChanges();
 
-    view.deleteGroup([second, third]);
-    view.deleteTask(fourth);
+    view.list.current.deleteGroup({ task_ids: [second, third] });
+    view.list.current.deleteTask(fourth);
     await view.waitUntilShown([first, fifth, sixth]);
-    await view.answerDeleteStartingWith(second, FAILED);
+    await view.answer(second, FAILED);
     await view.waitUntilShown([first, second, third, fifth, sixth]);
-    await view.answerDeleteStartingWith(fourth, DELETED);
+    await view.answer(fourth, SAVED);
 
-    expect(view.taskIdsShownSince([first, fifth, sixth])).toEqual(
-      new Set([first, second, third, fifth, sixth]),
-    );
-    expect(view.downloadsSinceFirstDelete()).toBe(1);
+    expect(view.listsShownSince([first, fifth, sixth])).toEqual([
+      [first, fifth, sixth],
+      [first, second, third, fifth, sixth],
+    ]);
+    expect(view.downloadsSinceFirstChange()).toBe(1);
   });
 
   it("downloads the list once when the last delete is the one that fails", async () => {
-    const view = await renderTimerListDeletes();
+    const view = await renderTimerListChanges();
 
-    [first, second].forEach(view.deleteTask);
+    [first, second].forEach((id) => view.list.current.deleteTask(id));
     await view.waitUntilShown([third, fourth, fifth, sixth]);
-    await view.answerDeleteStartingWith(first, DELETED);
-    await view.answerDeleteStartingWith(second, FAILED);
+    await view.answer(first, SAVED);
+    await view.answer(second, FAILED);
 
     await view.waitUntilShown([second, third, fourth, fifth, sixth]);
-    expect(view.downloadsSinceFirstDelete()).toBe(1);
+    expect(view.downloadsSinceFirstChange()).toBe(1);
   });
 });

@@ -1,56 +1,15 @@
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-
-import {
-  inProgressTasksQueryOptions,
-  taskByIdQueryOptions,
-  taskKeys,
-  timerScheduledTasksQueryOptions,
-  todayCompletedTasksQueryOptions,
-} from "../queries";
-import { invalidateQueries, snapshotQueries } from "@/utils/tanstack/helpers";
 import { activateScheduledTask } from "../orchestrator";
 import { activateTask } from "../axios/activate-task";
+import { optimisticMutation } from "@/utils/tanstack/helpers";
+import { taskKeys } from "../queries";
+import { useMutation } from "@tanstack/react-query";
 
-export const useActivateTask = () => {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: activateTask,
-    onMutate: async (variables) => {
-      const inProgressKey = inProgressTasksQueryOptions().queryKey;
-      const scheduledKey = timerScheduledTasksQueryOptions().queryKey;
-      const completedKey = todayCompletedTasksQueryOptions().queryKey;
-
-      await queryClient.cancelQueries({ queryKey: taskKeys.lists() });
-
-      const inProgressTask = queryClient.getQueryData(inProgressKey)?.[0];
-
-      if (!inProgressTask) {
-        console.error("Should always have an in_progress task at this point");
-        return;
-      }
-
-      const { rollback } = snapshotQueries(queryClient, [
-        inProgressKey,
-        scheduledKey,
-        completedKey,
-        taskByIdQueryOptions(variables.taskId).queryKey,
-        taskByIdQueryOptions(inProgressTask.id).queryKey,
-      ]);
-
-      activateScheduledTask({
-        qc: queryClient,
-        taskIdToActivate: variables.taskId,
-        timestamp: variables.timestamp,
-      });
-
-      return { rollback };
-    },
-    onError: (_, __, context) => {
-      context?.rollback();
-    },
-    onSettled: () => {
-      invalidateQueries(queryClient, { queryKey: taskKeys.all });
-    },
-  });
-};
+export const useActivateTask = () =>
+  useMutation(
+    optimisticMutation({
+      affectedKey: taskKeys.all,
+      mutationFn: activateTask,
+      change: (qc, { taskId, timestamp }) =>
+        activateScheduledTask({ qc, taskIdToActivate: taskId, timestamp }),
+    }),
+  );

@@ -73,7 +73,7 @@ function RouteComponent() {
           <AddTasksLink date={date} />
         </div>
       </div>
-      {/* Remount per date: optimistic pin, drag and expansion state belong to one date; DateFilter stays mounted (unlike route remountDeps). */}
+      {/* Remount per date: drag and expansion state belong to one date; DateFilter stays mounted (unlike route remountDeps). */}
       <FutureScheduledTaskList key={date} startTime={startTime} />
       <Outlet />
     </div>

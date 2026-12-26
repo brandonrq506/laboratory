@@ -1,5 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { createTask } from "../axios/create-task";
+import { invalidateQueries } from "@/utils/tanstack/helpers";
 import { taskKeys } from "../queries";
 
 export const useCreateTask = () => {
@@ -8,7 +9,7 @@ export const useCreateTask = () => {
   return useMutation({
     mutationFn: createTask,
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: taskKeys.all });
+      invalidateQueries(queryClient, { queryKey: taskKeys.all });
     },
   });
 };

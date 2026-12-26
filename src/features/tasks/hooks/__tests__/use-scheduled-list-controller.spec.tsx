@@ -22,23 +22,24 @@ import { wrapSortableId } from "@/features/routines/utils/wrap-sortable-id";
 import type {
   ScheduledListSource,
   ScheduledRenderItem,
-  SetTempItems,
 } from "@/features/tasks/types/scheduled-list";
 import type { ScheduledTaskAPI } from "@/features/tasks/types/task";
 
-/** A list whose pin is a spy: lets specs read exactly what the controller pins. */
 const buildSource = (rawItems: ScheduledTaskAPI[]) =>
   ({
     listQueryOptions: timerScheduledTasksQueryOptions(),
     rawItems,
     displayTasks: rawItems,
-    setTempItems: vi.fn<SetTempItems>(),
   }) satisfies ScheduledListSource<ScheduledTaskAPI>;
 
-const renderController = (source: ScheduledListSource<ScheduledTaskAPI>) =>
-  renderHook(() => useScheduledListController(source), {
-    wrapper: createQueryWrapper(createTestQueryClient()),
+const renderController = (source: ScheduledListSource<ScheduledTaskAPI>) => {
+  const queryClient = createTestQueryClient();
+  const { result } = renderHook(() => useScheduledListController(source), {
+    wrapper: createQueryWrapper(queryClient),
   });
+
+  return { result, queryClient };
+};
 
 const idsOf = (items: ScheduledRenderItem<ScheduledTaskAPI>[]) =>
   items.map((item) => item.id);
@@ -52,7 +53,7 @@ const wrappable = [first, second, third, ...members];
 const wrapId = wrapSortableId(routineApplication.id);
 
 describe("useScheduledListController — moves", () => {
-  it("a single move sends move_drag, pins the planned order, then releases the pin", async () => {
+  it("a single move sends move_drag with its new neighbours", async () => {
     const movePayload = vi.fn();
     server.use(
       http.patch(apiRoutes.taskMove, async ({ request }) => {
@@ -73,15 +74,11 @@ describe("useScheduledListController — moves", () => {
     });
 
     await waitFor(() => {
-      expect(source.setTempItems).toHaveBeenCalledTimes(2);
-    });
-    const [[pinned], [released]] = source.setTempItems.mock.calls;
-    expect(pinned).toEqual([second, first, third, fourth, fifth]);
-    expect(released).toBeNull();
-    expect(movePayload).toHaveBeenCalledWith({
-      task_id: first.id,
-      previous_task_id: second.id,
-      next_task_id: third.id,
+      expect(movePayload).toHaveBeenCalledWith({
+        task_id: first.id,
+        previous_task_id: second.id,
+        next_task_id: third.id,
+      });
     });
   });
 
@@ -106,12 +103,11 @@ describe("useScheduledListController — moves", () => {
     });
 
     await waitFor(() => {
-      expect(source.setTempItems).toHaveBeenCalledTimes(2);
-    });
-    expect(spanMovePayload).toHaveBeenCalledWith({
-      task_ids: ids(members),
-      previous_task_id: null,
-      next_task_id: first.id,
+      expect(spanMovePayload).toHaveBeenCalledWith({
+        task_ids: ids(members),
+        previous_task_id: null,
+        next_task_id: first.id,
+      });
     });
   });
 
@@ -124,7 +120,7 @@ describe("useScheduledListController — moves", () => {
       }),
     );
     const source = buildSource(flatOrder);
-    const { result } = renderController(source);
+    const { result, queryClient } = renderController(source);
 
     act(() => {
       result.current.handleDragEnd({
@@ -135,33 +131,8 @@ describe("useScheduledListController — moves", () => {
       });
     });
 
-    // The plan bails synchronously, before the pin and before any request.
-    expect(source.setTempItems).not.toHaveBeenCalled();
+    expect(queryClient.isMutating()).toBe(0);
     expect(moveRequest).not.toHaveBeenCalled();
-  });
-
-  it("a failed move still releases the pin", async () => {
-    server.use(
-      http.patch(apiRoutes.taskMove, () =>
-        HttpResponse.json({ errors: [] }, { status: 422 }),
-      ),
-    );
-    const source = buildSource(flatOrder);
-    const { result } = renderController(source);
-
-    act(() => {
-      result.current.handleDragEnd({
-        itemId: first.id,
-        prevItemId: second.id,
-        nextItemId: third.id,
-        items: [],
-      });
-    });
-
-    await waitFor(() => {
-      expect(source.setTempItems).toHaveBeenCalledTimes(2);
-    });
-    expect(source.setTempItems).toHaveBeenLastCalledWith(null);
   });
 
   it("a move on the timer list writes server-shaped tasks (no expected_start_time) to the cache", async () => {

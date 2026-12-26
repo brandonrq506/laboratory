@@ -3,7 +3,7 @@ import { renderHook, waitFor } from "@/test/test-utils";
 
 import {
   SCHEDULED_LIST_CASES,
-  expectBystanderUntouched,
+  expectBystanderNotWritten,
   seedBystander,
 } from "@/test/utils/scheduled-list-isolation";
 import {
@@ -37,7 +37,6 @@ describe.each(SCHEDULED_LIST_CASES)(
       taskId: scheduledTasks[1].id,
       prevTaskId: null,
       nextTaskId: scheduledTasks[0].id,
-      tasks: optimisticOrder,
     };
 
     const seedClient = () => {
@@ -47,7 +46,7 @@ describe.each(SCHEDULED_LIST_CASES)(
       return queryClient;
     };
 
-    it("writes the optimistic value to its key and invalidates only that key on settle", async () => {
+    it("writes the new order to its key only and refreshes every task list on settle", async () => {
       const queryClient = seedClient();
 
       const { result } = renderHook(() => useMoveTask(listQueryOptions), {
@@ -65,7 +64,11 @@ describe.each(SCHEDULED_LIST_CASES)(
       });
 
       expect(queryClient.getQueryState(listKey)?.isInvalidated).toBe(true);
-      expectBystanderUntouched(queryClient, bystanderQueryOptions);
+      expect(
+        queryClient.getQueryState(bystanderQueryOptions.queryKey)
+          ?.isInvalidated,
+      ).toBe(true);
+      expectBystanderNotWritten(queryClient, bystanderQueryOptions);
     });
 
     it("rolls back its key to the snapshot on 422", async () => {
@@ -87,7 +90,7 @@ describe.each(SCHEDULED_LIST_CASES)(
         expect(result.current.isError).toBe(true);
       });
       expect(queryClient.getQueryData(listKey)).toEqual(initialOrder);
-      expectBystanderUntouched(queryClient, bystanderQueryOptions);
+      expectBystanderNotWritten(queryClient, bystanderQueryOptions);
     });
   },
 );

@@ -1,6 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { applyRoutine } from "../axios/apply-routine";
+import { invalidateQueries } from "@/utils/tanstack/helpers";
 import { taskKeys } from "@/features/tasks/api/queries";
 
 export const useApplyRoutine = () => {
@@ -10,7 +11,7 @@ export const useApplyRoutine = () => {
     scope: { id: "task-order" },
     mutationFn: applyRoutine,
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: taskKeys.lists() });
+      invalidateQueries(queryClient, { queryKey: taskKeys.lists() });
     },
   });
 };
