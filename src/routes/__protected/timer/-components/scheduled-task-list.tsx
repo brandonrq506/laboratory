@@ -1,5 +1,4 @@
 import {
-  DeleteAllScheduledTasks,
   ScheduledItemCard,
   ScheduledItemCardOverlay,
   SortableTaskList,
@@ -12,8 +11,6 @@ import { TaskErrorList } from "@/features/tasks/components/task-error-list";
 
 import { useScheduledListController } from "@/features/tasks/hooks/use-scheduled-list-controller";
 import { useTimerScheduledListData } from "@/features/tasks/hooks/use-timer-scheduled-list-data";
-
-const MIN_WORTH_TRIGGERING_THRESHOLD = 3;
 
 export const ScheduledTaskList = () => {
   const source = useTimerScheduledListData();
@@ -32,8 +29,6 @@ export const ScheduledTaskList = () => {
     );
 
   if (source.isError) return <TaskErrorList refetch={source.refetch} />;
-
-  const displayDeleteAll = list.items.length > MIN_WORTH_TRIGGERING_THRESHOLD;
 
   return (
     <div>
@@ -64,11 +59,6 @@ export const ScheduledTaskList = () => {
           </ScheduledItemCardOverlay>
         )}
       />
-      {displayDeleteAll && (
-        <div className="mt-2 text-center">
-          <DeleteAllScheduledTasks />
-        </div>
-      )}
     </div>
   );
 };

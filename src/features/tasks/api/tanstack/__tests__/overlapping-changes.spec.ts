@@ -87,12 +87,6 @@ const OTHER_CHANGES: OtherChange[] = [
       current.editTask({ taskId: second, task: { note: "Edited" } }),
     shown: [second, third, fourth, fifth, sixth],
   },
-  {
-    name: "deleting every scheduled task",
-    id: REQUEST_WITHOUT_TASK_ID.DELETE_ALL,
-    make: ({ current }) => current.deleteAll(),
-    shown: [],
-  },
 ];
 
 describe("a delete that overlaps another change", () => {

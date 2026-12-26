@@ -1,4 +1,4 @@
-import { HttpResponse, delay, http } from "msw";
+import { HttpResponse, http } from "msw";
 
 import {
   completedTasks,
@@ -63,12 +63,6 @@ export const taskHandlers = [
       ...(typeof payload === "object" ? payload : {}),
     };
     return HttpResponse.json(updatedTask, { status: 200 });
-  }),
-
-  http.delete(apiRoutes.deleteScheduledTasks, async () => {
-    await delay();
-
-    return new HttpResponse(null, { status: 204 });
   }),
 
   http.post(apiRoutes.taskActivate, ({ params }) => {
