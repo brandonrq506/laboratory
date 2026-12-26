@@ -71,6 +71,7 @@ export interface TaskPlacement {
 export interface TaskEditableColumns {
   activity_id: number;
   end_time: string;
+  expected_seconds: number;
   note: string;
   scheduled_at: string;
   start_time: string;

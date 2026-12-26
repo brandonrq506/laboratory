@@ -19,11 +19,13 @@ export type CompletedTaskFormType = Pick<
 
 export interface InProgressFormType {
   activity: Option | null;
+  expected_seconds: InProgressTaskAPI["expected_seconds"];
   start_time: InProgressTaskAPI["start_time"];
   note: InProgressTaskAPI["note"];
 }
 
 export interface ScheduleForm {
+  expected_seconds: number;
   note: string;
   scheduled_at: string;
 }

@@ -1,12 +1,14 @@
-import { useForm } from "react-hook-form";
+import { useController, useForm } from "react-hook-form";
 
 import { Badge, Button, DurationLabel } from "@/components/core";
 import { DateInput, TextArea } from "@/components/form";
+import { ExpectedTimeField } from "./expected-time-field";
 import { HeadingLarge } from "@/components/layout";
 import type { ScheduleForm } from "../types/task-form";
 import type { ScheduledTaskAPI } from "../types/task";
 
 import { getToday } from "@/utils";
+import { hasChangingTime } from "@/features/activities/utils/has-changing-time";
 
 import type { DirtyFields } from "@/types/core/form";
 
@@ -23,19 +25,26 @@ interface Props {
 }
 
 export const ScheduledTaskForm = ({ initialValues, task, onSubmit }: Props) => {
-  const { formState, handleSubmit, register } = useForm<ScheduleForm>({
+  const { control, formState, handleSubmit, register } = useForm<ScheduleForm>({
     values: initialValues,
   });
+  const { field: expectedTime } = useController({
+    control,
+    name: "expected_seconds",
+  });
   const { isSubmitting, errors, dirtyFields } = formState;
+  const hasDurations = hasChangingTime(task.activity);
 
   return (
     <form onSubmit={handleSubmit((data) => onSubmit(data, dirtyFields))}>
       <div className="flex items-center justify-between">
         <div className="flex items-baseline gap-2">
           <HeadingLarge title={task.activity.name} />
-          <div className="text-xs">
-            <DurationLabel seconds={task.expected_seconds} />
-          </div>
+          {!hasDurations && (
+            <div className="text-xs">
+              <DurationLabel seconds={task.expected_seconds} />
+            </div>
+          )}
         </div>
         <Badge color={task.activity.category.color}>
           {task.activity.category.name}
@@ -43,6 +52,17 @@ export const ScheduledTaskForm = ({ initialValues, task, onSubmit }: Props) => {
       </div>
 
       <br />
+
+      {hasDurations && (
+        <>
+          <ExpectedTimeField
+            onChange={expectedTime.onChange}
+            options={task.activity.exp_seconds_options}
+            seconds={expectedTime.value}
+          />
+          <br />
+        </>
+      )}
 
       <DateInput
         label="Scheduled"

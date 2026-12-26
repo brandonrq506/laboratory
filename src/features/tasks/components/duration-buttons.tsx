@@ -32,7 +32,7 @@ export const DurationButtons = ({
           disabled={disabled}
           onClick={() => onSelect(seconds)}
           className={clsx(
-            "h-11 min-w-10 cursor-pointer touch-manipulation rounded-md px-1 text-sm tabular-nums ring-1 ring-inset sm:h-8",
+            "h-11 min-w-10 flex-1 cursor-pointer touch-manipulation rounded-md px-1 text-sm tabular-nums ring-1 ring-inset sm:h-8",
             "focus-visible:ring-focus-ring outline-hidden focus-visible:ring-2",
             "disabled:cursor-not-allowed disabled:opacity-50",
             isSelected
