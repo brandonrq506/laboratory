@@ -1,12 +1,9 @@
 import { ROUTINES_ENDPOINT, apiV1 } from "@/libs/axios";
-import type { RoutineItem } from "../../types/routine";
 
 interface Props {
   routine_id: number;
   routine_item_id: number;
   new_position: number;
-  // This is not used, it is just for optimistic UI update.
-  routine_items: RoutineItem[];
 }
 
 export const moveRoutineItem = async ({

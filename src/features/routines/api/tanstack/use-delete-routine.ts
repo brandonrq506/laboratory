@@ -1,6 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { invalidateQueries, snapshotQueries } from "@/utils/tanstack/helpers";
 import {
   routineByIdQueryOptions,
   routineKeys,
@@ -14,31 +13,12 @@ export const useDeleteRoutine = () => {
 
   return useMutation({
     mutationFn: deleteRoutine,
-    onMutate: async (routineId) => {
-      const singleKey = routineByIdQueryOptions(routineId).queryKey;
-      const listKey = routineListQueryOptions().queryKey;
-
-      await queryClient.cancelQueries({ queryKey: singleKey });
-      await queryClient.cancelQueries({ queryKey: listKey });
-
-      const { rollback } = snapshotQueries(queryClient, [singleKey, listKey]);
-
-      // Remove routine from list cache optimistically
-      queryClient.setQueryData(listKey, (prev) => {
-        if (!prev) return prev;
-        return removeById(prev, routineId);
-      });
-
-      // Remove routine detail cache
-      queryClient.removeQueries({ queryKey: singleKey });
-
-      return { rollback };
-    },
-    onError: (_, __, context) => {
-      context?.rollback();
-    },
-    onSettled: (_, __, routineId) => {
-      invalidateQueries(queryClient, { queryKey: routineKeys.lists() });
+    onSuccess: (_, routineId) => {
+      queryClient.setQueryData(
+        routineListQueryOptions().queryKey,
+        (prev) => prev && removeById(prev, routineId),
+      );
+      queryClient.invalidateQueries({ queryKey: routineKeys.lists() });
       queryClient.removeQueries(routineByIdQueryOptions(routineId));
     },
   });

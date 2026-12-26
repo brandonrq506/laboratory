@@ -72,7 +72,6 @@ export const SortableRoutineItemList = ({ routineId, items }: Props) => {
         routine_id: routineId,
         routine_item_id: active.id as number,
         new_position: newIndex,
-        routine_items: newItems,
       }).catch(() => undefined);
     });
   };

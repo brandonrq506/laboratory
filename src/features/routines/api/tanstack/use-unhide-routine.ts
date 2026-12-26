@@ -1,7 +1,8 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { invalidateQueries, snapshotQueries } from "@/utils/tanstack/helpers";
-import { routineByIdQueryOptions, routineKeys } from "../queries";
+import { refreshRoutine } from "../../utils/refresh-routine";
+import { routineByIdQueryOptions } from "../queries";
+import { snapshotQueries } from "@/utils/tanstack/helpers";
 import { unhideRoutine } from "../axios/unhide-routine";
 
 export const useUnhideRoutine = () => {
@@ -30,8 +31,8 @@ export const useUnhideRoutine = () => {
     onError: (_, __, context) => {
       context?.rollback();
     },
-    onSettled: () => {
-      invalidateQueries(queryClient, { queryKey: routineKeys.lists() });
+    onSettled: (_, __, routineId) => {
+      refreshRoutine(queryClient, routineId);
     },
   });
 };
