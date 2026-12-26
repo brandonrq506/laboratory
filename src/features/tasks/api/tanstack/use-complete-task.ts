@@ -9,6 +9,7 @@ export const useCompleteTask = () =>
     optimisticMutation({
       affectedKey: taskKeys.all,
       mutationFn: completeTask,
-      change: (qc, task) => completeInProgressTask({ qc, task }),
+      change: (qc, { taskId, timestamp }) =>
+        completeInProgressTask({ qc, taskId, timestamp }),
     }),
   );

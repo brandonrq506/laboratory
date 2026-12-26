@@ -65,6 +65,8 @@ export const taskHandlers = [
     return HttpResponse.json(updatedTask, { status: 200 });
   }),
 
+  http.post(apiRoutes.taskFinish, () => HttpResponse.json({})),
+
   http.post(apiRoutes.taskActivate, ({ params }) => {
     const { taskId } = params;
 

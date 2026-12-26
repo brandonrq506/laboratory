@@ -83,6 +83,9 @@ const singleTaskHandlers = ({ saveWhenAnswered }: ChangeQueue) => [
   http.post(apiRoutes.taskActivate, ({ params }) =>
     saveWhenAnswered(Number(params.taskId), without(Number(params.taskId))),
   ),
+  http.post(apiRoutes.taskFinish, ({ params }) =>
+    saveWhenAnswered(Number(params.taskId), (tasks) => tasks),
+  ),
   http.patch<never, MoveBody>(apiRoutes.taskMove, async ({ request }) => {
     const { task_id, previous_task_id } = await request.json();
     return saveWhenAnswered(task_id, (tasks) =>

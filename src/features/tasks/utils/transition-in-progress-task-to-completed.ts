@@ -1,4 +1,5 @@
-import { roundToNearestMinutes } from "date-fns";
+import { endOfDay, min, roundToNearestMinutes } from "date-fns";
+import { floorSeconds } from "@/utils";
 
 import {
   type CompletedTaskAPI,
@@ -14,9 +15,15 @@ interface Props {
 export const transitionInProgressTaskToCompleted = ({
   task,
   endTime,
-}: Props): CompletedTaskAPI => ({
-  ...task,
-  status: TASK_STATUS.COMPLETED,
-  start_time: roundToNearestMinutes(new Date(task.start_time)).toISOString(),
-  end_time: roundToNearestMinutes(new Date(endTime)).toISOString(),
-});
+}: Props): CompletedTaskAPI => {
+  const lastMinuteOfStartDay = floorSeconds(endOfDay(task.start_time));
+  const nearestMinuteInStartDay = (time: string) =>
+    min([roundToNearestMinutes(time), lastMinuteOfStartDay]).toISOString();
+
+  return {
+    ...task,
+    status: TASK_STATUS.COMPLETED,
+    start_time: nearestMinuteInStartDay(task.start_time),
+    end_time: nearestMinuteInStartDay(endTime),
+  };
+};

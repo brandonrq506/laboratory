@@ -17,7 +17,6 @@ import { apiRoutes } from "@/test/handlers/api-routes";
 import { renderTimerListChanges } from "@/test/utils/render-timer-list-changes";
 import { routines } from "@/test/store/routines";
 import { server } from "@/test/server";
-import { transitionInProgressTaskToCompleted } from "@/features/tasks/utils/transition-in-progress-task-to-completed";
 import { waitFor } from "@testing-library/react";
 
 const { SAVED } = ANSWER;
@@ -29,10 +28,7 @@ const [first, second, third, fourth, fifth, sixth] = scheduledTasks.map(
 const insertMode = INSERT_MODE.APPEND;
 const timestamp = "2025-05-03T09:00:00.000Z";
 
-const completedRunningTask = transitionInProgressTaskToCompleted({
-  task: inProgressTasks[0],
-  endTime: timestamp,
-});
+const runningTaskId = inProgressTasks[0].id;
 
 type View = Awaited<ReturnType<typeof renderTimerListChanges>>;
 
@@ -76,8 +72,9 @@ const OTHER_CHANGES: OtherChange[] = [
   },
   {
     name: "completing the running task",
-    id: completedRunningTask.id,
-    make: ({ current }) => current.completeTask(completedRunningTask),
+    id: runningTaskId,
+    make: ({ current }) =>
+      current.completeTask({ taskId: runningTaskId, timestamp }),
     shown: [second, third, fourth, fifth, sixth],
   },
   {

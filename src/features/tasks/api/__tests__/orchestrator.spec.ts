@@ -1,5 +1,6 @@
 import { QueryClient } from "@tanstack/react-query";
 
+import { activateScheduledTask, completeInProgressTask } from "../orchestrator";
 import { inProgressTasks, scheduledTasks } from "@/test/store/tasks";
 import {
   inProgressTasksQueryOptions,
@@ -7,7 +8,26 @@ import {
   timerScheduledTasksQueryOptions,
   todayCompletedTasksQueryOptions,
 } from "../queries";
-import { activateScheduledTask } from "../orchestrator";
+
+describe("completeInProgressTask", () => {
+  it("leaves the running task alone when asked to complete another one", () => {
+    const queryClient = new QueryClient();
+    const inProgressKey = inProgressTasksQueryOptions().queryKey;
+    const runningTask = inProgressTasks[0];
+    queryClient.setQueryData(inProgressKey, [runningTask]);
+
+    completeInProgressTask({
+      qc: queryClient,
+      taskId: scheduledTasks[0].id,
+      timestamp: "2025-05-02T22:00:00.000Z",
+    });
+
+    expect(queryClient.getQueryData(inProgressKey)).toEqual([runningTask]);
+    expect(
+      queryClient.getQueryData(todayCompletedTasksQueryOptions().queryKey),
+    ).toBeUndefined();
+  });
+});
 
 describe("activateScheduledTask", () => {
   it("preserves the completed task real id", () => {

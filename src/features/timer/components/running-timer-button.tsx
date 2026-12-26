@@ -3,12 +3,7 @@ import { useOnlineStatus } from "@/hooks";
 
 import { ArrowPathIcon, StopIcon } from "@heroicons/react/24/solid";
 import { IconButton, OfflineIcon } from "@/components/core";
-import {
-  type InProgressTaskAPI,
-  TASK_STATUS,
-} from "@/features/tasks/types/task";
-
-import { calculateTimesOnCompletion } from "../utils/calculate-times-on-completion";
+import type { InProgressTaskAPI } from "@/features/tasks/types/task";
 
 interface Props {
   task: InProgressTaskAPI;
@@ -33,9 +28,8 @@ export const RunningTimerButton = ({ task }: Props) => {
       variant="primary"
       onClick={() =>
         mutate({
-          ...task,
-          status: TASK_STATUS.COMPLETED,
-          ...calculateTimesOnCompletion(task.start_time),
+          taskId: task.id,
+          timestamp: new Date().toISOString(),
         })
       }
       className="relative overflow-visible before:absolute before:-inset-2 before:content-['']">

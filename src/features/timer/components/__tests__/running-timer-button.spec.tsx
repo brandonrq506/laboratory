@@ -4,8 +4,6 @@ import userEvent from "@testing-library/user-event";
 import { RunningTimerButton } from "../running-timer-button";
 import { inProgressTasks } from "@/test/store/tasks";
 
-import { TASK_STATUS } from "@/features/tasks/types/task";
-
 const useOnlineStatusMock = vi.fn();
 const mutateSpy = vi.fn();
 const useCompleteTaskMock = vi.fn();
@@ -31,7 +29,7 @@ describe("RunningTimerButton", () => {
     useCompleteTaskMock.mockReturnValue({ mutate: mutateSpy, isError: false });
   });
 
-  it("calls mutate with completed payload on click", async () => {
+  it("sends only which task to finish and when", async () => {
     const user = userEvent.setup();
     const btnText = "Stop button";
 
@@ -41,10 +39,10 @@ describe("RunningTimerButton", () => {
     await user.click(btn);
 
     expect(mutateSpy).toHaveBeenCalledTimes(1);
-    const payload = mutateSpy.mock.calls[0][0];
-    expect(payload.status).toBe(TASK_STATUS.COMPLETED);
-    expect(payload.start_time).toBeDefined();
-    expect(payload.end_time).toBeDefined();
+    expect(mutateSpy).toHaveBeenCalledWith({
+      taskId: task.id,
+      timestamp: expect.any(String),
+    });
   });
 
   it("renders retry state when isError", () => {

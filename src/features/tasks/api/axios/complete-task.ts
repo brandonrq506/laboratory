@@ -1,9 +1,14 @@
 import { TASKS_ENDPOINT, apiV1 } from "@/libs/axios";
-import type { CompletedTaskAPI } from "../../types/task";
 
-export const completeTask = async (task: CompletedTaskAPI) => {
-  const URL = `${TASKS_ENDPOINT}/${task.id}`;
+export interface CompleteTaskInput {
+  taskId: number;
+  timestamp: string;
+}
 
-  const response = await apiV1.patch<CompletedTaskAPI>(URL, task);
-  return response.data;
+export const completeTask = async ({
+  taskId,
+  timestamp,
+}: CompleteTaskInput) => {
+  const URL = `${TASKS_ENDPOINT}/${taskId}/finish`;
+  await apiV1.post(URL, { task: { end_time: timestamp } });
 };

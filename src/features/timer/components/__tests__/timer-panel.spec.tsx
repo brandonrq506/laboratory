@@ -46,7 +46,7 @@ const setupServer = ({
   let currentTask: InProgressTaskAPI | null = running ? runningTask : null;
   let preferences: UserPreference[] = userPreferences;
   const startBodies: Record<string, unknown>[] = [];
-  const completeBodies: Record<string, unknown>[] = [];
+  const finishRequests: { taskId: number; body: unknown }[] = [];
   const preferenceBodies: Record<string, unknown>[] = [];
 
   server.use(
@@ -67,8 +67,11 @@ const setupServer = ({
       return HttpResponse.json(runningTask, { status: 201 });
     }),
     http.get(apiRoutes.userPreferences, () => HttpResponse.json(preferences)),
-    http.patch(apiRoutes.task, async ({ request }) => {
-      completeBodies.push((await request.json()) as Record<string, unknown>);
+    http.post(apiRoutes.taskFinish, async ({ params, request }) => {
+      finishRequests.push({
+        taskId: Number(params.taskId),
+        body: await request.json(),
+      });
 
       if (completeStatus !== 200) {
         return HttpResponse.json(
@@ -79,7 +82,7 @@ const setupServer = ({
 
       currentTask = null;
 
-      return HttpResponse.json({ ...runningTask, ...completeBodies.at(-1) });
+      return HttpResponse.json({});
     }),
     http.patch(apiRoutes.userPreference, async ({ request, params }) => {
       const body = (await request.json()) as { value: string };
@@ -92,7 +95,7 @@ const setupServer = ({
     }),
   );
 
-  return { startBodies, completeBodies, preferenceBodies };
+  return { startBodies, finishRequests, preferenceBodies };
 };
 
 describe("TimerPanel", () => {
@@ -144,7 +147,7 @@ describe("TimerPanel", () => {
 
   it("completes the running task on stop and returns to the idle form", async () => {
     const user = userEvent.setup();
-    const { completeBodies } = setupServer({ running: true });
+    const { finishRequests } = setupServer({ running: true });
     renderPanel();
 
     await user.click(
@@ -157,19 +160,17 @@ describe("TimerPanel", () => {
     expect(
       screen.queryByRole("button", { name: "Stop button" }),
     ).not.toBeInTheDocument();
-    expect(completeBodies).toHaveLength(1);
-    expect(completeBodies[0]).toMatchObject({
-      id: runningTask.id,
-      status: TASK_STATUS.COMPLETED,
-      start_time: runningTask.start_time,
-      // Completion rounds the end time to the nearest minute.
-      end_time: "2030-01-15T10:31:00.000Z",
-    });
+    expect(finishRequests).toEqual([
+      {
+        taskId: runningTask.id,
+        body: { task: { end_time: NOW.toISOString() } },
+      },
+    ]);
   });
 
   it("keeps the task running and offers a retry when stopping fails", async () => {
     const user = userEvent.setup();
-    const { completeBodies } = setupServer({
+    const { finishRequests } = setupServer({
       running: true,
       completeStatus: 500,
     });
@@ -186,7 +187,7 @@ describe("TimerPanel", () => {
     expect(
       screen.queryByRole("button", { name: "Start Button" }),
     ).not.toBeInTheDocument();
-    expect(completeBodies).toHaveLength(1);
+    expect(finishRequests).toHaveLength(1);
   });
 
   it("toggles between elapsed and remaining time and persists the preference", async () => {

@@ -1,8 +1,4 @@
-import {
-  type CompletedTaskAPI,
-  type InProgressTaskAPI,
-  TASK_STATUS,
-} from "../types/task";
+import { type InProgressTaskAPI, TASK_STATUS } from "../types/task";
 import { addStart, removeById } from "@/utils/array";
 import {
   inProgressTasksQueryOptions,
@@ -33,24 +29,40 @@ export const promoteScheduledToInProgress = ({ qc, task }: StartParams) => {
   qc.setQueryData(detailKey, task);
 };
 
+const getInProgressTask = (qc: QueryClient) =>
+  qc.getQueryData(inProgressTasksQueryOptions().queryKey)?.[0];
+
 interface CompleteParams {
   qc: QueryClient;
-  task: CompletedTaskAPI;
+  taskId: number | undefined;
+  timestamp: string;
 }
 
-export const completeInProgressTask = ({ qc, task }: CompleteParams) => {
+export const completeInProgressTask = ({
+  qc,
+  taskId,
+  timestamp,
+}: CompleteParams) => {
+  const inProgressTask = getInProgressTask(qc);
+
+  if (!inProgressTask || inProgressTask.id !== taskId) return;
+
   const completedKey = todayCompletedTasksQueryOptions().queryKey;
   const inProgressKey = inProgressTasksQueryOptions().queryKey;
-  const detailKey = taskByIdQueryOptions(task.id).queryKey;
+  const completedTask = transitionInProgressTaskToCompleted({
+    task: inProgressTask,
+    endTime: timestamp,
+  });
+  const detailKey = taskByIdQueryOptions(completedTask.id).queryKey;
 
   // Add new completed task to the start of completed-tasks cache
-  qc.setQueryData(completedKey, (tasks) => addStart(tasks, task));
+  qc.setQueryData(completedKey, (tasks) => addStart(tasks, completedTask));
 
   // Set in_progress to empty array
   qc.setQueryData(inProgressKey, []);
 
   // Update details cache in case user click on this task
-  qc.setQueryData(detailKey, task);
+  qc.setQueryData(detailKey, completedTask);
 };
 
 interface ActivateParams {
@@ -64,20 +76,10 @@ export const activateScheduledTask = ({
   taskIdToActivate,
   timestamp,
 }: ActivateParams) => {
-  const inProgressKey = inProgressTasksQueryOptions().queryKey;
   const scheduledKey = timerScheduledTasksQueryOptions().queryKey;
-  const inProgressCache = qc.getQueryData(inProgressKey);
-  const inProgressTask = inProgressCache?.[0];
 
-  if (inProgressTask) {
-    const completedTask = transitionInProgressTaskToCompleted({
-      task: inProgressTask,
-      endTime: timestamp,
-    });
-
-    // Move current in_progress to the start of completed
-    completeInProgressTask({ qc, task: completedTask });
-  }
+  // Move current in_progress to the start of completed
+  completeInProgressTask({ qc, taskId: getInProgressTask(qc)?.id, timestamp });
 
   const scheduledCache = qc.getQueryData(scheduledKey);
   const taskToActivate = scheduledCache?.find((t) => t.id === taskIdToActivate);

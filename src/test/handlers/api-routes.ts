@@ -25,6 +25,7 @@ export const apiRoutes = {
   task: `${API_V1_URL}/tasks/:taskId`,
   taskActivate: `${API_V1_URL}/tasks/:taskId/activate`,
   taskCreateAndStart: `${API_V1_URL}/tasks/create_and_start`,
+  taskFinish: `${API_V1_URL}/tasks/:taskId/finish`,
   taskMove: `${API_V1_URL}/tasks/move_drag`,
   taskSpanDeletions: `${API_V1_URL}/tasks/span_deletions`,
   taskSpanMoves: `${API_V1_URL}/tasks/span_moves`,
