@@ -59,6 +59,7 @@ export interface RoutineNestableCandidate {
 }
 
 interface BaseCreateRoutineItemPayload {
+  expectedSeconds?: number;
   insertMode: InsertMode;
   routineId: number;
 }
