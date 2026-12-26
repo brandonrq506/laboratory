@@ -38,7 +38,7 @@ describe("CategoryForm", () => {
       COLOR_NAME.WHITE,
     );
 
-    await user.type(screen.getByLabelText("Name *"), "Tester");
+    await user.type(screen.getByLabelText("Name*"), "Tester");
     await user.click(screen.getByRole("button", { name: /add category/i }));
 
     expect(onSubmit).toHaveBeenCalledWith({
@@ -62,7 +62,7 @@ describe("CategoryForm", () => {
 
     const colorSelect = screen.getByRole("button", { name: "Color" });
 
-    expect(screen.getByLabelText("Name *")).toHaveValue("Tester");
+    expect(screen.getByLabelText("Name*")).toHaveValue("Tester");
 
     expect(colorSelect).toHaveTextContent(COLOR_NAME.EMERALD);
 
@@ -104,7 +104,7 @@ describe("CategoryForm", () => {
       COLOR_NAME.EMERALD,
     );
 
-    await user.type(screen.getByLabelText("Name *"), "Tester");
+    await user.type(screen.getByLabelText("Name*"), "Tester");
     await user.click(screen.getByRole("button", { name: /add category/i }));
 
     expect(onSubmit).toHaveBeenCalledTimes(1);

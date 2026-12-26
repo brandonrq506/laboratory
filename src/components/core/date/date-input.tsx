@@ -34,8 +34,8 @@ export const DateInput = ({
           "text-foreground block text-sm leading-6 font-medium",
           hideLabel && "sr-only",
         )}>
-        {label}{" "}
-        {showAsterisk && <span className="text-danger-strong ml-1">*</span>}
+        {label}
+        {showAsterisk && <span className="text-danger-strong ml-2">*</span>}
       </Label>
       <Input
         type="date"

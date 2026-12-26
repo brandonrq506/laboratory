@@ -37,7 +37,7 @@ describe("Category form submission", () => {
     const user = userEvent.setup();
     render(<CreateCategoryForm />);
 
-    await user.type(screen.getByLabelText("Name *"), "Study");
+    await user.type(screen.getByLabelText("Name*"), "Study");
     await user.click(screen.getByRole("button", { name: "Color" }));
     await user.click(screen.getByRole("option", { name: COLOR_NAME.EMERALD }));
     await user.click(screen.getByRole("button", { name: "Add Category" }));
