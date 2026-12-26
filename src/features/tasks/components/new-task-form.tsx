@@ -45,19 +45,6 @@ export const NewTaskForm = ({
         rules={{ required: "Please select an activity" }}
       />
 
-      <TextArea
-        label="Notes"
-        autoComplete="off"
-        registration={register("note", {
-          maxLength: {
-            value: 2000,
-            message: "Max 2000 characters",
-          },
-        })}
-        description="Max 2000 characters"
-        error={errors.note?.message}
-      />
-
       <TimeInput
         label="Start Time"
         name="start_time"
@@ -86,6 +73,19 @@ export const NewTaskForm = ({
             },
           },
         }}
+      />
+
+      <TextArea
+        label="Notes"
+        autoComplete="off"
+        registration={register("note", {
+          maxLength: {
+            value: 2000,
+            message: "Max 2000 characters",
+          },
+        })}
+        description="Max 2000 characters"
+        error={errors.note?.message}
       />
 
       {isError && (

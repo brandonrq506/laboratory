@@ -30,6 +30,9 @@ export const EditInProgressTaskForm = ({ task }: Props) => {
           ? floorSeconds(data.start_time).toISOString()
           : adjustInProgressStartTime(data.start_time).toISOString(),
         note: data.note,
+        ...(dirtyFields.expected_seconds && {
+          expected_seconds: data.expected_seconds,
+        }),
       },
     });
 
@@ -45,6 +48,7 @@ export const EditInProgressTaskForm = ({ task }: Props) => {
           label: task.activity.name,
           value: task.activity.id,
         },
+        expected_seconds: task.expected_seconds,
         note: task.note,
       }}
       task={task}

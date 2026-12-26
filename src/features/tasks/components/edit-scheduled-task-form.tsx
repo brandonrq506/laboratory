@@ -30,6 +30,9 @@ export const EditScheduledTaskForm = ({ task, fallbackNavigation }: Props) => {
         scheduled_at: dirtyFields.scheduled_at
           ? localDateToUtc(data.scheduled_at)
           : task.scheduled_at,
+        ...(dirtyFields.expected_seconds && {
+          expected_seconds: data.expected_seconds,
+        }),
       },
     });
 
@@ -41,6 +44,7 @@ export const EditScheduledTaskForm = ({ task, fallbackNavigation }: Props) => {
       task={task}
       onSubmit={handleSubmit}
       initialValues={{
+        expected_seconds: task.expected_seconds,
         note: task.note,
         scheduled_at: utcToLocalDate(task.scheduled_at),
       }}

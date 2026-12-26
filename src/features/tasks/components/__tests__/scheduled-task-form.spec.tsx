@@ -16,6 +16,7 @@ describe("ScheduledTaskForm", () => {
         task={taskWithNote}
         onSubmit={vi.fn()}
         initialValues={{
+          expected_seconds: taskWithNote.expected_seconds,
           note: taskWithNote.note,
           scheduled_at: utcToLocalDate(taskWithNote.scheduled_at),
         }}
@@ -35,6 +36,7 @@ describe("ScheduledTaskForm", () => {
         task={taskWithoutNote}
         onSubmit={vi.fn()}
         initialValues={{
+          expected_seconds: taskWithoutNote.expected_seconds,
           note: taskWithoutNote.note,
           scheduled_at: utcToLocalDate(taskWithoutNote.scheduled_at),
         }}
@@ -54,6 +56,7 @@ describe("ScheduledTaskForm", () => {
         task={task}
         onSubmit={vi.fn()}
         initialValues={{
+          expected_seconds: task.expected_seconds,
           note: task.note,
           scheduled_at: utcToLocalDate(task.scheduled_at),
         }}

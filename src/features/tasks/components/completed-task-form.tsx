@@ -39,20 +39,6 @@ export const CompletedTaskForm = ({ initialValues, task, onSubmit }: Props) => {
         <CategoryBadge category={task.activity.category} />
       </div>
 
-      <TextArea
-        label="Notes"
-        autoComplete="off"
-        rows={4}
-        registration={register("note", {
-          maxLength: {
-            value: 2000,
-            message: "Note cannot exceed 2000 characters.",
-          },
-        })}
-        description="Max 2000 characters"
-        error={errors.note?.message}
-      />
-
       <TimeInput
         label="Start Time"
         name="start_time"
@@ -81,6 +67,20 @@ export const CompletedTaskForm = ({ initialValues, task, onSubmit }: Props) => {
             },
           },
         }}
+      />
+
+      <TextArea
+        label="Notes"
+        autoComplete="off"
+        rows={4}
+        registration={register("note", {
+          maxLength: {
+            value: 2000,
+            message: "Note cannot exceed 2000 characters.",
+          },
+        })}
+        description="Max 2000 characters"
+        error={errors.note?.message}
       />
 
       <div className="flex justify-center">

@@ -5,8 +5,11 @@ import { ActivityComboBox } from "@/features/activities/components";
 import { Button } from "@/components/core";
 import { CategoryBadge } from "@/features/categories/components";
 import type { DirtyFields } from "@/types/core";
+import { ExpectedTimeField } from "./expected-time-field";
 import type { InProgressFormType } from "../types/task-form";
 import type { InProgressTaskAPI } from "../types/task";
+import { hasChangingTime } from "@/features/activities/utils/has-changing-time";
+import { useInProgressExpectedTime } from "../hooks/use-in-progress-expected-time";
 
 import { TASK } from "@/constants/entities";
 import { UPDATE } from "@/constants/actions";
@@ -28,11 +31,12 @@ export const InProgressTaskForm = ({
   task,
   onSubmit,
 }: Props) => {
-  const { control, formState, handleSubmit, register } =
-    useForm<InProgressFormType>({
-      values: initialValues,
-    });
+  const form = useForm<InProgressFormType>({ values: initialValues });
+  const { control, formState, handleSubmit, register } = form;
   const { isSubmitting, errors, dirtyFields } = formState;
+
+  const { activity, changeExpectedTime, expectedSeconds, followActivity } =
+    useInProgressExpectedTime(form, task);
 
   return (
     <form
@@ -43,24 +47,21 @@ export const InProgressTaskForm = ({
           control={control}
           name="activity"
           hideLabel
-          rules={{ required: "Please select an activity" }}
+          rules={{
+            onChange: followActivity,
+            required: "Please select an activity",
+          }}
         />
         <CategoryBadge category={task.activity.category} />
       </div>
 
-      <TextArea
-        label="Notes"
-        autoComplete="off"
-        rows={4}
-        registration={register("note", {
-          maxLength: {
-            value: 2000,
-            message: "Note cannot exceed 2000 characters.",
-          },
-        })}
-        description="Max 2000 characters"
-        error={errors.note?.message}
-      />
+      {activity && hasChangingTime(activity) && (
+        <ExpectedTimeField
+          onChange={changeExpectedTime}
+          options={activity.exp_seconds_options}
+          seconds={expectedSeconds}
+        />
+      )}
 
       <TimeInput
         control={control}
@@ -81,6 +82,20 @@ export const InProgressTaskForm = ({
             },
           },
         }}
+      />
+
+      <TextArea
+        label="Notes"
+        autoComplete="off"
+        rows={4}
+        registration={register("note", {
+          maxLength: {
+            value: 2000,
+            message: "Note cannot exceed 2000 characters.",
+          },
+        })}
+        description="Max 2000 characters"
+        error={errors.note?.message}
       />
 
       <div className="flex justify-center">
