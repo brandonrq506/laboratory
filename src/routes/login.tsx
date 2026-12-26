@@ -35,7 +35,7 @@ function RouteComponent() {
 
   const handleLoginSuccess = async () => {
     await router.invalidate();
-    await navigate({ to: redirectPath });
+    await navigate({ to: redirectPath, replace: true });
   };
 
   return (

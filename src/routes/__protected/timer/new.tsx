@@ -1,9 +1,9 @@
 import { useNavigateBack } from "@/hooks";
 
+import { getNewTaskDefaultTimes, getPageTitle, getToday } from "@/utils";
+import { CreateTaskForm } from "@/features/tasks/components/create-task-form";
 import { Modal } from "@/components/core";
-import { NewTodayCompletedTaskForm } from "./-components/new-today-completed-task-form";
 import { createFileRoute } from "@tanstack/react-router";
-import { getPageTitle } from "@/utils";
 
 export const Route = createFileRoute("/__protected/timer/new")({
   head: () => ({ meta: [{ title: getPageTitle("New Completed Task") }] }),
@@ -17,7 +17,11 @@ function RouteComponent() {
   return (
     <div>
       <Modal isOpen={true} onClose={navigateBack}>
-        <NewTodayCompletedTaskForm />
+        <CreateTaskForm
+          date={getToday()}
+          defaultTime={getNewTaskDefaultTimes()}
+          onClose={navigateBack}
+        />
       </Modal>
     </div>
   );

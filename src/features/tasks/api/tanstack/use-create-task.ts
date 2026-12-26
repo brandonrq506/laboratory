@@ -9,7 +9,7 @@ export const useCreateTask = () => {
   return useMutation({
     mutationFn: createTask,
     onSuccess: () => {
-      invalidateQueries(queryClient, { queryKey: taskKeys.all });
+      invalidateQueries(queryClient, { queryKey: taskKeys.completedLists() });
     },
   });
 };

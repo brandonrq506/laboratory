@@ -14,15 +14,23 @@ import { isAfter, parseISO } from "date-fns";
 interface Props {
   date: Date;
   initialValues: FormType;
+  isError: boolean;
+  isPending: boolean;
   onSubmit: (data: FormType) => void;
 }
 
-export const NewTaskForm = ({ date, initialValues, onSubmit }: Props) => {
+export const NewTaskForm = ({
+  date,
+  initialValues,
+  isError,
+  isPending,
+  onSubmit,
+}: Props) => {
   const { control, formState, getValues, handleSubmit, register, setFocus } =
     useForm<FormType>({
-      values: initialValues,
+      defaultValues: initialValues,
     });
-  const { isSubmitting, errors } = formState;
+  const { errors } = formState;
 
   useEffect(() => setFocus("activity"), [setFocus]);
 
@@ -80,8 +88,14 @@ export const NewTaskForm = ({ date, initialValues, onSubmit }: Props) => {
         }}
       />
 
+      {isError && (
+        <p role="alert" className="text-danger-text mt-2 text-sm font-light">
+          Could not save the task. Try again.
+        </p>
+      )}
+
       <div className="flex justify-center">
-        <Button type="submit" disabled={isSubmitting}>
+        <Button type="submit" isLoading={isPending} disabled={isPending}>
           {`${CREATE} ${TASK}`}
         </Button>
       </div>
