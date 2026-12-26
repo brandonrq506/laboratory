@@ -2,7 +2,6 @@ import { AddDialog } from "@/features/tasks/components/add-dialog";
 import { NestableRoutineOptions } from "./nestable-routine-options";
 import { RoutineItemOption } from "./routine-item-option";
 
-import { getColorByName } from "@/features/colors/utils/get-color-by-name";
 import { routineByIdQueryOptions } from "../api/queries";
 import { useCreateRoutineItem } from "../api/tanstack/use-create-routine-item";
 import { useSuspenseQuery } from "@tanstack/react-query";
@@ -32,11 +31,12 @@ export const AddRoutineItemsDialog = ({
         addNewActivity({ activityId: id, insertMode, routineId })
       }
       onClose={onClose}
-      renderActivity={({ category, name, id }, insertMode) => (
+      renderActivity={(activity, insertMode, pickedSeconds) => (
         <RoutineItemOption
-          dotStyles={getColorByName(category.color).fillClass}
-          name={name}
-          payload={{ activityId: id, insertMode, routineId }}
+          activity={activity}
+          name={activity.name}
+          payload={{ activityId: activity.id, insertMode, routineId }}
+          pickedSeconds={pickedSeconds}
         />
       )}
       renderRoutines={(query, insertMode) => (

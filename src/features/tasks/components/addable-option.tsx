@@ -6,6 +6,7 @@ import { Dot, QueryStatusIndicator } from "@/components/core";
 import type { ActivityWithCategory } from "@/features/activities/types/activity";
 import type { AddableChoice } from "../types/addable-choice";
 import { DurationButtons } from "./duration-buttons";
+import { getColorByName } from "@/features/colors/utils/get-color-by-name";
 import { hasChangingTime } from "@/features/activities/utils/has-changing-time";
 import { useOnlineStatus } from "@/hooks";
 
@@ -14,7 +15,6 @@ const ROUTINE_DOT_STYLES =
 
 interface Props {
   activity?: ActivityWithCategory;
-  dotStyles?: string;
   name: string;
   onAdd: AddableChoice["add"];
   pickedSeconds?: number;
@@ -24,7 +24,6 @@ interface Props {
 
 export const AddableOption = ({
   activity,
-  dotStyles = ROUTINE_DOT_STYLES,
   name,
   onAdd,
   pickedSeconds,
@@ -34,6 +33,9 @@ export const AddableOption = ({
   const isOnline = useOnlineStatus();
   const isDisabled = !isOnline || status === "pending";
   const hasDurations = activity && hasChangingTime(activity);
+  const dotStyles = activity
+    ? getColorByName(activity.category.color).fillClass
+    : ROUTINE_DOT_STYLES;
 
   return (
     <div

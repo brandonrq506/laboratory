@@ -6,6 +6,7 @@ export const createRoutineItem = async (payload: CreateRoutineItemPayload) => {
 
   await apiV1.post(URL, {
     activity_id: payload.activityId,
+    expected_seconds: payload.expectedSeconds,
     insert_mode: payload.insertMode,
     nested_routine_id: payload.nestedRoutineId,
   });
