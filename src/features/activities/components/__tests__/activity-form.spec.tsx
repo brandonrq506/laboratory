@@ -18,7 +18,7 @@ const renderForm = (
 };
 
 const reading = {
-  display_name: "Reading",
+  name: "Reading",
   category_id: { value: 1, label: "Productive" },
   exp_time_hours: 0,
   exp_time_minutes: 30,
@@ -67,7 +67,7 @@ describe("ActivityForm", () => {
   });
 
   it("does not accept a name made only of spaces", async () => {
-    const { onSubmit, user } = renderForm({ ...reading, display_name: "" });
+    const { onSubmit, user } = renderForm({ ...reading, name: "" });
 
     await user.type(screen.getByLabelText("Name*"), "   ");
     await user.click(screen.getByRole("button", { name: "Submit" }));

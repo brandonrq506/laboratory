@@ -22,9 +22,7 @@ export const Route = createFileRoute("/__protected/timer/$taskId")({
     meta: [
       {
         title: getPageTitle(
-          loaderData?.optional_name ||
-            loaderData?.activity.display_name ||
-            "Task",
+          loaderData?.optional_name || loaderData?.activity.name || "Task",
         ),
       },
     ],

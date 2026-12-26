@@ -115,7 +115,7 @@ export const AddDialog = ({
             title={`${ADD} ${ACTIVITY}`}
             onClose={onClose}>
             <CreateActivityForm
-              initialValues={{ display_name: newActivityName }}
+              initialValues={{ name: newActivityName }}
               onCreated={(activity) => {
                 onActivityCreated(activity, insertMode);
                 onClose();

@@ -16,7 +16,7 @@ describe("InProgressTaskForm", () => {
 
   const initialValues = (start: Date): InProgressFormType => ({
     start_time: start.toISOString(),
-    activity: { label: task.activity.display_name, value: task.activity.id },
+    activity: { label: task.activity.name, value: task.activity.id },
     note: task.note,
   });
 

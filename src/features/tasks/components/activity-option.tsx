@@ -15,7 +15,7 @@ export const ActivityOption = ({ activity, placement }: Props) => {
   return (
     <AddableOption
       dotStyles={getColorByName(activity.category.color).fillClass}
-      name={activity.display_name}
+      name={activity.name}
       onAdd={() => mutate({ activity, ...placement })}
       reset={reset}
       status={status}

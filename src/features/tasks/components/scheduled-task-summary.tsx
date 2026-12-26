@@ -16,7 +16,7 @@ export const ScheduledTaskSummary = ({ task }: Props) => {
     <>
       <div className="flex items-center gap-1.5">
         <Dot sizeStyles="size-2" colorStyles={color.fillClass} />
-        <p className="text-sm font-semibold">{task.activity.display_name}</p>
+        <p className="text-sm font-semibold">{task.activity.name}</p>
       </div>
       <div className="text-foreground-muted flex gap-2.5 text-xs whitespace-nowrap">
         <StartTimeLabel date={task.expected_start_time} />

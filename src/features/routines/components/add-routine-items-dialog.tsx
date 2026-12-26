@@ -32,10 +32,10 @@ export const AddRoutineItemsDialog = ({
         addNewActivity({ activityId: id, insertMode, routineId })
       }
       onClose={onClose}
-      renderActivity={({ category, display_name, id }, insertMode) => (
+      renderActivity={({ category, name, id }, insertMode) => (
         <RoutineItemOption
           dotStyles={getColorByName(category.color).fillClass}
-          name={display_name}
+          name={name}
           payload={{ activityId: id, insertMode, routineId }}
         />
       )}

@@ -76,7 +76,7 @@ describe("ActivityTable", () => {
     await user.type(screen.getByRole("search"), "Produc");
 
     const replacementActivities = activities.filter(
-      ({ display_name }) => display_name === "Chess",
+      ({ name }) => name === "Chess",
     );
 
     act(() => {

@@ -45,7 +45,7 @@ describe("CreateActivityForm", () => {
     expect(created).toEqual([
       {
         category_id: categories[0].id,
-        display_name: "Yoga",
+        name: "Yoga",
         exp_seconds: 1800,
       },
     ]);

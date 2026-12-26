@@ -119,17 +119,17 @@ describe("TimerPanel", () => {
 
     await user.type(
       await screen.findByRole("combobox", { name: "Activities" }),
-      activity.display_name,
+      activity.name,
     );
     await user.click(
-      await screen.findByRole("option", { name: activity.display_name }),
+      await screen.findByRole("option", { name: activity.name }),
     );
     await user.click(screen.getByRole("button", { name: "Start Button" }));
 
     expect(
       await screen.findByRole("button", { name: "Stop button" }),
     ).toBeInTheDocument();
-    expect(screen.getByText(activity.display_name)).toBeInTheDocument();
+    expect(screen.getByText(activity.name)).toBeInTheDocument();
     expect(
       screen.queryByRole("combobox", { name: "Activities" }),
     ).not.toBeInTheDocument();
@@ -182,7 +182,7 @@ describe("TimerPanel", () => {
     expect(
       await screen.findByRole("button", { name: "Retry button" }),
     ).toBeInTheDocument();
-    expect(screen.getByText(activity.display_name)).toBeInTheDocument();
+    expect(screen.getByText(activity.name)).toBeInTheDocument();
     expect(
       screen.queryByRole("button", { name: "Start Button" }),
     ).not.toBeInTheDocument();

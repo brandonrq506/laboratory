@@ -31,7 +31,7 @@ function RouteComponent() {
         initialValues={{
           exp_time_hours: expected_time.hours,
           exp_time_minutes: expected_time.minutes,
-          display_name: data.display_name,
+          name: data.name,
           category_id: { value: data.category.id, label: data.category.name },
         }}
       />

@@ -3,7 +3,7 @@ import type { CategoryModel } from "@/features/categories/types/category";
 
 export interface ActivityEditableColumns {
   category_id: number;
-  display_name: string;
+  name: string;
   exp_seconds: number;
 }
 

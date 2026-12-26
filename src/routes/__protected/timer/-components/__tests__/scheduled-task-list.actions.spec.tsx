@@ -80,11 +80,9 @@ describe("ScheduledTaskList actions", () => {
       await user.click(startFirst);
 
       await waitFor(() => {
-        expect(
-          screen.queryByText(first.activity.display_name),
-        ).not.toBeInTheDocument();
+        expect(screen.queryByText(first.activity.name)).not.toBeInTheDocument();
       });
-      expect(screen.getByText(second.activity.display_name)).toBeVisible();
+      expect(screen.getByText(second.activity.name)).toBeVisible();
       await waitFor(() => {
         expect(requestBody).toMatchObject({
           id: first.id,
@@ -126,11 +124,9 @@ describe("ScheduledTaskList actions", () => {
       await user.click(activateFirst);
 
       await waitFor(() => {
-        expect(
-          screen.queryByText(first.activity.display_name),
-        ).not.toBeInTheDocument();
+        expect(screen.queryByText(first.activity.name)).not.toBeInTheDocument();
       });
-      expect(screen.getByText(second.activity.display_name)).toBeVisible();
+      expect(screen.getByText(second.activity.name)).toBeVisible();
       await waitFor(() => {
         expect(requestBody).toEqual({ timestamp: NOW.toISOString() });
       });

@@ -24,7 +24,7 @@ export const ActivityTable = () => {
   const columns = useMemo(
     () =>
       activityTableColumnHelper.columns([
-        activityTableColumnHelper.accessor("display_name", {
+        activityTableColumnHelper.accessor("name", {
           header: "Name",
           sortFn: "text",
         }),
@@ -62,7 +62,7 @@ export const ActivityTable = () => {
     data: activities,
     globalFilterFn: "includesString",
     enableSortingRemoval: false,
-    initialState: { sorting: [{ id: "display_name", desc: false }] },
+    initialState: { sorting: [{ id: "name", desc: false }] },
   });
 
   const globalFilter: unknown = table.state.globalFilter;
