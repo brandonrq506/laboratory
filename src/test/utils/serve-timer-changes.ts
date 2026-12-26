@@ -27,7 +27,6 @@ export const REQUEST_WITHOUT_TASK_ID = {
   ADD: "add",
   APPLY_ROUTINE: "apply routine",
   CREATE_AND_START: "create and start",
-  DELETE_ALL: "delete all",
 } as const;
 
 export type ChangeId = number | ObjectValues<typeof REQUEST_WITHOUT_TASK_ID>;
@@ -78,9 +77,6 @@ const createChangeQueue = () => {
 type ChangeQueue = ReturnType<typeof createChangeQueue>;
 
 const singleTaskHandlers = ({ saveWhenAnswered }: ChangeQueue) => [
-  http.delete(apiRoutes.deleteScheduledTasks, () =>
-    saveWhenAnswered(REQUEST_WITHOUT_TASK_ID.DELETE_ALL, () => []),
-  ),
   http.delete(apiRoutes.task, ({ params }) =>
     saveWhenAnswered(Number(params.taskId), without(Number(params.taskId))),
   ),

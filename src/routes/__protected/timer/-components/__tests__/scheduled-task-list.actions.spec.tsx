@@ -1,4 +1,3 @@
-/* eslint-disable max-lines */
 import { render, screen, waitFor } from "@/test/test-utils";
 import userEvent from "@testing-library/user-event";
 
@@ -137,91 +136,6 @@ describe("ScheduledTaskList actions", () => {
       });
 
       response.resolve();
-    });
-  });
-
-  describe("delete all scheduled tasks", () => {
-    // More than three tasks are needed for the button to show.
-    const tasks = scheduledTasks.slice(0, 4);
-
-    const confirmDeletion = async (
-      user: ReturnType<typeof userEvent.setup>,
-    ) => {
-      await user.click(
-        await screen.findByRole("button", { name: "Delete Scheduled Tasks" }),
-      );
-      await user.click(
-        await screen.findByRole("button", { name: "Delete Tasks" }),
-      );
-    };
-
-    it("empties the list before the response", async () => {
-      setupTasksServer({ scheduled: tasks });
-
-      const response = createDeferred<void>();
-      server.use(
-        http.delete(apiRoutes.deleteScheduledTasks, async () => {
-          await response.promise;
-          return new HttpResponse(null, { status: 204 });
-        }),
-      );
-      const user = userEvent.setup();
-
-      render(<ScheduledTaskList />);
-
-      expect(
-        await screen.findByText(tasks[0].activity.display_name),
-      ).toBeInTheDocument();
-
-      await confirmDeletion(user);
-
-      expect(await screen.findByText("No Tasks")).toBeInTheDocument();
-
-      response.resolve();
-    });
-
-    it("brings the tasks back when the deletion fails", async () => {
-      /* Only the first load answers: the refetch after the failure never
-         resolves, so the tasks can only come back through the rollback. */
-      const refetch = createDeferred<void>();
-      let loads = 0;
-      server.use(
-        http.get(apiRoutes.tasks, async ({ request }) => {
-          const status = new URL(request.url).searchParams.get(
-            "filter[status][eq]",
-          );
-          if (status !== TASK_STATUS.SCHEDULED)
-            return HttpResponse.json([], { status: 200 });
-
-          loads += 1;
-          if (loads > 1) await refetch.promise;
-          return HttpResponse.json(tasks, { status: 200 });
-        }),
-        http.delete(apiRoutes.deleteScheduledTasks, () =>
-          HttpResponse.json({ errors: [] }, { status: 500 }),
-        ),
-      );
-      const user = userEvent.setup();
-
-      render(<ScheduledTaskList />);
-
-      expect(
-        await screen.findByText(tasks[0].activity.display_name),
-      ).toBeInTheDocument();
-
-      await confirmDeletion(user);
-
-      await waitFor(() => {
-        expect(loads).toBe(2);
-      });
-      for (const task of tasks) {
-        expect(
-          screen.getByText(task.activity.display_name),
-        ).toBeInTheDocument();
-      }
-      expect(screen.queryByText("No Tasks")).not.toBeInTheDocument();
-
-      refetch.resolve();
     });
   });
 });

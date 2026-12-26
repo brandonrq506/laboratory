@@ -20,6 +20,5 @@ export const ROUTE_NOT_FOUND_ENTITIES = [
 ] as const;
 
 // Tasks Statuses
-export const SCHEDULED = "Scheduled";
 export const COMPLETED = "Completed";
 export const IN_PROGRESS = "In Progress";

@@ -1,5 +1,4 @@
 export { CompletedTask } from "./completed-task";
-export { DeleteAllScheduledTasks } from "./delete-all-scheduled-tasks";
 // export { EditCompletedTaskForm } from "./edit-completed-task-form";
 export { EditInProgressTaskForm } from "./edit-in-progress-task-form";
 export { EditScheduledTaskForm } from "./edit-scheduled-task-form";
