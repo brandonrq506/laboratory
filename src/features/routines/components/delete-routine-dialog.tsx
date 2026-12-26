@@ -1,27 +1,39 @@
 import { useDeleteRoutine } from "../api/tanstack/use-delete-routine";
 
 import { Button, ConfirmationModal } from "@/components/core";
+import { RoutineInUseDialog } from "./routine-in-use-dialog";
+
 import { CANCEL, CONFIRM, DELETE } from "@/constants/actions";
 import { ROUTINE } from "@/constants/entities";
+
+import type { RoutineWithItems } from "../types/routine";
 
 type Props = {
   isOpen: boolean;
   onClose: () => void;
   onDelete?: () => void;
-  routineId: number;
+  routine: RoutineWithItems;
 };
 
 export const DeleteRoutineDialog = ({
   isOpen,
   onClose,
   onDelete = onClose,
-  routineId,
+  routine,
 }: Props) => {
   const { isPending, mutate } = useDeleteRoutine();
 
+  const isBeingUsedSomewhere = routine.parent_routines.length > 0;
+
   const handleDelete = () => {
-    mutate(routineId, { onSuccess: () => onDelete() });
+    mutate(routine.id, { onSuccess: () => onDelete() });
   };
+
+  if (isBeingUsedSomewhere) {
+    return (
+      <RoutineInUseDialog isOpen={isOpen} onClose={onClose} routine={routine} />
+    );
+  }
 
   return (
     <ConfirmationModal

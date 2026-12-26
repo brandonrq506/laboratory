@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { deleteRoutineItem } from "../axios/delete-routine-item";
-import { refreshRoutine } from "../../utils/refresh-routine";
+import { refreshRoutines } from "../../utils/refresh-routines";
 import { removeById } from "@/utils/array";
 import { routineByIdQueryOptions } from "../queries";
 import { snapshotQueries } from "@/utils/tanstack/helpers";
@@ -31,8 +31,8 @@ export const useDeleteRoutineItem = () => {
     onError: (_, __, context) => {
       context?.rollback();
     },
-    onSettled: (_, __, { routineId }) => {
-      refreshRoutine(queryClient, routineId);
+    onSettled: () => {
+      refreshRoutines(queryClient);
     },
   });
 };

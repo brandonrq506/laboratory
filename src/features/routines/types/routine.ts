@@ -49,6 +49,7 @@ export type RoutineItemWithExpectedStartTime = RoutineItem & {
 };
 
 export interface RoutineWithItems extends RoutineModel {
+  parent_routines: Pick<RoutineModel, "id" | "name">[];
   routine_items: RoutineItem[];
 }
 

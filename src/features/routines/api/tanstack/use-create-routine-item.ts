@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { createRoutineItem } from "../axios/create-routine-item";
-import { refreshRoutine } from "../../utils/refresh-routine";
+import { refreshRoutines } from "../../utils/refresh-routines";
 
 export const useCreateRoutineItem = () => {
   const queryClient = useQueryClient();
@@ -9,8 +9,8 @@ export const useCreateRoutineItem = () => {
   return useMutation({
     scope: { id: "routine-item-order" },
     mutationFn: createRoutineItem,
-    onSuccess: (_, { routineId }) => {
-      refreshRoutine(queryClient, routineId);
+    onSuccess: () => {
+      refreshRoutines(queryClient);
     },
   });
 };

@@ -8,6 +8,7 @@ export { getPageTitle } from "./get-page-title";
 export { getToday } from "./get-today";
 export { isHtmlResponse } from "./is-html-response";
 export { mapApiNotFoundToRouteNotFound } from "./map-api-not-found-to-route-not-found";
+export { pluralize } from "./pluralize";
 export { secondsToHHmm } from "./seconds-to-hhmm";
 export { secondsToHHmmss } from "./seconds-to-hhmmss";
 export { secondsToTime } from "./seconds-to-time";

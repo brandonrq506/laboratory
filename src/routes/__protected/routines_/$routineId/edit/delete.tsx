@@ -1,9 +1,9 @@
-import { createFileRoute, getRouteApi } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
+import { routineByIdQueryOptions } from "@/features/routines/api/queries";
 import { useNavigateBack } from "@/hooks";
+import { useSuspenseQuery } from "@tanstack/react-query";
 
 import { DeleteRoutineDialog } from "@/features/routines/components";
-
-const editRouteApi = getRouteApi("/__protected/routines_/$routineId/edit");
 
 export const Route = createFileRoute(
   "/__protected/routines_/$routineId/edit/delete",
@@ -18,7 +18,9 @@ function RouteComponent() {
   });
   const navigate = Route.useNavigate();
   const { routineId } = Route.useParams();
-  const { hidden_at: hiddenAt } = editRouteApi.useLoaderData();
+  const { data: routine } = useSuspenseQuery(
+    routineByIdQueryOptions(routineId),
+  );
 
   return (
     <DeleteRoutineDialog
@@ -27,11 +29,11 @@ function RouteComponent() {
       onDelete={() =>
         navigate({
           to: "/routines",
-          search: { hidden: hiddenAt ? true : undefined },
+          search: { hidden: routine.hidden_at ? true : undefined },
           replace: true,
         })
       }
-      routineId={routineId}
+      routine={routine}
     />
   );
 }
