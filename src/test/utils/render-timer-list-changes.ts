@@ -22,7 +22,6 @@ import { useCreateScheduledTask } from "@/features/tasks/api/tanstack/use-create
 import { useCreateStartTask } from "@/features/tasks/api/tanstack/use-create-start-task";
 import { useDeleteTask } from "@/features/tasks/api/tanstack/use-delete-task";
 import { useDeleteTasks } from "@/features/tasks/api/tanstack/use-delete-tasks";
-import { useMoveTask } from "@/features/tasks/api/tanstack/use-move-task";
 import { useMoveTasks } from "@/features/tasks/api/tanstack/use-move-tasks";
 import { useQuery } from "@tanstack/react-query";
 import { useStartTask } from "@/features/tasks/api/tanstack/use-start-task";
@@ -38,8 +37,7 @@ const useTimerListChanges = () => {
     runningId: inProgressTasks?.[0]?.id,
     deleteTask: useDeleteTask().mutate,
     deleteGroup: useDeleteTasks(listQueryOptions).mutate,
-    moveTask: useMoveTask(listQueryOptions).mutate,
-    moveGroup: useMoveTasks(listQueryOptions).mutate,
+    moveTasks: useMoveTasks(listQueryOptions).mutate,
     startTask: useStartTask().mutate,
     activateTask: useActivateTask().mutate,
     completeTask: useCompleteTask().mutate,

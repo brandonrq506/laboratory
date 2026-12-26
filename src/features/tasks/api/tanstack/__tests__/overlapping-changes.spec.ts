@@ -48,14 +48,18 @@ const OTHER_CHANGES: OtherChange[] = [
     name: "dragging a task",
     id: fifth,
     make: ({ current }) =>
-      current.moveTask({ taskId: fifth, prevTaskId: null, nextTaskId: second }),
+      current.moveTasks({
+        task_ids: [fifth],
+        previous_task_id: null,
+        next_task_id: second,
+      }),
     shown: [fifth, second, third, fourth, sixth],
   },
   {
     name: "dragging a routine group",
     id: fourth,
     make: ({ current }) =>
-      current.moveGroup({
+      current.moveTasks({
         task_ids: [fourth, fifth],
         previous_task_id: null,
         next_task_id: second,

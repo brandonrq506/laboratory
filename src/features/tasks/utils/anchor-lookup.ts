@@ -8,7 +8,7 @@ import { parseWrapSortableId } from "@/features/routines/utils/wrap-sortable-id"
 
 import type { ScheduledTaskAPI } from "@/features/tasks/types/task";
 
-export const findWrap = (
+const findWrap = (
   groupedItems: readonly ScheduledGroupedItem<ScheduledTaskAPI>[],
   applicationId: number,
 ): WrappedRoutineCard<ScheduledTaskAPI> | null => {
@@ -23,15 +23,23 @@ export const findWrap = (
   return null;
 };
 
+export const lookupRawIds = (
+  itemId: SortableId,
+  groupedItems: readonly ScheduledGroupedItem<ScheduledTaskAPI>[],
+): number[] => {
+  if (typeof itemId === "number") return [itemId];
+
+  const applicationId = parseWrapSortableId(itemId);
+  if (applicationId === null) return [];
+
+  return findWrap(groupedItems, applicationId)?.absorbed_task_ids ?? [];
+};
+
 export const lookupAnchorRawId = (
   prevItemId: SortableId | null,
   groupedItems: readonly ScheduledGroupedItem<ScheduledTaskAPI>[],
 ): number | null => {
   if (prevItemId === null) return null;
-  if (typeof prevItemId === "number") return prevItemId;
-  const applicationId = parseWrapSortableId(prevItemId);
-  if (applicationId === null) return null;
-  const wrap = findWrap(groupedItems, applicationId);
-  if (!wrap || wrap.absorbed_task_ids.length === 0) return null;
-  return wrap.absorbed_task_ids[wrap.absorbed_task_ids.length - 1];
+
+  return lookupRawIds(prevItemId, groupedItems).at(-1) ?? null;
 };

@@ -31,11 +31,6 @@ export const REQUEST_WITHOUT_TASK_ID = {
 
 export type ChangeId = number | ObjectValues<typeof REQUEST_WITHOUT_TASK_ID>;
 
-interface MoveBody {
-  task_id: number;
-  previous_task_id: number | null;
-}
-
 interface GroupBody {
   task_ids: number[];
   previous_task_id: number | null;
@@ -83,12 +78,6 @@ const singleTaskHandlers = ({ saveWhenAnswered }: ChangeQueue) => [
   http.post(apiRoutes.taskActivate, ({ params }) =>
     saveWhenAnswered(Number(params.taskId), without(Number(params.taskId))),
   ),
-  http.patch<never, MoveBody>(apiRoutes.taskMove, async ({ request }) => {
-    const { task_id, previous_task_id } = await request.json();
-    return saveWhenAnswered(task_id, (tasks) =>
-      moveTasksAfter(tasks, [task_id], previous_task_id),
-    );
-  }),
   http.patch<{ taskId: string }, { status?: string }>(
     apiRoutes.task,
     async ({ params, request }) => {
