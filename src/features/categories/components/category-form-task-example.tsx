@@ -17,6 +17,7 @@ export const CategoryFormTaskExample = ({ control }: Props) => {
       task={{
         activity: {
           exp_seconds: 3800,
+          exp_seconds_options: [],
           category: {
             id: 1,
             name: "Productive",

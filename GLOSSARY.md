@@ -24,6 +24,14 @@ _Avoid_: Done task, finished task
 How long a Task should take. It is copied from the Activity when the Task is created or switched to another Activity, and doesn't change when the Activity does.
 _Avoid_: Estimate, target
 
+**Duration Options**:
+The two to four Expected Times to pick from for an Activity whose time changes from one Task to the next. Empty when it takes the same time every time.
+_Avoid_: Presets, choices
+
+**Usual Duration**:
+The Duration Option a Task gets when none is picked.
+_Avoid_: Default duration
+
 ## Planning
 
 **Expected Start**:

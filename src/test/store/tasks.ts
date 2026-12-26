@@ -24,6 +24,7 @@ export const completedTasks: CompletedTaskAPI[] = [
     activity: {
       id: 101,
       exp_seconds: 300,
+      exp_seconds_options: [],
       category: {
         id: 1,
         name: "Productive",
@@ -54,6 +55,7 @@ export const completedTasks: CompletedTaskAPI[] = [
     activity: {
       id: 39,
       exp_seconds: 420,
+      exp_seconds_options: [],
       category: {
         id: 2,
         name: "Wellness",
@@ -84,6 +86,7 @@ export const completedTasks: CompletedTaskAPI[] = [
     activity: {
       id: 36,
       exp_seconds: 300,
+      exp_seconds_options: [],
       category: {
         id: 3,
         name: "Necessary",
@@ -114,6 +117,7 @@ export const completedTasks: CompletedTaskAPI[] = [
     activity: {
       id: 42,
       exp_seconds: 600,
+      exp_seconds_options: [],
       category: {
         id: 3,
         name: "Necessary",
@@ -147,6 +151,7 @@ export const scheduledTasks: ScheduledTaskAPI[] = [
     activity: {
       id: 57,
       exp_seconds: 300,
+      exp_seconds_options: [],
       category: {
         id: 3,
         name: "Necessary",
@@ -177,6 +182,7 @@ export const scheduledTasks: ScheduledTaskAPI[] = [
     activity: {
       id: 68,
       exp_seconds: 300,
+      exp_seconds_options: [],
       category: {
         id: 2,
         name: "Wellness",
@@ -207,6 +213,7 @@ export const scheduledTasks: ScheduledTaskAPI[] = [
     activity: {
       id: 1,
       exp_seconds: 4500,
+      exp_seconds_options: [],
       category: {
         id: 1,
         name: "Productive",
@@ -237,6 +244,7 @@ export const scheduledTasks: ScheduledTaskAPI[] = [
     activity: {
       id: 56,
       exp_seconds: 300,
+      exp_seconds_options: [],
       category: {
         id: 3,
         name: "Necessary",
@@ -267,6 +275,7 @@ export const scheduledTasks: ScheduledTaskAPI[] = [
     activity: {
       id: 67,
       exp_seconds: 600,
+      exp_seconds_options: [],
       category: {
         id: 2,
         name: "Wellness",
@@ -297,6 +306,7 @@ export const scheduledTasks: ScheduledTaskAPI[] = [
     activity: {
       id: 39,
       exp_seconds: 420,
+      exp_seconds_options: [],
       category: {
         id: 2,
         name: "Wellness",
@@ -366,6 +376,7 @@ export const inProgressTasks: InProgressTaskAPI[] = [
     activity: {
       id: 59,
       exp_seconds: 3600,
+      exp_seconds_options: [],
       category: {
         id: 1,
         name: "Productive",

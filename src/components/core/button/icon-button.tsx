@@ -6,6 +6,7 @@ const variants = {
   danger: "bg-danger text-danger-foreground shadow-xs",
   dangerOutline: "bg-transparent text-danger-text",
   blackOutline: "bg-transparent text-foreground-strong",
+  subtleOutline: "bg-transparent text-foreground-subtle",
 };
 
 const states = {
@@ -16,6 +17,7 @@ const states = {
   dangerOutline: "hover:text-danger-text-hover focus-visible:ring-danger-text",
   blackOutline:
     "hover:text-foreground-subtle focus-visible:ring-foreground-strong",
+  subtleOutline: "hover:text-foreground focus-visible:ring-foreground-subtle",
 };
 
 const shapes = {

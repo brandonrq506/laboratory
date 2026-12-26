@@ -1,16 +1,20 @@
 import { FormProvider, useForm } from "react-hook-form";
 
-import { ActivityDurationFields } from "./activity-duration-fields";
-import type { ActivityFormValues } from "../types/activity-form";
+import { ACTIVITY_TIME, type ActivityFormValues } from "../types/activity-form";
+import { ActivityTimeFields } from "./activity-time-fields";
 import { Button } from "@/components/core";
 import { CategorySelect } from "@/features/categories/components";
+import { SUGGESTED_DURATIONS } from "../utils/durations";
 import { TextInput } from "@/components/form";
 
 const defaultActivity: ActivityFormValues = {
+  activity_time: ACTIVITY_TIME.SAME,
   category_id: null,
-  name: "",
+  durations: SUGGESTED_DURATIONS,
   exp_time_hours: 0,
   exp_time_minutes: 0,
+  name: "",
+  new_duration: null,
 };
 
 type Props = {
@@ -35,12 +39,13 @@ export const ActivityForm = ({
 
   return (
     <FormProvider {...methods}>
-      <form onSubmit={methods.handleSubmit(onSubmit)}>
-        <div className="grid gap-2 sm:grid-cols-2 sm:gap-4">
+      <form
+        className="flex min-h-0 grow flex-col"
+        onSubmit={methods.handleSubmit(onSubmit)}>
+        <div className="grid grow content-start gap-4 overflow-y-auto overscroll-contain p-4 sm:grid-cols-2">
           <TextInput
             autoFocus
             showAsterisk
-            className="sm:col-span-2"
             label="Name"
             placeholder="Shower"
             error={errors.name?.message}
@@ -55,11 +60,15 @@ export const ActivityForm = ({
             rules={{ required: "A category must be selected" }}
           />
 
-          <ActivityDurationFields />
+          <ActivityTimeFields />
         </div>
 
-        <div className="mt-2 flex justify-center">
-          <Button type="submit" isLoading={isSubmitting}>
+        <div className="flex shrink-0 justify-end border-t px-4 py-3">
+          <Button
+            type="submit"
+            size="lg"
+            className="justify-center max-sm:h-11 max-sm:w-full"
+            isLoading={isSubmitting}>
             {submitButtonText}
           </Button>
         </div>

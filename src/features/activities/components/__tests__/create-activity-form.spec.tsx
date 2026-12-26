@@ -47,6 +47,7 @@ describe("CreateActivityForm", () => {
         category_id: categories[0].id,
         name: "Yoga",
         exp_seconds: 1800,
+        exp_seconds_options: [],
       },
     ]);
   });

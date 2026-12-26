@@ -2,6 +2,7 @@ import { useFormContext } from "react-hook-form";
 
 import type { ActivityFormValues } from "../types/activity-form";
 import { NumberInput } from "@/components/form";
+import { TimeError } from "./time-error";
 
 export const ActivityDurationFields = () => {
   const {
@@ -12,7 +13,7 @@ export const ActivityDurationFields = () => {
 
   return (
     <div>
-      <div className="flex gap-1">
+      <div className="flex gap-2">
         <NumberInput
           label="Exp. Hours"
           placeholder="00"
@@ -60,9 +61,11 @@ export const ActivityDurationFields = () => {
           })}
         />
       </div>
-      <div role="alert" className="text-danger-text mt-2 text-sm font-light">
-        {errors.exp_time_hours?.message || errors.exp_time_minutes?.message}
-      </div>
+      <TimeError
+        message={
+          errors.exp_time_hours?.message || errors.exp_time_minutes?.message
+        }
+      />
     </div>
   );
 };

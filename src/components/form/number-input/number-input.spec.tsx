@@ -12,6 +12,16 @@ describe("NumberInput", () => {
     expect(screen.getByLabelText(/invisible/i)).toBeInTheDocument();
   });
 
+  it("hides only the label, not the input", () => {
+    render(<NumberInput label="Invisible" registration={{}} hideLabel />);
+    const hiddenLabel = screen.getByText("Invisible");
+
+    expect(hiddenLabel).toHaveClass("sr-only");
+    expect(hiddenLabel).not.toContainElement(
+      screen.getByLabelText("Invisible"),
+    );
+  });
+
   it("displays the asterisk if showAsterisk is true", () => {
     render(<NumberInput label="Age" showAsterisk registration={{}} />);
     expect(screen.getByText("*")).toBeInTheDocument();
