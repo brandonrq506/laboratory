@@ -61,7 +61,7 @@ _Avoid_: Custom start, date start
 ## Performance
 
 **Performance Delta**:
-Minutes won (positive) or lost (negative) by one Completed Task versus its Expected Time.
+Minutes won (positive) or lost (negative) by one Completed Task versus its Expected Time. A Task has none while its Activity has Duration Options.
 _Avoid_: Score, diff
 
 **Performance Tier**:
@@ -69,7 +69,7 @@ Classification of a delta: Ahead, On Time, Late (minutes lost by a single Task) 
 _Avoid_: Grade, status
 
 **Net Delta**:
-Sum of Performance Deltas across a set of Completed Tasks.
+Sum of the Performance Deltas in a set of Completed Tasks. The ones without a delta count as Completed Tasks but don't move it.
 _Avoid_: Net minutes, balance
 
 **Performance Summary**:

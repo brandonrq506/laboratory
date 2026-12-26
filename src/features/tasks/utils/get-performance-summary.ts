@@ -22,7 +22,7 @@ export function getPerformanceSummary(
   tasks: CompletedTaskAPI[],
 ): PerformanceSummary {
   const netDelta = tasks.reduce(
-    (sum, task) => sum + getCompletedTaskDelta(task).minutes,
+    (sum, task) => sum + (getCompletedTaskDelta(task)?.minutes ?? 0),
     0,
   );
 

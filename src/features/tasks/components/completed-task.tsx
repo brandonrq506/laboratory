@@ -11,13 +11,14 @@ import { getCompletedTaskDelta } from "../utils/get-completed-task-delta";
 import { getDurationInSeconds } from "../utils/get-duration-in-seconds";
 
 import { PerformanceDelta } from "./performance-delta";
+import { PlannedTime } from "./planned-time";
 
 type Props = { task: CompletedTaskAPI; linkProps: LinkProps };
 
 export const CompletedTask = ({ task, linkProps }: Props) => {
   const color = getColorByName(task.activity.category.color);
   const durationSeconds = getDurationInSeconds(task.start_time, task.end_time);
-  const { minutes, tier } = getCompletedTaskDelta(task);
+  const delta = getCompletedTaskDelta(task);
 
   return (
     <Card className="flex justify-between gap-1 shadow-xs">
@@ -43,7 +44,11 @@ export const CompletedTask = ({ task, linkProps }: Props) => {
       </Link>
 
       <div className="flex items-center gap-2">
-        <PerformanceDelta minutes={minutes} tier={tier} className="text-xs" />
+        {delta ? (
+          <PerformanceDelta {...delta} className="text-xs" />
+        ) : (
+          <PlannedTime seconds={task.expected_seconds} />
+        )}
         <DeleteTask taskId={task.id} />
       </div>
     </Card>

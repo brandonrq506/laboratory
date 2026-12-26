@@ -1,6 +1,9 @@
+import {
+  makeCompletedDay,
+  withChangingTime,
+} from "@/test/utils/make-completed-task";
 import { PERFORMANCE_TIER } from "../../types/performance-tier";
 import { getPerformanceSummary } from "../get-performance-summary";
-import { makeCompletedDay } from "@/test/utils/make-completed-task";
 
 describe("getPerformanceSummary", () => {
   it("returns zero on time for empty array", () => {
@@ -24,6 +27,24 @@ describe("getPerformanceSummary", () => {
       total: 2,
       netDelta: -3,
       tier: PERFORMANCE_TIER.OVER,
+    });
+  });
+
+  it("counts tasks whose time changes without adding their minutes", () => {
+    const [workout, ...judged] = makeCompletedDay([-70, 10, -4]);
+
+    expect(
+      getPerformanceSummary([...withChangingTime([workout]), ...judged]),
+    ).toEqual({ total: 3, netDelta: 6, tier: PERFORMANCE_TIER.AHEAD });
+  });
+
+  it("is even on a day with only tasks whose time changes", () => {
+    const tasks = withChangingTime(makeCompletedDay([-70, 20]));
+
+    expect(getPerformanceSummary(tasks)).toEqual({
+      total: 2,
+      netDelta: 0,
+      tier: PERFORMANCE_TIER.ON_TIME,
     });
   });
 
