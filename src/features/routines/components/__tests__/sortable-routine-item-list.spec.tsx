@@ -98,7 +98,6 @@ describe("SortableRoutineItemList", () => {
       routine_id: ROUTINE_ID,
       routine_item_id: items[0].id,
       new_position: 2,
-      routine_items: reorderedItems,
     });
     await act(async () => {
       mutation.resolve();

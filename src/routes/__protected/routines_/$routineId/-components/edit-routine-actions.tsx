@@ -8,7 +8,7 @@ import { Link, getRouteApi } from "@tanstack/react-router";
 import { TrashIcon } from "@heroicons/react/24/outline";
 import { routineByIdQueryOptions } from "@/features/routines/api/queries";
 
-const routeApi = getRouteApi("/__protected/routines/$routineId/edit");
+const routeApi = getRouteApi("/__protected/routines_/$routineId/edit");
 
 export const EditRoutineActions = () => {
   const { routineId } = routeApi.useParams();
@@ -17,8 +17,11 @@ export const EditRoutineActions = () => {
   const isHidden = Boolean(data.hidden_at);
 
   return (
-    <div className="flex items-center justify-between">
-      <Link to="/routines/$routineId/delete" params={{ routineId }}>
+    <>
+      <Link
+        to="/routines/$routineId/edit/delete"
+        params={{ routineId }}
+        className="p-1.5">
         <span className="sr-only">Delete Routine</span>
         <TrashIcon className="text-danger-text size-5" />
       </Link>
@@ -27,6 +30,6 @@ export const EditRoutineActions = () => {
       ) : (
         <HideRoutineButton routineId={routineId} />
       )}
-    </div>
+    </>
   );
 };

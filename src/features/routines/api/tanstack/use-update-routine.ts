@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { routineByIdQueryOptions, routineKeys } from "../queries";
+import { refreshRoutine } from "../../utils/refresh-routine";
 import { updateRoutine } from "../axios/update-routine";
 
 export const useUpdateRoutine = () => {
@@ -9,8 +9,7 @@ export const useUpdateRoutine = () => {
   return useMutation({
     mutationFn: updateRoutine,
     onSuccess: (_, { routineId }) => {
-      queryClient.invalidateQueries({ queryKey: routineKeys.lists() });
-      queryClient.invalidateQueries(routineByIdQueryOptions(routineId));
+      refreshRoutine(queryClient, routineId);
     },
   });
 };

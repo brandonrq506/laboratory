@@ -6,7 +6,6 @@ export { DurationLabel } from "./time/duration-label";
 export { EmptyList } from "./list/empty-list";
 export { EmptyState } from "./table/empty-state";
 export { FloatingMenu } from "./menu/floating-menu";
-export { FullHeightModal } from "./modal/full-height-modal";
 export { IconButton } from "./button/icon-button";
 export { LinkButton } from "./button/link-button";
 export { LinkedInProfile } from "./social/linked-in-profile";

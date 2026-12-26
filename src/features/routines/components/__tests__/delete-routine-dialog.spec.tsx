@@ -1,4 +1,4 @@
-import { render, screen } from "@/test/test-utils";
+import { render, screen, waitFor } from "@/test/test-utils";
 import userEvent from "@testing-library/user-event";
 
 import { DeleteRoutineDialog } from "../delete-routine-dialog";
@@ -20,7 +20,7 @@ describe("DeleteRoutineDialog", () => {
     expect(onClose).toHaveBeenCalled();
   });
 
-  it("calls onClose when delete button is clicked", async () => {
+  it("calls onClose once the routine is deleted", async () => {
     const user = userEvent.setup();
     const onClose = vi.fn();
 
@@ -33,6 +33,6 @@ describe("DeleteRoutineDialog", () => {
     const deleteBtn = screen.getByRole("button", { name: "Confirm" });
     await user.click(deleteBtn);
 
-    expect(onClose).toHaveBeenCalled();
+    await waitFor(() => expect(onClose).toHaveBeenCalled());
   });
 });

@@ -11,7 +11,7 @@ import { TextInput, TimeInput, wallClockTransform } from "@/components/form";
 import { Button } from "@/components/core";
 import { UPDATE } from "@/constants/actions";
 
-const routeApi = getRouteApi("/__protected/routines/$routineId/edit");
+const routeApi = getRouteApi("/__protected/routines_/$routineId/edit");
 
 export const EditRoutineForm = () => {
   const { routineId } = routeApi.useParams();
@@ -39,6 +39,7 @@ export const EditRoutineForm = () => {
         <TextInput
           showAsterisk
           hideLabel
+          className="grow"
           label="Name"
           placeholder="Routine Name"
           error={errors.name?.message}

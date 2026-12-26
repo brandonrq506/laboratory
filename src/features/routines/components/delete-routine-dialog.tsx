@@ -17,11 +17,10 @@ export const DeleteRoutineDialog = ({
   onDelete = onClose,
   routineId,
 }: Props) => {
-  const { mutate } = useDeleteRoutine();
+  const { isPending, mutate } = useDeleteRoutine();
 
   const handleDelete = () => {
-    mutate(routineId);
-    onDelete();
+    mutate(routineId, { onSuccess: () => onDelete() });
   };
 
   return (
@@ -35,6 +34,7 @@ export const DeleteRoutineDialog = ({
         <>
           <Button
             variant="danger"
+            isLoading={isPending}
             onClick={handleDelete}
             className="inline-flex w-full justify-center sm:ml-3 sm:w-auto">
             {CONFIRM}
