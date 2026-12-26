@@ -266,7 +266,7 @@ describe("AddTasksDialog when something goes wrong", () => {
 });
 
 describe("AddTasksDialog creating an activity", () => {
-  const yoga = { ...angular, id: 99, name: "Yoga", display_name: "Yoga" };
+  const yoga = { ...angular, id: 99, display_name: "Yoga" };
 
   const openForm = async () => {
     const view = await openAddTasksDialog();
@@ -325,6 +325,40 @@ describe("AddTasksDialog creating an activity", () => {
       "Yoga",
     );
     expect(added).toEqual([]);
+  });
+
+  it("returns to the same search with ✕, with nothing saved", async () => {
+    const { added, router, user } = await openForm();
+
+    await user.click(screen.getByRole("button", { name: "Close" }));
+
+    expect(await screen.findByRole("combobox", { name: "Search" })).toHaveValue(
+      "Yoga",
+    );
+    expect(added).toEqual([]);
+    expect(router.state.location.pathname).toBe("/timer/add");
+  });
+
+  it("returns to the same search with Escape", async () => {
+    const { router, user } = await openForm();
+
+    await user.keyboard("{Escape}");
+
+    expect(await screen.findByRole("combobox", { name: "Search" })).toHaveValue(
+      "Yoga",
+    );
+    expect(router.state.location.pathname).toBe("/timer/add");
+  });
+
+  it("still closes with Escape after leaving the form", async () => {
+    const { router, user } = await openForm();
+
+    router.history.back();
+    await screen.findByRole("combobox", { name: "Search" });
+    await user.keyboard("{Escape}");
+
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    expect(router.state.location.pathname).toBe("/timer");
   });
 
   it("adds the first result with Enter when a new search follows the form", async () => {

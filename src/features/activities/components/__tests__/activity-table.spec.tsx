@@ -21,6 +21,16 @@ describe("ActivityTable", () => {
     expect(screen.getByText("Brush Teeth")).toBeInTheDocument();
   });
 
+  it("shows the name, expected time and category of each activity", async () => {
+    render(<ActivityTable />);
+
+    await screen.findByText("Brush Teeth");
+
+    expect(
+      screen.getAllByRole("columnheader").map((header) => header.textContent),
+    ).toEqual(["Name", "Exp. Duration", "Category", ""]);
+  });
+
   it("filters globally", async () => {
     const user = userEvent.setup();
 
@@ -89,14 +99,10 @@ describe("ActivityTable", () => {
     expect(
       screen.getByRole("columnheader", { name: "Exp. Duration" }),
     ).toHaveClass("hidden", "sm:table-cell");
-    expect(
-      screen.getByRole("columnheader", { name: "Max. Duration" }),
-    ).toHaveClass("hidden", "sm:table-cell");
 
     const activityCells = within(activityRow).getAllByRole("cell");
 
     expect(activityCells[1]).toHaveClass("hidden", "sm:table-cell");
-    expect(activityCells[2]).toHaveClass("hidden", "sm:table-cell");
     expect(
       within(activityRow).getByRole("button", { name: "Open options" }),
     ).toBeInTheDocument();

@@ -25,8 +25,6 @@ export const CategoryFormTaskExample = ({ control }: Props) => {
             updated_at: "2024-01-01T00:00:00Z",
             user_id: 1,
           },
-          max_seconds: 4350,
-          name: "Study",
           display_name: "Study",
           user_id: 1,
           created_at: "2024-01-01T00:00:00Z",

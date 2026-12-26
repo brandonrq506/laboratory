@@ -16,7 +16,7 @@ const loadTable = async () => {
 };
 
 describe("ActivityTable sorting", () => {
-  it("starts with display names ascending and toggles descending", async () => {
+  it("starts with names ascending and toggles descending", async () => {
     const user = await loadTable();
 
     expect(getColumnValues(0)).toEqual([
@@ -31,7 +31,7 @@ describe("ActivityTable sorting", () => {
       "Sleep",
     ]);
 
-    await user.click(screen.getByText("Display Name"));
+    await user.click(screen.getByText("Name"));
 
     expect(getColumnValues(0)).toEqual([
       "Sleep",
@@ -51,7 +51,7 @@ describe("ActivityTable sorting", () => {
 
     await user.click(screen.getByText("Category"));
 
-    expect(getColumnValues(3)).toEqual([
+    expect(getColumnValues(2)).toEqual([
       "Necessary",
       "Necessary",
       "Procrastination",
@@ -65,7 +65,7 @@ describe("ActivityTable sorting", () => {
 
     await user.click(screen.getByText("Category"));
 
-    expect(getColumnValues(3)).toEqual([
+    expect(getColumnValues(2)).toEqual([
       "Wellness",
       "Wellness",
       "Wellness",
@@ -96,26 +96,12 @@ describe("ActivityTable sorting", () => {
     ]);
   });
 
-  it("limits Shift multi-sort to three columns", async () => {
+  it("sorts by a second column with Shift", async () => {
     const user = await loadTable();
 
-    await user.keyboard("[ShiftLeft>]");
     await user.click(screen.getByText("Category"));
+    await user.keyboard("[ShiftLeft>]");
     await user.click(screen.getByText("Exp. Duration"));
-
-    expect(getColumnValues(0)).toEqual([
-      "Angular",
-      "Bathroom",
-      "Breakfast",
-      "Brush Teeth",
-      "Chess",
-      "Cooking",
-      "Dinner",
-      "Procrastinate",
-      "Sleep",
-    ]);
-
-    await user.click(screen.getByText("Max. Duration"));
     await user.keyboard("[/ShiftLeft]");
 
     expect(getColumnValues(0)).toEqual([

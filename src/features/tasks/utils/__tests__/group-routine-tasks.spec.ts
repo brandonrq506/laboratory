@@ -38,8 +38,6 @@ const makeTask = ({
       user_id: 1,
     },
     created_at: "2025-01-01T00:00:00Z",
-    max_seconds: expSeconds,
-    name: `Activity ${id}`,
     display_name: `Activity ${id}`,
     updated_at: "2025-01-01T00:00:00Z",
     user_id: 1,

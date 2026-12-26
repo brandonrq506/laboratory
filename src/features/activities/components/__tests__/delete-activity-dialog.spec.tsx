@@ -10,7 +10,7 @@ import { DeleteActivityDialog } from "../delete-activity-dialog";
 
 const activity = activities[0];
 
-const renderDialog = (props = { activity }) => {
+const renderDialog = () => {
   const onClose = vi.fn();
   const onDeleteRequest = vi.fn();
   server.use(
@@ -20,7 +20,13 @@ const renderDialog = (props = { activity }) => {
     }),
   );
 
-  render(<DeleteActivityDialog isOpen={true} onClose={onClose} {...props} />);
+  render(
+    <DeleteActivityDialog
+      isOpen={true}
+      onClose={onClose}
+      activity={activity}
+    />,
+  );
 
   return { onClose, onDeleteRequest, user: userEvent.setup() };
 };
@@ -54,12 +60,5 @@ describe("DeleteActivityDialog", () => {
 
     await waitFor(() => expect(onClose).toHaveBeenCalled());
     expect(onDeleteRequest).toHaveBeenCalledWith(String(activity.id));
-  });
-
-  it("asks for the internal name when the display name is blank", async () => {
-    renderDialog({ activity: { ...activity, display_name: " " } });
-
-    expect(await screen.findByText(`"${activity.name}"`)).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Confirm" })).toBeDisabled();
   });
 });

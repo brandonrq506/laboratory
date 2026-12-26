@@ -22,7 +22,7 @@ describe("PerformanceDelta", () => {
     );
   });
 
-  it("shows minutes over max in red", () => {
+  it("shows a day's net loss in red", () => {
     render(<PerformanceDelta minutes={-90} tier={PERFORMANCE_TIER.OVER} />);
 
     expect(screen.getByText(`${MINUS_SIGN}90m`).parentElement).toHaveClass(

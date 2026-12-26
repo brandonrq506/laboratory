@@ -1,6 +1,9 @@
 import { useNavigateBack } from "@/hooks";
 
-import { CreateActivityModal } from "@/features/activities/components";
+import { ACTIVITY } from "@/constants/entities";
+import { ADD } from "@/constants/actions";
+import { CreateActivityForm } from "@/features/activities/components";
+import { ResponsiveDialog } from "@/components/core";
 import { categoryListQueryOptions } from "@/features/categories/api/queries";
 import { createFileRoute } from "@tanstack/react-router";
 import { getPageTitle } from "@/utils";
@@ -19,5 +22,13 @@ export const Route = createFileRoute("/__protected/activities/new")({
 function RouteComponent() {
   const navigateBack = useNavigateBack({ fallback: "/activities" });
 
-  return <CreateActivityModal onClose={navigateBack} />;
+  return (
+    <ResponsiveDialog
+      fitsContentOnComputer
+      hasHeader
+      onClose={navigateBack}
+      title={`${ADD} ${ACTIVITY}`}>
+      <CreateActivityForm />
+    </ResponsiveDialog>
+  );
 }

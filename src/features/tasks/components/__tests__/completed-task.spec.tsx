@@ -1,7 +1,9 @@
 import { render, screen } from "@/test/test-utils";
 import { CompletedTask } from "../completed-task";
 
+import { MINUS_SIGN } from "../../constants/performance";
 import { completedTasks } from "@/test/store/tasks";
+import { makeCompletedDay } from "@/test/utils/make-completed-task";
 
 import type * as TanStackReactRouter from "@tanstack/react-router";
 
@@ -62,6 +64,21 @@ describe("CompletedTask", () => {
 
     expect(screen.getByText("+2m")).toBeInTheDocument();
     expect(screen.getByText("2 minutes ahead")).toBeInTheDocument();
+  });
+
+  it("shows the minutes lost in amber however late the task was", () => {
+    const [task] = makeCompletedDay([-240]);
+
+    render(
+      <CompletedTask
+        task={task}
+        linkProps={{ to: "/timer/$taskId/edit", params: { taskId: task.id } }}
+      />,
+    );
+
+    expect(screen.getByText(`${MINUS_SIGN}240m`).parentElement).toHaveClass(
+      "text-warning-text",
+    );
   });
 
   it("keeps the minutes won after its activity's expected time changes", () => {

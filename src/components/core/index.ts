@@ -2,6 +2,7 @@ export { AddLink } from "./button/add-link";
 export { Badge } from "./badge/badge";
 export { Button } from "./button/button";
 export { ConfirmationModal } from "./modal/confirmation-modal";
+export { DialogCloseButton } from "./modal/dialog-close-button";
 export { Dot } from "./dot/dot";
 export { DurationLabel } from "./time/duration-label";
 export { EmptyList } from "./list/empty-list";
