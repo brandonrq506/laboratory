@@ -53,12 +53,12 @@ const wrappable = [first, second, third, ...members];
 const wrapId = wrapSortableId(routineApplication.id);
 
 describe("useScheduledListController — moves", () => {
-  it("a single move sends move_drag with its new neighbours", async () => {
+  it("a task move sends that task with its new neighbours", async () => {
     const movePayload = vi.fn();
     server.use(
-      http.patch(apiRoutes.taskMove, async ({ request }) => {
+      http.post(apiRoutes.taskSpanMoves, async ({ request }) => {
         movePayload(await request.json());
-        return HttpResponse.json({ ok: true });
+        return new HttpResponse(null, { status: 204 });
       }),
     );
     const source = buildSource(flatOrder);
@@ -75,14 +75,14 @@ describe("useScheduledListController — moves", () => {
 
     await waitFor(() => {
       expect(movePayload).toHaveBeenCalledWith({
-        task_id: first.id,
+        task_ids: [first.id],
         previous_task_id: second.id,
         next_task_id: third.id,
       });
     });
   });
 
-  it("a wrap move sends span_moves with the wrap's member ids", async () => {
+  it("a wrap move sends the wrap's member ids", async () => {
     const spanMovePayload = vi.fn();
     server.use(
       http.post(apiRoutes.taskSpanMoves, async ({ request }) => {
@@ -114,9 +114,9 @@ describe("useScheduledListController — moves", () => {
   it("a move that keeps the order sends nothing", () => {
     const moveRequest = vi.fn();
     server.use(
-      http.patch(apiRoutes.taskMove, () => {
+      http.post(apiRoutes.taskSpanMoves, () => {
         moveRequest();
-        return HttpResponse.json({ ok: true });
+        return new HttpResponse(null, { status: 204 });
       }),
     );
     const source = buildSource(flatOrder);
@@ -138,9 +138,9 @@ describe("useScheduledListController — moves", () => {
   it("a move on the timer list writes server-shaped tasks (no expected_start_time) to the cache", async () => {
     const moveResponse = createDeferred<void>();
     server.use(
-      http.patch(apiRoutes.taskMove, async () => {
+      http.post(apiRoutes.taskSpanMoves, async () => {
         await moveResponse.promise;
-        return HttpResponse.json({ ok: true });
+        return new HttpResponse(null, { status: 204 });
       }),
     );
     const queryClient = createTestQueryClient();

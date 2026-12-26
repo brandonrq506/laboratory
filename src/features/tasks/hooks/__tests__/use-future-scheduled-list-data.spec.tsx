@@ -24,9 +24,9 @@ describe("future timeline and optimistic moves", () => {
   it("recalculates after a move, keeps estimates out of the cache and rolls back a failure", async () => {
     const response = createDeferred<void>();
     server.use(
-      http.patch(apiRoutes.taskMove, async () => {
+      http.post(apiRoutes.taskSpanMoves, async () => {
         await response.promise;
-        return HttpResponse.json({ error: "Failed" }, { status: 422 });
+        return HttpResponse.json({ errors: [] }, { status: 422 });
       }),
     );
     const client = createTestQueryClient();

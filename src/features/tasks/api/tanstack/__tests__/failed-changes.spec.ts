@@ -17,10 +17,10 @@ describe("a change that fails while another one is pending", () => {
     const bothChanges = [fifth, second, third, fourth, sixth];
     const onlyDelete = [second, third, fourth, fifth, sixth];
 
-    view.list.current.moveTask({
-      taskId: fifth,
-      prevTaskId: null,
-      nextTaskId: first,
+    view.list.current.moveTasks({
+      task_ids: [fifth],
+      previous_task_id: null,
+      next_task_id: first,
     });
     view.list.current.deleteTask(first);
     await view.waitUntilShown(bothChanges);
@@ -39,10 +39,10 @@ describe("a change that fails while another one is pending", () => {
     const onlyDrag = [fifth, first, second, third, fourth, sixth];
 
     view.list.current.deleteTask(first);
-    view.list.current.moveTask({
-      taskId: fifth,
-      prevTaskId: null,
-      nextTaskId: second,
+    view.list.current.moveTasks({
+      task_ids: [fifth],
+      previous_task_id: null,
+      next_task_id: second,
     });
     await view.waitUntilShown(bothChanges);
     await view.answer(first, FAILED);

@@ -1,6 +1,6 @@
-import { planSingleMove, planSpanMove } from "@/features/tasks/utils/plan-move";
 import { groupRoutineTasks } from "@/features/tasks/utils/group-routine-tasks";
 import { moveTasksAfter } from "@/features/tasks/utils/move-tasks-after";
+import { planMove } from "@/features/tasks/utils/plan-move";
 import { wrapSortableId } from "@/features/routines/utils/wrap-sortable-id";
 
 import {
@@ -43,97 +43,97 @@ const wrapB = wrapSortableId(200);
 const orderAfter = (movedIds: number[], previousTaskId: number | null) =>
   ids(moveTasksAfter(rawItems, movedIds, previousTaskId));
 
-describe("plan-move", () => {
-  describe("planSingleMove", () => {
+describe("planMove", () => {
+  describe("moving a task", () => {
     it("drops a task right below a collapsed routine group after the group's last member", () => {
-      const plan = planSingleMove(rawItems, groupedItems, 1, wrapA);
+      const plan = planMove(rawItems, groupedItems, 1, wrapA);
 
       expect(plan).not.toBeNull();
-      expect(orderAfter([plan!.taskId], plan!.prevTaskId)).toEqual([
+      expect(orderAfter(plan!.task_ids, plan!.previous_task_id)).toEqual([
         2, 3, 4, 1, 5, 6, 7,
       ]);
       expect(plan).toMatchObject({
-        taskId: 1,
-        prevTaskId: 4,
-        nextTaskId: 5,
+        task_ids: [1],
+        previous_task_id: 4,
+        next_task_id: 5,
       });
     });
 
     it("drops a task to the top when there is no previous item", () => {
-      const plan = planSingleMove(rawItems, groupedItems, 7, null);
+      const plan = planMove(rawItems, groupedItems, 7, null);
 
-      expect(orderAfter([plan!.taskId], plan!.prevTaskId)).toEqual([
+      expect(orderAfter(plan!.task_ids, plan!.previous_task_id)).toEqual([
         7, 1, 2, 3, 4, 5, 6,
       ]);
-      expect(plan).toMatchObject({ prevTaskId: null, nextTaskId: 1 });
+      expect(plan).toMatchObject({ previous_task_id: null, next_task_id: 1 });
     });
 
     it("drops a task to the bottom after the last plain task", () => {
-      const plan = planSingleMove(rawItems, groupedItems, 1, 7);
+      const plan = planMove(rawItems, groupedItems, 1, 7);
 
-      expect(plan).toMatchObject({ prevTaskId: 7, nextTaskId: null });
+      expect(plan).toMatchObject({ previous_task_id: 7, next_task_id: null });
     });
 
     /* Pins current behaviour, not a decided rule: a stale wrap anchor (e.g. list
        refetched mid-drag) silently moves the task to the top. */
     it("falls back to the top when the previous wrap is not in the grouped list", () => {
-      const plan = planSingleMove(rawItems, groupedItems, 7, "wrap:999");
+      const plan = planMove(rawItems, groupedItems, 7, "wrap:999");
 
-      expect(orderAfter([plan!.taskId], plan!.prevTaskId)).toEqual([
+      expect(orderAfter(plan!.task_ids, plan!.previous_task_id)).toEqual([
         7, 1, 2, 3, 4, 5, 6,
       ]);
     });
 
     it("returns null when the task is dropped where it already is", () => {
-      expect(planSingleMove(rawItems, groupedItems, 1, null)).toBeNull();
-      expect(planSingleMove(rawItems, groupedItems, 7, wrapB)).toBeNull();
+      expect(planMove(rawItems, groupedItems, 1, null)).toBeNull();
+      expect(planMove(rawItems, groupedItems, 7, wrapB)).toBeNull();
     });
   });
 
-  describe("planSpanMove", () => {
+  describe("moving a wrap", () => {
     it("drops a wrap after another wrap, anchoring on that wrap's last member", () => {
-      const plan = planSpanMove(rawItems, groupedItems, wrapA, wrapB);
+      const plan = planMove(rawItems, groupedItems, wrapA, wrapB);
 
       expect(plan).not.toBeNull();
-      expect(orderAfter(plan!.taskIds, plan!.previousTaskId)).toEqual([
+      expect(orderAfter(plan!.task_ids, plan!.previous_task_id)).toEqual([
         1, 2, 5, 6, 3, 4, 7,
       ]);
       expect(plan).toMatchObject({
-        taskIds: [3, 4],
-        previousTaskId: 6,
-        nextTaskId: 7,
+        task_ids: [3, 4],
+        previous_task_id: 6,
+        next_task_id: 7,
       });
     });
 
     it("drops a wrap to the top when there is no previous item", () => {
-      const plan = planSpanMove(rawItems, groupedItems, wrapB, null);
+      const plan = planMove(rawItems, groupedItems, wrapB, null);
 
-      expect(orderAfter(plan!.taskIds, plan!.previousTaskId)).toEqual([
+      expect(orderAfter(plan!.task_ids, plan!.previous_task_id)).toEqual([
         5, 6, 1, 2, 3, 4, 7,
       ]);
       expect(plan).toMatchObject({
-        taskIds: [5, 6],
-        previousTaskId: null,
-        nextTaskId: 1,
+        task_ids: [5, 6],
+        previous_task_id: null,
+        next_task_id: 1,
       });
     });
 
     it("drops a wrap after a plain task", () => {
-      const plan = planSpanMove(rawItems, groupedItems, wrapA, 7);
+      const plan = planMove(rawItems, groupedItems, wrapA, 7);
 
-      expect(orderAfter(plan!.taskIds, plan!.previousTaskId)).toEqual([
+      expect(orderAfter(plan!.task_ids, plan!.previous_task_id)).toEqual([
         1, 2, 5, 6, 7, 3, 4,
       ]);
-      expect(plan).toMatchObject({ previousTaskId: 7, nextTaskId: null });
+      expect(plan).toMatchObject({ previous_task_id: 7, next_task_id: null });
     });
 
     it("returns null when the wrap is dropped where it already is", () => {
-      expect(planSpanMove(rawItems, groupedItems, wrapA, 2)).toBeNull();
-      expect(planSpanMove(rawItems, groupedItems, wrapB, wrapA)).toBeNull();
+      expect(planMove(rawItems, groupedItems, wrapA, 2)).toBeNull();
+      expect(planMove(rawItems, groupedItems, wrapB, wrapA)).toBeNull();
     });
 
     it("returns null when the wrap is not in the grouped list", () => {
-      expect(planSpanMove(rawItems, groupedItems, "wrap:999", null)).toBeNull();
+      expect(planMove(rawItems, groupedItems, "wrap:999", null)).toBeNull();
     });
   });
 });
