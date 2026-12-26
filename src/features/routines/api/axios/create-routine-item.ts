@@ -1,28 +1,12 @@
 import { ROUTINES_ENDPOINT, apiV1 } from "@/libs/axios";
-
-interface BaseCreateRoutineItemPayload {
-  routineId: number;
-}
-
-interface CreateRoutineActivityPayload extends BaseCreateRoutineItemPayload {
-  activityId: number;
-  nestedRoutineId?: never;
-}
-
-interface CreateNestedRoutineItemPayload extends BaseCreateRoutineItemPayload {
-  nestedRoutineId: number;
-  activityId?: never;
-}
-
-type CreateRoutineItemPayload =
-  CreateRoutineActivityPayload | CreateNestedRoutineItemPayload;
+import type { CreateRoutineItemPayload } from "../../types/routine";
 
 export const createRoutineItem = async (payload: CreateRoutineItemPayload) => {
   const URL = `${ROUTINES_ENDPOINT}/${payload.routineId}/items`;
-  const body =
-    "activityId" in payload
-      ? { activity_id: payload.activityId }
-      : { nested_routine_id: payload.nestedRoutineId };
 
-  await apiV1.post(URL, body);
+  await apiV1.post(URL, {
+    activity_id: payload.activityId,
+    insert_mode: payload.insertMode,
+    nested_routine_id: payload.nestedRoutineId,
+  });
 };

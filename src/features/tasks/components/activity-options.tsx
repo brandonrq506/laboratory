@@ -1,19 +1,19 @@
+import { Fragment } from "react/jsx-runtime";
 import { useSuspenseQuery } from "@tanstack/react-query";
 
-import { ActivityOption } from "./activity-option";
+import type { ActivityWithCategory } from "@/features/activities/types/activity";
 import { CreateActivityOption } from "./create-activity-option";
-import type { TaskPlacement } from "../types/task";
 import { activityListQueryOptions } from "@/features/activities/api/queries";
 import { filterOptions } from "@/components/form/combo-box/utils/filter-options";
 import { transformToOption } from "@/utils";
 
 interface Props {
   onCreate: (name: string) => void;
-  placement: TaskPlacement;
   query: string;
+  renderActivity: (activity: ActivityWithCategory) => React.ReactNode;
 }
 
-export const ActivityOptions = ({ onCreate, placement, query }: Props) => {
+export const ActivityOptions = ({ onCreate, query, renderActivity }: Props) => {
   const { data: activities } = useSuspenseQuery(activityListQueryOptions());
 
   const options = activities.map((activity) => ({
@@ -30,11 +30,7 @@ export const ActivityOptions = ({ onCreate, placement, query }: Props) => {
   return (
     <>
       {filterOptions(query, options).map((activity) => (
-        <ActivityOption
-          key={activity.id}
-          activity={activity}
-          placement={placement}
-        />
+        <Fragment key={activity.id}>{renderActivity(activity)}</Fragment>
       ))}
       {canCreate && (
         <CreateActivityOption

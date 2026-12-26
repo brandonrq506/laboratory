@@ -35,7 +35,7 @@ When a Scheduled Task should begin: right after the Task before it, given its Ex
 _Avoid_: EST, ETA, estimated start
 
 **Insert Mode**:
-Whether new Scheduled Tasks go to the top or the bottom of their day's list.
+Whether new Scheduled Tasks go to the top or the bottom of their day's list, and new items to the top or the bottom of their Routine.
 _Avoid_: Insert position, add order
 
 **Day Window**:

@@ -1,3 +1,4 @@
+export { AddLink } from "./button/add-link";
 export { Badge } from "./badge/badge";
 export { Button } from "./button/button";
 export { ConfirmationModal } from "./modal/confirmation-modal";
@@ -5,7 +6,6 @@ export { Dot } from "./dot/dot";
 export { DurationLabel } from "./time/duration-label";
 export { EmptyList } from "./list/empty-list";
 export { EmptyState } from "./table/empty-state";
-export { FloatingMenu } from "./menu/floating-menu";
 export { IconButton } from "./button/icon-button";
 export { LinkButton } from "./button/link-button";
 export { LinkedInProfile } from "./social/linked-in-profile";
