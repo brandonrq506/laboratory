@@ -2,7 +2,7 @@ import { Combobox, ComboboxOptions } from "@headlessui/react";
 import { Suspense, useRef, useState } from "react";
 
 import {
-  IconButton,
+  DialogCloseButton,
   Loading,
   QueryStatusIndicator,
   ResponsiveDialog,
@@ -10,13 +10,13 @@ import {
 import { ActivityOptions } from "./activity-options";
 import type { ActivityWithCategory } from "@/features/activities/types/activity";
 import { AddTasksSearch } from "./add-tasks-search";
-import { CreateActivityModal } from "@/features/activities/components";
+import { CreateActivityForm } from "@/features/activities/components";
 import { InsertModeButton } from "./insert-mode-button";
 import type { MutationStatus } from "@tanstack/react-query";
-import { XMarkIcon } from "@heroicons/react/24/outline";
 
 import { INSERT_MODE, type InsertMode } from "../types/task";
-import { CLOSE } from "@/constants/actions";
+import { ACTIVITY } from "@/constants/entities";
+import { ADD } from "@/constants/actions";
 import { ignoreSelectionChanges } from "../utils/ignore-selection-changes";
 import { useNavigate } from "@tanstack/react-router";
 
@@ -84,14 +84,7 @@ export const AddDialog = ({
             itemsName={itemsName}
             onChange={setInsertMode}
           />
-          <IconButton
-            aria-label={CLOSE}
-            className="grid size-11 shrink-0 place-items-center"
-            onClick={onClose}
-            shape="circle"
-            variant="blackOutline">
-            <XMarkIcon className="size-6" aria-hidden />
-          </IconButton>
+          <DialogCloseButton />
         </div>
         <ComboboxOptions
           static
@@ -117,14 +110,18 @@ export const AddDialog = ({
 
       <Suspense>
         {newActivityName !== undefined && (
-          <CreateActivityModal
-            name={newActivityName}
-            onClose={onClose}
-            onCreated={(activity) => {
-              onActivityCreated(activity, insertMode);
-              onClose();
-            }}
-          />
+          <ResponsiveDialog
+            hasHeader
+            title={`${ADD} ${ACTIVITY}`}
+            onClose={onClose}>
+            <CreateActivityForm
+              initialValues={{ display_name: newActivityName }}
+              onCreated={(activity) => {
+                onActivityCreated(activity, insertMode);
+                onClose();
+              }}
+            />
+          </ResponsiveDialog>
         )}
       </Suspense>
     </ResponsiveDialog>

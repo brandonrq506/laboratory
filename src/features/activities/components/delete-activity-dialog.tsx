@@ -26,7 +26,7 @@ export const DeleteActivityDialog = ({ isOpen, onClose, activity }: Props) => {
       isOpen={isOpen}
       onClose={onClose}
       onConfirm={handleDelete}
-      confirmValue={activity.display_name.trim() || activity.name}
+      confirmValue={activity.display_name}
       isPending={isPending}
       title={`${DELETE} ${ACTIVITY}`}
       description="Deleting an activity also deletes its scheduled tasks and removes it from all your routines. This action cannot be undone."

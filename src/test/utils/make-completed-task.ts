@@ -5,7 +5,6 @@ import { completedTasks } from "@/test/store/tasks";
 import { secondsInMinute } from "date-fns/constants";
 
 const EXP_MINUTES = 30;
-const MAX_MINUTES = 60;
 const FIRST_END = new Date("2026-10-18T08:00:00");
 
 /** Completed Task ending at `end` with the given Performance Delta. */
@@ -18,10 +17,6 @@ const makeCompletedTask = (
 
   return {
     ...base,
-    activity: {
-      ...base.activity,
-      max_seconds: MAX_MINUTES * secondsInMinute,
-    },
     expected_seconds: EXP_MINUTES * secondsInMinute,
     start_time: start.toISOString(),
     end_time: end.toISOString(),

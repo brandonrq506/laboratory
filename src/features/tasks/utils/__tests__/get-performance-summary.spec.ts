@@ -1,31 +1,6 @@
-import type { CompletedTaskAPI } from "@/features/tasks/types/task";
-
 import { PERFORMANCE_TIER } from "../../types/performance-tier";
-import { completedTasks } from "@/test/store/tasks";
 import { getPerformanceSummary } from "../get-performance-summary";
-
-const makeTask = (
-  expSeconds: number,
-  maxSeconds: number,
-  durationSeconds: number,
-): CompletedTaskAPI => {
-  const base = completedTasks[0];
-  const start = "2025-05-02T21:00:00.000Z";
-  const end = new Date(
-    new Date(start).getTime() + durationSeconds * 1000,
-  ).toISOString();
-
-  return {
-    ...base,
-    activity: {
-      ...base.activity,
-      max_seconds: maxSeconds,
-    },
-    expected_seconds: expSeconds,
-    start_time: start,
-    end_time: end,
-  };
-};
+import { makeCompletedDay } from "@/test/utils/make-completed-task";
 
 describe("getPerformanceSummary", () => {
   it("returns zero on time for empty array", () => {
@@ -37,12 +12,7 @@ describe("getPerformanceSummary", () => {
   });
 
   it("sums minutes won as ahead", () => {
-    const tasks = [
-      makeTask(1800, 2700, 1200),
-      makeTask(1800, 2700, 2040),
-      makeTask(1800, 2700, 1980),
-    ];
-    expect(getPerformanceSummary(tasks)).toEqual({
+    expect(getPerformanceSummary(makeCompletedDay([10, -4, -3]))).toEqual({
       total: 3,
       netDelta: 3,
       tier: PERFORMANCE_TIER.AHEAD,
@@ -50,8 +20,7 @@ describe("getPerformanceSummary", () => {
   });
 
   it("treats any net loss as over, even if tasks were only late", () => {
-    const tasks = [makeTask(1800, 2700, 1680), makeTask(1800, 2700, 2100)];
-    expect(getPerformanceSummary(tasks)).toEqual({
+    expect(getPerformanceSummary(makeCompletedDay([2, -5]))).toEqual({
       total: 2,
       netDelta: -3,
       tier: PERFORMANCE_TIER.OVER,
@@ -59,8 +28,7 @@ describe("getPerformanceSummary", () => {
   });
 
   it("returns on time when wins and losses cancel out", () => {
-    const tasks = [makeTask(1800, 2700, 1500), makeTask(1800, 2700, 2100)];
-    expect(getPerformanceSummary(tasks)).toEqual({
+    expect(getPerformanceSummary(makeCompletedDay([5, -5]))).toEqual({
       total: 2,
       netDelta: 0,
       tier: PERFORMANCE_TIER.ON_TIME,

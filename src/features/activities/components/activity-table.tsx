@@ -25,7 +25,7 @@ export const ActivityTable = () => {
     () =>
       activityTableColumnHelper.columns([
         activityTableColumnHelper.accessor("display_name", {
-          header: "Display Name",
+          header: "Name",
           sortFn: "text",
         }),
         activityTableColumnHelper.accessor(
@@ -33,15 +33,6 @@ export const ActivityTable = () => {
           {
             id: "exp_time",
             header: "Exp. Duration",
-            meta: { className: "hidden sm:table-cell" },
-            sortFn: "alphanumeric",
-          },
-        ),
-        activityTableColumnHelper.accessor(
-          (row) => secondsToHHmm(row.max_seconds),
-          {
-            id: "max_time",
-            header: "Max. Duration",
             meta: { className: "hidden sm:table-cell" },
             sortFn: "alphanumeric",
           },
@@ -71,7 +62,6 @@ export const ActivityTable = () => {
     data: activities,
     globalFilterFn: "includesString",
     enableSortingRemoval: false,
-    maxMultiSortColCount: 3,
     initialState: { sorting: [{ id: "display_name", desc: false }] },
   });
 

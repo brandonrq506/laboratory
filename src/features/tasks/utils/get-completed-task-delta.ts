@@ -7,7 +7,6 @@ import { getPerformanceDelta } from "./get-performance-delta";
 export function getCompletedTaskDelta(task: CompletedTaskAPI) {
   return getPerformanceDelta({
     expected_seconds: task.expected_seconds,
-    max_seconds: task.activity.max_seconds,
     duration_seconds: getDurationInSeconds(task.start_time, task.end_time),
   });
 }

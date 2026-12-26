@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { activityByIdQueryOptions, activityListQueryOptions } from "../queries";
+import { refreshActivity } from "../../utils/refresh-activity";
 import { updateActivity } from "../axios/update-activity";
 
 export const useUpdateActivity = () => {
@@ -8,9 +8,6 @@ export const useUpdateActivity = () => {
 
   return useMutation({
     mutationFn: updateActivity,
-    onSuccess: (_, { activityId }) => {
-      queryClient.invalidateQueries(activityListQueryOptions());
-      queryClient.removeQueries(activityByIdQueryOptions(activityId));
-    },
+    onSuccess: (_, { activityId }) => refreshActivity(queryClient, activityId),
   });
 };

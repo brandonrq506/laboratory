@@ -44,7 +44,6 @@
   --color-danger-text: var(--danger-text);
   --color-danger-text-hover: var(--danger-text-hover);
   --color-danger-strong: var(--danger-strong);
-  --color-danger-emphasis: var(--danger-emphasis);
   --color-invalid-text: var(--invalid-text);
   --color-invalid-border: var(--invalid-border);
   --color-invalid-placeholder: var(--invalid-placeholder);
@@ -102,7 +101,6 @@
   --danger-text: var(--color-red-600);
   --danger-text-hover: var(--color-red-500);
   --danger-strong: var(--color-red-700);
-  --danger-emphasis: var(--color-red-800);
   --invalid-text: var(--color-red-900);
   --invalid-border: var(--color-red-300);
   --invalid-placeholder: var(--color-red-300);
@@ -160,7 +158,6 @@
   --danger-text: var(--color-red-400);
   --danger-text-hover: var(--color-red-300);
   --danger-strong: var(--color-red-300);
-  --danger-emphasis: var(--color-red-300);
   --invalid-text: var(--color-red-200);
   --invalid-border: var(--color-red-400);
   --invalid-placeholder: var(--color-red-300);

@@ -2,18 +2,15 @@ import { FormProvider, useForm } from "react-hook-form";
 
 import { ActivityDurationFields } from "./activity-duration-fields";
 import type { ActivityFormValues } from "../types/activity-form";
-import { ActivityNameFields } from "./activity-name-fields";
 import { Button } from "@/components/core";
 import { CategorySelect } from "@/features/categories/components";
+import { TextInput } from "@/components/form";
 
 const defaultActivity: ActivityFormValues = {
   category_id: null,
   display_name: "",
   exp_time_hours: 0,
   exp_time_minutes: 0,
-  max_time_hours: 0,
-  max_time_minutes: 0,
-  name: "",
 };
 
 type Props = {
@@ -32,14 +29,25 @@ export const ActivityForm = ({
   });
   const {
     control,
-    formState: { isSubmitting },
+    formState: { errors, isSubmitting },
+    register,
   } = methods;
 
   return (
     <FormProvider {...methods}>
       <form onSubmit={methods.handleSubmit(onSubmit)}>
         <div className="grid gap-2 sm:grid-cols-2 sm:gap-4">
-          <ActivityNameFields />
+          <TextInput
+            autoFocus
+            showAsterisk
+            className="sm:col-span-2"
+            label="Name"
+            placeholder="Shower"
+            error={errors.display_name?.message}
+            registration={register("display_name", {
+              validate: (name) => Boolean(name.trim()) || "Name is required",
+            })}
+          />
 
           <CategorySelect
             control={control}
