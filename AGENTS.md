@@ -22,6 +22,7 @@ Laboratory is a personal productivity app. This repo is its frontend; the Rails 
 - Use `interface` by default, and `type` for unions and computed types.
 - Let TypeScript infer types where it can, and build on a library's own types when wrapping it.
 - Use `date-fns` for date and time logic.
+- Show a change before the server answers with `optimisticMutation` from `src/utils/tanstack/helpers`, as in `use-delete-task.ts`: you describe the change, and it undoes failures and refreshes once at the end. When the screen waits for the server, refresh with `invalidateQueries` from the same folder.
 - Put a blank line between the distinct blocks of a function: guards, setup, each rule, the result.
 
 ## Tests
