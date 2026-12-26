@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { useSuspenseQuery } from "@tanstack/react-query";
 
 import { EyeIcon, EyeSlashIcon, PlusIcon } from "@heroicons/react/24/outline";
@@ -12,7 +11,14 @@ import { ROUTINE } from "@/constants/entities";
 import { RoutineCard } from "@/features/routines/components";
 import { getPageTitle } from "@/utils";
 
+interface RoutinesSearch {
+  hidden?: true;
+}
+
 export const Route = createFileRoute("/__protected/routines")({
+  validateSearch: ({ hidden }: Record<string, unknown>): RoutinesSearch => ({
+    hidden: hidden === true || undefined,
+  }),
   loader: ({ context: { queryClient } }) =>
     queryClient.query({
       ...routineListQueryOptions(),
@@ -24,7 +30,8 @@ export const Route = createFileRoute("/__protected/routines")({
 
 function RouteComponent() {
   const { data } = useSuspenseQuery(routineListQueryOptions());
-  const [showHidden, setShowHidden] = useState(false);
+  const { hidden: showHidden } = Route.useSearch();
+  const navigate = Route.useNavigate();
 
   const btnText = showHidden ? "Show Visible" : "Show Hidden";
   const Icon = showHidden ? EyeIcon : EyeSlashIcon;
@@ -43,12 +50,18 @@ function RouteComponent() {
           <>
             <ResponsiveLinkButton
               to="/routines/new"
+              search={{ hidden: showHidden }}
               size="lg"
               startIcon={<PlusIcon className="size-5" aria-hidden />}>
               {`${ADD} ${ROUTINE}`}
             </ResponsiveLinkButton>
             <ResponsiveButton
-              onClick={() => setShowHidden((prev) => !prev)}
+              onClick={() =>
+                navigate({
+                  search: { hidden: showHidden ? undefined : true },
+                  replace: true,
+                })
+              }
               startIcon={<Icon className="size-5" aria-hidden />}>
               {btnText}
             </ResponsiveButton>

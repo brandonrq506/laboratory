@@ -17,7 +17,6 @@ import { readFileSync, readdirSync } from "node:fs";
  * cannot be detected statically; review those by hand.
  */
 const SAFE_AREA_AWARE_FILES = [
-  "src/components/core/modal/full-height-modal.tsx",
   "src/components/core/modal/modal.tsx",
   "src/components/core/network/network-badge.tsx",
   "src/components/layout/main/header.tsx",
