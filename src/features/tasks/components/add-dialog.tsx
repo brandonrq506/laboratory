@@ -10,6 +10,7 @@ import {
 import { ActivityOptions } from "./activity-options";
 import type { ActivityWithCategory } from "@/features/activities/types/activity";
 import { AddTasksSearch } from "./add-tasks-search";
+import type { AddableChoice } from "../types/addable-choice";
 import { CreateActivityForm } from "@/features/activities/components";
 import { InsertModeButton } from "./insert-mode-button";
 import type { MutationStatus } from "@tanstack/react-query";
@@ -19,6 +20,7 @@ import { ACTIVITY } from "@/constants/entities";
 import { ADD } from "@/constants/actions";
 import { ignoreSelectionChanges } from "../utils/ignore-selection-changes";
 import { useNavigate } from "@tanstack/react-router";
+import { usePickedDuration } from "../hooks/use-picked-duration";
 
 interface Props {
   itemsName: string;
@@ -32,6 +34,7 @@ interface Props {
   renderActivity: (
     activity: ActivityWithCategory,
     insertMode: InsertMode,
+    pickedSeconds?: number,
   ) => React.ReactNode;
   renderRoutines: (query: string, insertMode: InsertMode) => React.ReactNode;
   resetNewActivityStatus: () => void;
@@ -59,53 +62,69 @@ export const AddDialog = ({
   const hasOnScreenKeyboard = window.matchMedia?.("(pointer: coarse)").matches;
   const navigate = useNavigate();
 
-  const runChosenAction = ([action]: (() => void)[]) => {
-    action();
+  const add = (choice: AddableChoice, expectedSeconds?: number) => {
+    choice.add(expectedSeconds);
     searchRef.current?.select();
   };
 
+  const { clearPickedDuration, getPickedSeconds, handleKeyDown } =
+    usePickedDuration(add);
+
+  const results = (
+    <ComboboxOptions
+      static
+      modal={false}
+      onClickCapture={clearPickedDuration}
+      className="flex-1 overflow-y-auto overscroll-contain p-2">
+      <Suspense fallback={<Loading className="mx-auto my-10" />}>
+        {renderRoutines(query, insertMode)}
+        <ActivityOptions
+          query={query}
+          onCreate={(newActivity) =>
+            navigate({
+              to: ".",
+              search: (prev) => ({ ...prev, newActivity }),
+            })
+          }
+          renderActivity={(activity) =>
+            renderActivity(activity, insertMode, getPickedSeconds(activity))
+          }
+        />
+      </Suspense>
+    </ComboboxOptions>
+  );
+
   return (
     <ResponsiveDialog title={title} onClose={onClose}>
-      <Combobox multiple value={[]} onChange={runChosenAction}>
-        <div className="flex h-15 shrink-0 items-center gap-1 border-b pr-2">
-          <AddTasksSearch
-            ref={hasOnScreenKeyboard ? ignoreSelectionChanges : searchRef}
-            autoFocus={!hasOnScreenKeyboard}
-            placeholder={`${title}…`}
-            query={query}
-            onChange={setQuery}
-          />
-          <QueryStatusIndicator
-            status={newActivityStatus}
-            reset={resetNewActivityStatus}
-          />
-          <InsertModeButton
-            insertMode={insertMode}
-            itemsName={itemsName}
-            onChange={setInsertMode}
-          />
-          <DialogCloseButton />
-        </div>
-        <ComboboxOptions
-          static
-          modal={false}
-          className="flex-1 overflow-y-auto overscroll-contain p-2">
-          <Suspense fallback={<Loading className="mx-auto my-10" />}>
-            {renderRoutines(query, insertMode)}
-            <ActivityOptions
-              query={query}
-              onCreate={(newActivity) =>
-                navigate({
-                  to: ".",
-                  search: (prev) => ({ ...prev, newActivity }),
-                })
-              }
-              renderActivity={(activity) =>
-                renderActivity(activity, insertMode)
-              }
-            />
-          </Suspense>
-        </ComboboxOptions>
+      <Combobox<AddableChoice, true>
+        multiple
+        value={[]}
+        onChange={([choice]) => add(choice)}>
+        {({ activeOption }) => (
+          <>
+            <div className="flex h-15 shrink-0 items-center gap-1 border-b pr-2">
+              <AddTasksSearch
+                ref={hasOnScreenKeyboard ? ignoreSelectionChanges : searchRef}
+                autoFocus={!hasOnScreenKeyboard}
+                placeholder={`${title}…`}
+                query={query}
+                onChange={setQuery}
+                onKeyDown={(event) => handleKeyDown(event, activeOption)}
+              />
+              <QueryStatusIndicator
+                status={newActivityStatus}
+                reset={resetNewActivityStatus}
+              />
+              <InsertModeButton
+                insertMode={insertMode}
+                itemsName={itemsName}
+                onChange={setInsertMode}
+              />
+              <DialogCloseButton />
+            </div>
+            {results}
+          </>
+        )}
       </Combobox>
 
       <Suspense>

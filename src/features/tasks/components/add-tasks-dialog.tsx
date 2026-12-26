@@ -28,9 +28,10 @@ export const AddTasksDialog = ({ date, newActivityName, onClose }: Props) => {
         addNewActivity({ activity, insertMode, scheduledAt })
       }
       onClose={onClose}
-      renderActivity={(activity, insertMode) => (
+      renderActivity={(activity, insertMode, pickedSeconds) => (
         <ActivityOption
           activity={activity}
+          pickedSeconds={pickedSeconds}
           placement={{ insertMode, scheduledAt }}
         />
       )}
