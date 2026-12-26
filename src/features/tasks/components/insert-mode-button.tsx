@@ -8,14 +8,17 @@ import { IconButton } from "@/components/core";
 
 interface Props {
   insertMode: InsertMode;
+  itemsName: string;
   onChange: (insertMode: InsertMode) => void;
 }
 
-export const InsertModeButton = ({ insertMode, onChange }: Props) => {
+export const InsertModeButton = ({
+  insertMode,
+  itemsName,
+  onChange,
+}: Props) => {
   const isAppending = insertMode === INSERT_MODE.APPEND;
-  const label = isAppending
-    ? "New tasks go to the bottom"
-    : "New tasks go to the top";
+  const label = `New ${itemsName} go to the ${isAppending ? "bottom" : "top"}`;
   const Icon = isAppending ? BarsArrowDownIcon : BarsArrowUpIcon;
 
   const keepSearchFocused = (event: React.MouseEvent) => event.preventDefault();

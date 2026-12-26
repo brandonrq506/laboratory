@@ -1,3 +1,4 @@
+export { AddLink } from "./button/add-link";
 export { Badge } from "./badge/badge";
 export { Button } from "./button/button";
 export { ConfirmationModal } from "./modal/confirmation-modal";

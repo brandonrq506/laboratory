@@ -4,8 +4,11 @@ import type { MutationStatus } from "@tanstack/react-query";
 import { Dot, QueryStatusIndicator } from "@/components/core";
 import { useOnlineStatus } from "@/hooks";
 
+const ROUTINE_DOT_STYLES =
+  "ring-foreground-subtle rounded-full fill-white ring-1 dark:ring-white";
+
 interface Props {
-  dotStyles: string;
+  dotStyles?: string;
   name: string;
   onAdd: () => void;
   reset: () => void;
@@ -13,7 +16,7 @@ interface Props {
 }
 
 export const AddableOption = ({
-  dotStyles,
+  dotStyles = ROUTINE_DOT_STYLES,
   name,
   onAdd,
   reset,
