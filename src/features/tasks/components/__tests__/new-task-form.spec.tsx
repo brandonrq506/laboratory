@@ -48,6 +48,8 @@ describe("NewTaskForm", () => {
       <NewTaskForm
         date={date}
         initialValues={initialValues}
+        isError={false}
+        isPending={false}
         onSubmit={onSubmit}
       />,
     );

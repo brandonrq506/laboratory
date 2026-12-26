@@ -41,6 +41,13 @@ export const taskKeys = {
         filter: { status: { eq: TASK_STATUS.SCHEDULED } },
       },
     ] as const,
+  completedLists: () =>
+    [
+      {
+        ...taskKeys.lists()[0],
+        filter: { status: { eq: TASK_STATUS.COMPLETED } },
+      },
+    ] as const,
   list: <S extends TaskStatus>({ filter, sort }: TaskListOptions<S>) =>
     [{ ...taskKeys.lists()[0], filter, sort }] as const,
   details: () => [{ ...taskKeys.all[0], entity: "details" }] as const,
