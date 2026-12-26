@@ -5,6 +5,7 @@ export interface ActivityEditableColumns {
   category_id: number;
   name: string;
   exp_seconds: number;
+  exp_seconds_options: number[];
 }
 
 export interface ActivityModel extends BaseEntity, ActivityEditableColumns {

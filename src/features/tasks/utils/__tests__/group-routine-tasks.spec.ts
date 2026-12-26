@@ -29,6 +29,7 @@ const makeTask = ({
   activity: {
     id,
     exp_seconds: 1,
+    exp_seconds_options: [],
     category: {
       id: 1,
       name: "Productive",

@@ -6,6 +6,7 @@ export const activities: ActivityWithCategory[] = [
   {
     id: 5,
     exp_seconds: 3600,
+    exp_seconds_options: [],
     category: {
       id: 1,
       created_at: "2024-08-11T23:33:11.193Z",
@@ -22,6 +23,7 @@ export const activities: ActivityWithCategory[] = [
   {
     id: 41,
     exp_seconds: 180,
+    exp_seconds_options: [],
     category: {
       id: 3,
       created_at: "2024-08-11T23:33:38.565Z",
@@ -39,6 +41,7 @@ export const activities: ActivityWithCategory[] = [
   {
     id: 18,
     exp_seconds: 1200,
+    exp_seconds_options: [],
     category: {
       id: 2,
       created_at: "2024-08-11T23:33:32.107Z",
@@ -55,6 +58,7 @@ export const activities: ActivityWithCategory[] = [
   {
     id: 4,
     exp_seconds: 300,
+    exp_seconds_options: [],
     category: {
       id: 2,
       created_at: "2024-08-11T23:33:32.107Z",
@@ -72,6 +76,7 @@ export const activities: ActivityWithCategory[] = [
   {
     id: 6,
     exp_seconds: 2400,
+    exp_seconds_options: [],
     category: {
       id: 1,
       created_at: "2024-08-11T23:33:11.193Z",
@@ -88,6 +93,7 @@ export const activities: ActivityWithCategory[] = [
   {
     id: 42,
     exp_seconds: 1200,
+    exp_seconds_options: [],
     category: {
       id: 3,
       created_at: "2024-08-11T23:33:38.565Z",
@@ -104,6 +110,7 @@ export const activities: ActivityWithCategory[] = [
   {
     id: 47,
     exp_seconds: 1200,
+    exp_seconds_options: [],
     category: {
       id: 2,
       created_at: "2024-08-11T23:33:32.107Z",
@@ -121,6 +128,7 @@ export const activities: ActivityWithCategory[] = [
   {
     id: 62,
     exp_seconds: 900,
+    exp_seconds_options: [],
     category: {
       id: 4,
       created_at: "2024-08-11T23:33:58.056Z",
@@ -137,6 +145,7 @@ export const activities: ActivityWithCategory[] = [
   {
     id: 44,
     exp_seconds: 1800,
+    exp_seconds_options: [],
     category: {
       id: 4,
       created_at: "2024-08-11T23:33:58.056Z",

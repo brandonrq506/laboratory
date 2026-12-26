@@ -6,7 +6,7 @@ import type { ActivityFormValues } from "../types/activity-form";
 
 import { ACTIVITY } from "@/constants/entities";
 import { UPDATE } from "@/constants/actions";
-import { hhmmToSeconds } from "../utils/hhmm-to-seconds";
+import { getActivityTimePayload } from "../utils/activity-time";
 
 type Props = {
   activityId: number;
@@ -23,10 +23,7 @@ export const EditActivityForm = ({ activityId, initialValues }: Props) => {
     await mutateAsync({
       activityId,
       activity: {
-        exp_seconds: hhmmToSeconds({
-          hours: values.exp_time_hours,
-          minutes: values.exp_time_minutes,
-        }),
+        ...getActivityTimePayload(values),
         category_id: values.category_id.value,
         name: values.name,
       },

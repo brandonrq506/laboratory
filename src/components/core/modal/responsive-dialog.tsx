@@ -52,21 +52,15 @@ export const ResponsiveDialog = ({
             !fitsContentOnComputer && "sm:h-128",
             !areaAboveKeyboard && "pb-safe",
           )}>
-          {hasHeader ? (
-            <>
-              <div className="flex h-15 shrink-0 items-center justify-between border-b pr-2 pl-4">
-                <DialogTitle className="text-foreground truncate text-lg font-semibold">
-                  {title}
-                </DialogTitle>
-                <DialogCloseButton />
-              </div>
-              <div className="overflow-y-auto overscroll-contain p-4">
-                {children}
-              </div>
-            </>
-          ) : (
-            children
+          {hasHeader && (
+            <div className="flex h-15 shrink-0 items-center justify-between border-b pr-2 pl-4">
+              <DialogTitle className="text-foreground truncate text-lg font-semibold">
+                {title}
+              </DialogTitle>
+              <DialogCloseButton />
+            </div>
           )}
+          {children}
         </DialogPanel>
       </div>
     </Dialog>

@@ -16,3 +16,5 @@ const ResizeObserverMock = vi.fn(function (this: MockResizeObserver): void {
 });
 
 vi.stubGlobal("ResizeObserver", ResizeObserverMock);
+
+Element.prototype.scrollIntoView = vi.fn();
