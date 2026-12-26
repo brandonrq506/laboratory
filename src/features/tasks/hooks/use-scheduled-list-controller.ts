@@ -13,7 +13,7 @@ import type { ScheduledTaskAPI } from "@/features/tasks/types/task";
  *
  * Invariant: `source.rawItems` and `source.displayTasks` are the same list in
  * the same order. Grouping and rows read `displayTasks`; moves plan against
- * `rawItems`, and only `rawItems` is ever written to the cache.
+ * `rawItems`.
  */
 export const useScheduledListController = <T extends ScheduledTaskAPI>(
   source: ScheduledListSource<T>,

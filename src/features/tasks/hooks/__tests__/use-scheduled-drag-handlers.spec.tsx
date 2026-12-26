@@ -5,7 +5,7 @@ import { wrapSortableId } from "@/features/routines/utils/wrap-sortable-id";
 
 describe("useScheduledDragHandlers", () => {
   it("handleDragStart sets draggingId; handleDragCancel clears it", () => {
-    const performMove = vi.fn().mockResolvedValue(undefined);
+    const performMove = vi.fn();
     const { result } = renderHook(() =>
       useScheduledDragHandlers({ performMove }),
     );
@@ -22,7 +22,7 @@ describe("useScheduledDragHandlers", () => {
   });
 
   it("handleDragEnd clears draggingId and forwards the move to performMove", () => {
-    const performMove = vi.fn().mockResolvedValue(undefined);
+    const performMove = vi.fn();
     const { result } = renderHook(() =>
       useScheduledDragHandlers({ performMove }),
     );
@@ -44,7 +44,7 @@ describe("useScheduledDragHandlers", () => {
   });
 
   it("handleDragEnd on a wrap sortable id forwards the wrap id verbatim", () => {
-    const performMove = vi.fn().mockResolvedValue(undefined);
+    const performMove = vi.fn();
     const { result } = renderHook(() =>
       useScheduledDragHandlers({ performMove }),
     );

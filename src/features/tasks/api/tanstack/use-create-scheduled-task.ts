@@ -1,6 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { createScheduledTask } from "../axios/create-scheduled-task";
+import { invalidateQueries } from "@/utils/tanstack/helpers";
 import { taskKeys } from "../queries";
 
 export const useCreateScheduledTask = () => {
@@ -11,7 +12,7 @@ export const useCreateScheduledTask = () => {
     mutationFn: createScheduledTask,
 
     onSuccess: () => {
-      queryClient.invalidateQueries({
+      invalidateQueries(queryClient, {
         queryKey: taskKeys.scheduledLists(),
       });
     },

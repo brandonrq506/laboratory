@@ -8,10 +8,7 @@ import type {
 import type { ScheduledTaskAPI } from "@/features/tasks/types/task";
 
 interface Args {
-  performMove: (
-    activeId: SortableId,
-    prevItemId: SortableId | null,
-  ) => Promise<void>;
+  performMove: (activeId: SortableId, prevItemId: SortableId | null) => void;
 }
 
 export const useScheduledDragHandlers = ({ performMove }: Args) => {
@@ -25,7 +22,7 @@ export const useScheduledDragHandlers = ({ performMove }: Args) => {
     prevItemId,
   }: OnDragEndArgs<ScheduledRenderItem<ScheduledTaskAPI>>) => {
     setDraggingId(null);
-    void performMove(itemId, prevItemId);
+    performMove(itemId, prevItemId);
   };
 
   return { draggingId, handleDragStart, handleDragEnd, handleDragCancel };

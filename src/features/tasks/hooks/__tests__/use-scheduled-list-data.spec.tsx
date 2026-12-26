@@ -1,5 +1,5 @@
 import { HttpResponse, http } from "msw";
-import { act, renderHook, waitFor } from "@/test/test-utils";
+import { renderHook, waitFor } from "@/test/test-utils";
 
 import { SCHEDULED_LIST_DATE, scheduledTasks } from "@/test/store/tasks";
 import {
@@ -46,28 +46,6 @@ describe("useScheduledListData", () => {
     expect(result.current.listQueryOptions).toBe(listQueryOptions);
     expect(result.current.rawItems).toEqual(serverOrder);
     expect(result.current.displayTasks).toBe(result.current.rawItems);
-  });
-
-  it("a pin overrides the server data until it is cleared", async () => {
-    stubFreshGet(serverOrder);
-    const pinned = [serverOrder[1], serverOrder[0], serverOrder[2]];
-
-    const { result } = renderListData();
-    await waitFor(() => {
-      expect(result.current.rawItems).toEqual(serverOrder);
-    });
-
-    act(() => {
-      result.current.setTempItems(pinned);
-    });
-    expect(result.current.rawItems).toEqual(pinned);
-    expect(result.current.displayTasks).toEqual(pinned);
-
-    act(() => {
-      result.current.setTempItems(null);
-    });
-    expect(result.current.rawItems).toEqual(serverOrder);
-    expect(result.current.displayTasks).toEqual(serverOrder);
   });
 
   it("isError passes through and the list stays empty when the request fails", async () => {

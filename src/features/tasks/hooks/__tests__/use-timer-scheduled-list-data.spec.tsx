@@ -6,6 +6,7 @@ import {
   createTestQueryClient,
 } from "@/test/utils/query-client";
 import { inProgressTasks, scheduledTasks } from "@/test/store/tasks";
+import { timerScheduledTasksQueryOptions } from "@/features/tasks/api/queries";
 import { useTimerScheduledListData } from "../use-timer-scheduled-list-data";
 
 // Halfway through the in-progress fixture (starts 03:35, expects 1h).
@@ -30,15 +31,16 @@ describe("useTimerScheduledListData", () => {
   });
 
   const renderTimerListData = async () => {
+    const queryClient = createTestQueryClient();
     const { result } = renderHook(() => useTimerScheduledListData(), {
-      wrapper: createQueryWrapper(createTestQueryClient()),
+      wrapper: createQueryWrapper(queryClient),
     });
     await waitFor(() => {
       expect(result.current.displayTasks[0]?.expected_start_time).toEqual(
         firstStart,
       );
     });
-    return { result };
+    return { result, queryClient };
   };
 
   it("displayTasks carry expected_start_time chained after the in-progress task; rawItems stay server-shaped", async () => {
@@ -53,23 +55,25 @@ describe("useTimerScheduledListData", () => {
     });
   });
 
-  it("the pinned order flows into the EST order", async () => {
-    const { result } = await renderTimerListData();
+  it("a new cached order flows into the Expected Start order", async () => {
+    const { result, queryClient } = await renderTimerListData();
     const [first, second, third, ...rest] = scheduledTasks;
-    const pinned = [third, first, second, ...rest];
+    const reordered = [third, first, second, ...rest];
 
     act(() => {
-      result.current.setTempItems(pinned);
+      queryClient.setQueryData(
+        timerScheduledTasksQueryOptions().queryKey,
+        reordered,
+      );
     });
 
-    const [pinnedFirst, pinnedSecond] = result.current.displayTasks;
-    expect(result.current.displayTasks.map((t) => t.id)).toEqual(
-      pinned.map((t) => t.id),
-    );
-    expect(pinnedFirst.expected_start_time).toEqual(firstStart);
-    expect(pinnedSecond.expected_start_time).toEqual(
+    await waitFor(() => {
+      expect(result.current.rawItems).toEqual(reordered);
+    });
+    const [shownFirst, shownSecond] = result.current.displayTasks;
+    expect(shownFirst.expected_start_time).toEqual(firstStart);
+    expect(shownSecond.expected_start_time).toEqual(
       addSeconds(firstStart, third.expected_seconds),
     );
-    expect(result.current.rawItems).toEqual(pinned);
   });
 });

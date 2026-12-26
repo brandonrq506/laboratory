@@ -40,6 +40,31 @@ const LIBRARIES_AND_SHARED_CODE_COME_FIRST = [
   },
 ];
 
+const ALWAYS_RESTRICTED = [
+  CLASS_NAMES_USE_CLSX,
+  ...LIBRARIES_AND_SHARED_CODE_COME_FIRST,
+];
+
+const OPTIMISTIC_CHANGES_COME_FROM_THE_HELPER = {
+  selector: "Property[key.name='onMutate']",
+  message:
+    "Use optimisticMutation from @/utils/tanstack/helpers. It undoes a failed change and keeps the others.",
+};
+
+const HOOKS_WITH_THEIR_OWN_UNDO_CODE = [
+  "src/features/day-windows/api/tanstack/use-update-day-window.ts",
+  "src/features/routines/api/tanstack/use-delete-routine-item.ts",
+  "src/features/routines/api/tanstack/use-hide-routine.ts",
+  "src/features/routines/api/tanstack/use-unhide-routine.ts",
+  "src/features/user-preferences/api/tanstack/use-update-user-preference.ts",
+];
+
+const TASK_REFRESHES_WAIT_FOR_PENDING_CHANGES = {
+  selector: "CallExpression[callee.property.name='invalidateQueries']",
+  message:
+    "Use invalidateQueries from @/utils/tanstack/helpers. It waits for the changes that are still being saved.",
+};
+
 /** @type {import('eslint').Linter.Config[]} */
 export default [
   ...pluginRouter.configs["flat/recommended"],
@@ -163,8 +188,32 @@ export default [
       ],
       "no-restricted-syntax": [
         "error",
-        CLASS_NAMES_USE_CLSX,
-        ...LIBRARIES_AND_SHARED_CODE_COME_FIRST,
+        ...ALWAYS_RESTRICTED,
+        OPTIMISTIC_CHANGES_COME_FROM_THE_HELPER,
+      ],
+    },
+  },
+  {
+    files: [
+      "src/utils/tanstack/helpers/optimistic-mutation.ts",
+      ...HOOKS_WITH_THEIR_OWN_UNDO_CODE,
+    ],
+    rules: {
+      "no-restricted-syntax": ["error", ...ALWAYS_RESTRICTED],
+    },
+  },
+  {
+    files: [
+      "src/features/tasks/**/*.{ts,tsx}",
+      "src/features/routines/api/tanstack/use-apply-routine.ts",
+    ],
+    ignores: ["**/__tests__/**"],
+    rules: {
+      "no-restricted-syntax": [
+        "error",
+        ...ALWAYS_RESTRICTED,
+        OPTIMISTIC_CHANGES_COME_FROM_THE_HELPER,
+        TASK_REFRESHES_WAIT_FOR_PENDING_CHANGES,
       ],
     },
   },

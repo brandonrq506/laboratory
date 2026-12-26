@@ -7,64 +7,36 @@ import { isWrapSortableId } from "@/features/routines/utils/wrap-sortable-id";
 import type {
   ScheduledGroupedItem,
   ScheduledListSource,
-  SetTempItems,
   SortableId,
 } from "@/features/tasks/types/scheduled-list";
 import type { ScheduledTaskAPI } from "@/features/tasks/types/task";
 
 interface Args {
-  /** The writable half of the list: never `displayTasks`, so derived fields can't reach the cache. */
   source: Pick<
     ScheduledListSource<ScheduledTaskAPI>,
-    "listQueryOptions" | "rawItems" | "setTempItems"
+    "listQueryOptions" | "rawItems"
   >;
   groupedItems: readonly ScheduledGroupedItem<ScheduledTaskAPI>[];
 }
 
-const runOptimistic = async <T>(
-  setTempItems: SetTempItems,
-  nextRaw: ScheduledTaskAPI[],
-  mutate: (payload: T) => Promise<unknown>,
-  payload: T,
-): Promise<void> => {
-  setTempItems(nextRaw);
-  try {
-    await mutate(payload);
-  } catch {
-    /* rollback handled inside mutation onError */
-  } finally {
-    setTempItems(null);
-  }
-};
-
 export const useScheduledMutationOps = ({ source, groupedItems }: Args) => {
-  const { listQueryOptions, rawItems, setTempItems } = source;
-  const { mutateAsync: moveTask } = useMoveTask(listQueryOptions);
-  const { mutateAsync: moveTasks } = useMoveTasks(listQueryOptions);
+  const { listQueryOptions, rawItems } = source;
+  const { mutate: moveTask } = useMoveTask(listQueryOptions);
+  const { mutate: moveTasks } = useMoveTasks(listQueryOptions);
 
-  const performMove = async (
-    activeId: SortableId,
-    prevItemId: SortableId | null,
-  ) => {
+  const performMove = (activeId: SortableId, prevItemId: SortableId | null) => {
     if (isWrapSortableId(activeId)) {
       const plan = planSpanMove(rawItems, groupedItems, activeId, prevItemId);
       if (!plan) return;
-      await runOptimistic(setTempItems, plan.nextRaw, moveTasks, {
+      moveTasks({
         task_ids: plan.taskIds,
         previous_task_id: plan.previousTaskId,
         next_task_id: plan.nextTaskId,
-        tasks: plan.nextRaw,
       });
       return;
     }
     const plan = planSingleMove(rawItems, groupedItems, activeId, prevItemId);
-    if (!plan) return;
-    await runOptimistic(setTempItems, plan.nextRaw, moveTask, {
-      taskId: plan.taskId,
-      prevTaskId: plan.prevTaskId,
-      nextTaskId: plan.nextTaskId,
-      tasks: plan.nextRaw,
-    });
+    if (plan) moveTask(plan);
   };
 
   return { performMove };

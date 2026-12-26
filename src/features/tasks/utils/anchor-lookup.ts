@@ -35,15 +35,3 @@ export const lookupAnchorRawId = (
   if (!wrap || wrap.absorbed_task_ids.length === 0) return null;
   return wrap.absorbed_task_ids[wrap.absorbed_task_ids.length - 1];
 };
-
-export const computeRestDestIndex = (
-  rawItems: readonly ScheduledTaskAPI[],
-  spanIds: ReadonlySet<number>,
-  prevItemId: SortableId | null,
-  groupedItems: readonly ScheduledGroupedItem<ScheduledTaskAPI>[],
-): number => {
-  const restAnchor = lookupAnchorRawId(prevItemId, groupedItems);
-  if (restAnchor === null) return 0;
-  const rest = rawItems.filter((t) => !spanIds.has(t.id));
-  return rest.findIndex((t) => t.id === restAnchor) + 1;
-};
