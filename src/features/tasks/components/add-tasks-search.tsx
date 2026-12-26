@@ -7,6 +7,7 @@ import { useOnlineStatus } from "@/hooks";
 interface Props {
   autoFocus: boolean;
   onChange: (query: string) => void;
+  onKeyDown: React.KeyboardEventHandler;
   placeholder: string;
   query: string;
   ref: React.Ref<HTMLInputElement>;
@@ -15,6 +16,7 @@ interface Props {
 export const AddTasksSearch = ({
   autoFocus,
   onChange,
+  onKeyDown,
   placeholder,
   query,
   ref,
@@ -42,6 +44,7 @@ export const AddTasksSearch = ({
         placeholder={placeholder}
         displayValue={() => query}
         onChange={(event) => onChange(event.target.value)}
+        onKeyDown={onKeyDown}
         className="text-foreground placeholder:text-foreground-subtle h-full min-w-0 flex-1 border-0 bg-transparent px-2 focus:ring-0 [&::-webkit-search-cancel-button]:hidden"
       />
     </label>

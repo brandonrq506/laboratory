@@ -6,17 +6,26 @@ import { useCreateScheduledTask } from "../api/tanstack/use-create-scheduled-tas
 
 interface Props {
   activity: ActivityWithCategory;
+  pickedSeconds?: number;
   placement: TaskPlacement;
 }
 
-export const ActivityOption = ({ activity, placement }: Props) => {
+export const ActivityOption = ({
+  activity,
+  pickedSeconds,
+  placement,
+}: Props) => {
   const { mutate, reset, status } = useCreateScheduledTask();
 
   return (
     <AddableOption
+      activity={activity}
       dotStyles={getColorByName(activity.category.color).fillClass}
       name={activity.name}
-      onAdd={() => mutate({ activity, ...placement })}
+      onAdd={(expectedSeconds) =>
+        mutate({ activity, expectedSeconds, ...placement })
+      }
+      pickedSeconds={pickedSeconds}
       reset={reset}
       status={status}
     />

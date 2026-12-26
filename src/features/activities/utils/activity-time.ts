@@ -7,6 +7,7 @@ import type {
 import { minutesInHour, secondsInMinute } from "date-fns/constants";
 import { addDuration } from "./durations";
 import { convertSecondsToHHandMM } from "./convert-seconds-to-hh-and-mm";
+import { hasChangingTime } from "./has-changing-time";
 
 type SameTimeFields = Pick<
   ActivityFormValues,
@@ -24,14 +25,14 @@ export const sameTimeFieldsToMinutes = ({
   exp_time_minutes,
 }: SameTimeFields) => exp_time_hours * minutesInHour + exp_time_minutes;
 
-export const getActivityTimeFormValues = ({
-  exp_seconds,
-  exp_seconds_options,
-}: ActivityWithCategory): Partial<ActivityFormValues> => {
+export const getActivityTimeFormValues = (
+  activity: ActivityWithCategory,
+): Partial<ActivityFormValues> => {
+  const { exp_seconds, exp_seconds_options } = activity;
   const usual = exp_seconds / secondsInMinute;
   const sameTimeFields = minutesToSameTimeFields(usual);
 
-  if (exp_seconds_options.length === 0) return sameTimeFields;
+  if (!hasChangingTime(activity)) return sameTimeFields;
 
   return {
     ...sameTimeFields,
