@@ -1,8 +1,8 @@
+import { ProtectiveModal } from "@/components/core";
 import { useDeleteActivity } from "../api/tanstack/use-delete-activity";
 
-import { Button, ConfirmationModal } from "@/components/core";
-import { CANCEL, CONFIRM, DELETE } from "@/constants/actions";
 import { ACTIVITY } from "@/constants/entities";
+import { DELETE } from "@/constants/actions";
 
 import type { ActivityWithCategory } from "../types/activity";
 
@@ -22,29 +22,14 @@ export const DeleteActivityDialog = ({ isOpen, onClose, activity }: Props) => {
   };
 
   return (
-    <ConfirmationModal
+    <ProtectiveModal
       isOpen={isOpen}
       onClose={onClose}
-      icon="danger"
+      onConfirm={handleDelete}
+      confirmValue={activity.display_name.trim() || activity.name}
+      isPending={isPending}
       title={`${DELETE} ${ACTIVITY}`}
-      description={`Are you sure you want to delete "${activity.display_name}"?`}
-      actions={
-        <>
-          <Button
-            variant="danger"
-            isLoading={isPending}
-            onClick={handleDelete}
-            className="inline-flex w-full justify-center sm:ml-3 sm:w-auto">
-            {CONFIRM}
-          </Button>
-          <Button
-            onClick={onClose}
-            variant="secondary"
-            className="mt-3 inline-flex w-full justify-center sm:mt-0 sm:w-auto">
-            {CANCEL}
-          </Button>
-        </>
-      }
+      description="Deleting an activity also deletes its scheduled tasks and removes it from all your routines. This action cannot be undone."
     />
   );
 };

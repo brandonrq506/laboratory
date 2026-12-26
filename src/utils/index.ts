@@ -1,3 +1,4 @@
+export { collapseWhitespace } from "./collapse-whitespace";
 export { localDateToUtc, utcToLocalDate } from "./date-conversion";
 export { floorMilliseconds } from "./floor-milliseconds";
 export { floorSeconds } from "./floor-seconds";

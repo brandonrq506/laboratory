@@ -3,6 +3,7 @@ import { useCallback, useState } from "react";
 import { Description, DialogTitle, Field, Label } from "@headlessui/react";
 import { Modal } from "./modal";
 import { StateInputText } from "@/components/form";
+import { collapseWhitespace } from "@/utils";
 
 import { CANCEL, CONFIRM } from "@/constants/actions";
 import { Button } from "../button/button";
@@ -29,7 +30,9 @@ export const ProtectiveModal = ({
   description,
 }: ProtectiveModalProps) => {
   const [confirmText, setConfirmText] = useState("");
-  const isConfirmDisabled = confirmText !== confirmValue || isPending;
+  const isNameConfirmed =
+    collapseWhitespace(confirmText) === collapseWhitespace(confirmValue);
+  const isConfirmDisabled = !isNameConfirmed || isPending;
 
   const handleClose = useCallback(() => {
     setConfirmText("");
