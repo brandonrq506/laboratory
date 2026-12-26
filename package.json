@@ -74,7 +74,7 @@
     "globals": "^17.15.0",
     "jsdom": "^31.0.1",
     "jsdom-testing-mocks": "^1.17.0",
-    "msw": "^3.0.10",
+    "msw": "^3.0.13",
     "prettier": "^3.10.2",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "tailwindcss": "^4.3.2",
