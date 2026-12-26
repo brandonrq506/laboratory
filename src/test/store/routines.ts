@@ -16,6 +16,7 @@ export const routines: RoutineWithItems[] = [
     start_time: "06:30",
     updated_at: "2025-04-10T18:23:05.736Z",
     user_id: 1,
+    parent_routines: [],
     routine_items: [
       {
         id: 1,
@@ -90,6 +91,7 @@ export const routines: RoutineWithItems[] = [
     start_time: "18:50",
     updated_at: "2025-04-10T19:18:23.972Z",
     user_id: 1,
+    parent_routines: [],
     routine_items: [
       {
         id: 5,
@@ -164,6 +166,7 @@ export const routines: RoutineWithItems[] = [
     start_time: null,
     updated_at: "2025-04-10T19:18:23.972Z",
     user_id: 1,
+    parent_routines: [],
     routine_items: [],
   },
   {
@@ -174,6 +177,7 @@ export const routines: RoutineWithItems[] = [
     start_time: "04:00",
     updated_at: "2025-04-13T17:32:36.646Z",
     user_id: 1,
+    parent_routines: [],
     routine_items: [
       {
         id: 21,
@@ -212,6 +216,7 @@ export const routines: RoutineWithItems[] = [
     start_time: "07:00",
     updated_at: "2025-12-20T15:30:00.000Z",
     user_id: 1,
+    parent_routines: [],
     routine_items: [
       {
         id: 24,
@@ -232,6 +237,7 @@ export const routines: RoutineWithItems[] = [
     start_time: "20:00",
     updated_at: "2026-01-10T10:00:00.000Z",
     user_id: 1,
+    parent_routines: [],
     routine_items: [],
   },
 ];

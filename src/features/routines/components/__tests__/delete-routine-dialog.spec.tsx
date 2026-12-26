@@ -2,6 +2,9 @@ import { render, screen, waitFor } from "@/test/test-utils";
 import userEvent from "@testing-library/user-event";
 
 import { DeleteRoutineDialog } from "../delete-routine-dialog";
+import { routines } from "@/test/store/routines";
+
+const [routine] = routines;
 
 describe("DeleteRoutineDialog", () => {
   it("calls onClose when cancel button is clicked", async () => {
@@ -9,7 +12,7 @@ describe("DeleteRoutineDialog", () => {
     const onClose = vi.fn();
 
     render(
-      <DeleteRoutineDialog isOpen={true} onClose={onClose} routineId={1} />,
+      <DeleteRoutineDialog isOpen={true} onClose={onClose} routine={routine} />,
     );
 
     await screen.findByRole("dialog", { name: "Delete Routine" });
@@ -25,7 +28,7 @@ describe("DeleteRoutineDialog", () => {
     const onClose = vi.fn();
 
     render(
-      <DeleteRoutineDialog isOpen={true} onClose={onClose} routineId={1} />,
+      <DeleteRoutineDialog isOpen={true} onClose={onClose} routine={routine} />,
     );
 
     await screen.findByRole("dialog", { name: "Delete Routine" });

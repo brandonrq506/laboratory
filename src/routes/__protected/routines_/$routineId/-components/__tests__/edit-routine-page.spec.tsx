@@ -102,4 +102,31 @@ describe("Edit Routine page", () => {
       await screen.findByRole("heading", { name: "Hidden Routines" }),
     ).toBeVisible();
   });
+
+  it("never asks for a routine it just deleted", async () => {
+    const list = createDeferred<void>();
+    const onRoutineRequest = vi.fn();
+    server.use(
+      http.get(apiRoutes.routines, async () => {
+        await list.promise;
+        return HttpResponse.json(routines);
+      }),
+    );
+    server.events.on("request:start", ({ request }) => {
+      if (request.url.endsWith(`/routines/${hiddenRoutine.id}`))
+        onRoutineRequest(request.method);
+    });
+    const { user } = renderAppAt(`/routines/${hiddenRoutine.id}/edit/delete`);
+
+    await user.click(await screen.findByRole("button", { name: "Confirm" }));
+    await waitFor(() =>
+      expect(onRoutineRequest).toHaveBeenCalledWith("DELETE"),
+    );
+    await new Promise((resolve) => setTimeout(resolve, 100));
+    list.resolve();
+    await screen.findByRole("heading", { name: "Hidden Routines" });
+    server.events.removeAllListeners();
+
+    expect(onRoutineRequest.mock.calls.flat()).toEqual(["GET", "DELETE"]);
+  });
 });

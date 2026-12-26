@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { refreshRoutine } from "../../utils/refresh-routine";
+import { refreshRoutines } from "../../utils/refresh-routines";
 import { updateRoutine } from "../axios/update-routine";
 
 export const useUpdateRoutine = () => {
@@ -8,8 +8,8 @@ export const useUpdateRoutine = () => {
 
   return useMutation({
     mutationFn: updateRoutine,
-    onSuccess: (_, { routineId }) => {
-      refreshRoutine(queryClient, routineId);
+    onSuccess: () => {
+      refreshRoutines(queryClient);
     },
   });
 };
