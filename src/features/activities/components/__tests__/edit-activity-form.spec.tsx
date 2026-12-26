@@ -32,7 +32,7 @@ describe("EditActivityForm", () => {
     );
     const { router, user } = renderAppAt(`/activities/${activity.id}/edit`);
     await screen.findByRole("dialog", { name: "Edit Activity" });
-    const nameField = screen.getByLabelText("Name *");
+    const nameField = screen.getByLabelText("Name*");
 
     expect(nameField).toHaveValue(activity.display_name);
 

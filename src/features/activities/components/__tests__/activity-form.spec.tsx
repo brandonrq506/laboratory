@@ -28,27 +28,27 @@ describe("ActivityForm", () => {
   it("focuses on the 'Name' input by default", () => {
     renderForm();
 
-    expect(screen.getByLabelText("Name *")).toHaveFocus();
+    expect(screen.getByLabelText("Name*")).toHaveFocus();
   });
 
   it("asks only for a name, a category and an expected time", () => {
     renderForm(reading);
 
     expect(screen.getAllByRole("textbox")).toEqual([
-      screen.getByLabelText("Name *"),
+      screen.getByLabelText("Name*"),
     ]);
     expect(screen.getAllByRole("spinbutton")).toEqual([
       screen.getByLabelText("Exp. Hours"),
       screen.getByLabelText("Exp. Minutes"),
     ]);
-    expect(screen.getByLabelText("Category *")).toBeInTheDocument();
+    expect(screen.getByLabelText("Category*")).toBeInTheDocument();
   });
 
   it("shows default options when provided", () => {
     renderForm(reading);
 
-    expect(screen.getByLabelText("Name *")).toHaveValue("Reading");
-    expect(screen.getByLabelText("Category *")).toHaveTextContent("Productive");
+    expect(screen.getByLabelText("Name*")).toHaveValue("Reading");
+    expect(screen.getByLabelText("Category*")).toHaveTextContent("Productive");
     expect(screen.getByLabelText("Exp. Hours")).toHaveValue(0);
     expect(screen.getByLabelText("Exp. Minutes")).toHaveValue(30);
   });
@@ -69,7 +69,7 @@ describe("ActivityForm", () => {
   it("does not accept a name made only of spaces", async () => {
     const { onSubmit, user } = renderForm({ ...reading, display_name: "" });
 
-    await user.type(screen.getByLabelText("Name *"), "   ");
+    await user.type(screen.getByLabelText("Name*"), "   ");
     await user.click(screen.getByRole("button", { name: "Submit" }));
 
     expect(onSubmit).not.toHaveBeenCalled();

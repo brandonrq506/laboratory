@@ -36,7 +36,7 @@ describe("CreateActivityForm", () => {
   it("saves a name, a category and an expected time", async () => {
     const { created, router, user } = await openAddActivity();
 
-    await user.type(screen.getByLabelText("Name *"), "Yoga");
+    await user.type(screen.getByLabelText("Name*"), "Yoga");
     await user.click(screen.getByRole("button", { name: "Add Activity" }));
 
     await waitFor(() =>
@@ -54,7 +54,7 @@ describe("CreateActivityForm", () => {
   it("returns to the Activities page with ✕, with nothing saved", async () => {
     const { created, router, user } = await openAddActivity();
 
-    await user.type(screen.getByLabelText("Name *"), "Yoga");
+    await user.type(screen.getByLabelText("Name*"), "Yoga");
     await user.click(screen.getByRole("button", { name: "Close" }));
 
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
