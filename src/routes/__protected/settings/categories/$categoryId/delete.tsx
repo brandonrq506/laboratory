@@ -34,7 +34,7 @@ function RouteComponent() {
       confirmValue={data.name}
       isPending={isPending}
       title="Delete Category"
-      description="Deleting a category deletes all the activities and tasks associated with it. This action cannot be undone."
+      description="Deleting a category also deletes all its activities and their scheduled tasks, and removes them from all your routines. This action cannot be undone."
     />
   );
 }

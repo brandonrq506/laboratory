@@ -42,6 +42,25 @@ describe("ProtectiveModal", () => {
     expect(screen.getByRole("button", { name: "Confirm" })).toBeEnabled();
   });
 
+  it("confirm button stays disabled on a different name", async () => {
+    const { user } = await renderProtectiveModal();
+
+    await user.type(screen.getByRole("textbox"), "My-Category");
+
+    expect(screen.getByRole("button", { name: "Confirm" })).toBeDisabled();
+  });
+
+  it("accepts the name as displayed when it has extra spaces", async () => {
+    const { user } = await renderProtectiveModal({
+      ...defaultProps,
+      confirmValue: "Deep  Work ",
+    });
+
+    await user.type(screen.getByRole("textbox"), "Deep Work");
+
+    expect(screen.getByRole("button", { name: "Confirm" })).toBeEnabled();
+  });
+
   it("calls onConfirm on confirm click after typing match", async () => {
     const onConfirm = vi.fn();
     const { user } = await renderProtectiveModal({
