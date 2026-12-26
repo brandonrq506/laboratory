@@ -4,7 +4,7 @@ import { Timer } from "../timer";
 vi.useFakeTimers();
 
 describe("Timer", () => {
-  it("turns amber past the expected end", () => {
+  it("shows negative style when past expected end", () => {
     // started 10s ago
     const startPast = new Date(Date.now() - 10_000).toISOString();
     // expired 5s ago
@@ -12,6 +12,6 @@ describe("Timer", () => {
 
     // Display minus sign
     const el = screen.getByText(/-/);
-    expect(el).toHaveClass("text-warning-text");
+    expect(el).toHaveClass("text-danger-emphasis");
   });
 });
