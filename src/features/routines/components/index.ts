@@ -1,4 +1,4 @@
-export { AddRoutineItemMenu } from "./add-routine-item-menu";
+export { AddRoutineItemsDialog } from "./add-routine-items-dialog";
 export { DeleteRoutineDialog } from "./delete-routine-dialog";
 export { DeleteRoutineItem } from "./delete-routine-item";
 export { EditRoutineForm } from "./edit-routine-form";

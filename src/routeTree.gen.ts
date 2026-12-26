@@ -40,6 +40,7 @@ import { Route as _protectedScheduledTaskIdIndexRouteImport } from "./routes/__p
 import { Route as _protectedSettingsCategoriesCategoryIdRouteRouteImport } from "./routes/__protected/settings/categories/$categoryId/route";
 import { Route as _protectedSettingsCategoriesNewRouteImport } from "./routes/__protected/settings/categories/new";
 import { Route as _protectedTimerTaskIdEditRouteImport } from "./routes/__protected/timer/$taskId/edit";
+import { Route as _protectedRoutinesRoutineIdEditAddRouteImport } from "./routes/__protected/routines_/$routineId/edit/add";
 import { Route as _protectedRoutinesRoutineIdEditDeleteRouteImport } from "./routes/__protected/routines_/$routineId/edit/delete";
 import { Route as _protectedSettingsCategoriesCategoryIdDeleteRouteImport } from "./routes/__protected/settings/categories/$categoryId/delete";
 import { Route as _protectedSettingsCategoriesCategoryIdEditRouteImport } from "./routes/__protected/settings/categories/$categoryId/edit";
@@ -216,6 +217,12 @@ const _protectedTimerTaskIdEditRoute =
     path: "/edit",
     getParentRoute: () => _protectedTimerTaskIdRouteRoute,
   } as any);
+const _protectedRoutinesRoutineIdEditAddRoute =
+  _protectedRoutinesRoutineIdEditAddRouteImport.update({
+    id: "/add",
+    path: "/add",
+    getParentRoute: () => _protectedRoutinesRoutineIdEditRoute,
+  } as any);
 const _protectedRoutinesRoutineIdEditDeleteRoute =
   _protectedRoutinesRoutineIdEditDeleteRouteImport.update({
     id: "/delete",
@@ -266,6 +273,7 @@ export interface FileRoutesByFullPath {
   "/activities/$activityId/": typeof _protectedActivitiesActivityIdIndexRoute;
   "/history/$taskId/": typeof _protectedHistoryTaskIdIndexRoute;
   "/scheduled/$taskId/": typeof _protectedScheduledTaskIdIndexRoute;
+  "/routines/$routineId/edit/add": typeof _protectedRoutinesRoutineIdEditAddRoute;
   "/routines/$routineId/edit/delete": typeof _protectedRoutinesRoutineIdEditDeleteRoute;
   "/settings/categories/$categoryId/delete": typeof _protectedSettingsCategoriesCategoryIdDeleteRoute;
   "/settings/categories/$categoryId/edit": typeof _protectedSettingsCategoriesCategoryIdEditRoute;
@@ -297,6 +305,7 @@ export interface FileRoutesByTo {
   "/activities/$activityId": typeof _protectedActivitiesActivityIdIndexRoute;
   "/history/$taskId": typeof _protectedHistoryTaskIdIndexRoute;
   "/scheduled/$taskId": typeof _protectedScheduledTaskIdIndexRoute;
+  "/routines/$routineId/edit/add": typeof _protectedRoutinesRoutineIdEditAddRoute;
   "/routines/$routineId/edit/delete": typeof _protectedRoutinesRoutineIdEditDeleteRoute;
   "/settings/categories/$categoryId/delete": typeof _protectedSettingsCategoriesCategoryIdDeleteRoute;
   "/settings/categories/$categoryId/edit": typeof _protectedSettingsCategoriesCategoryIdEditRoute;
@@ -334,6 +343,7 @@ export interface FileRoutesById {
   "/__protected/activities/$activityId/": typeof _protectedActivitiesActivityIdIndexRoute;
   "/__protected/history/$taskId/": typeof _protectedHistoryTaskIdIndexRoute;
   "/__protected/scheduled/$taskId/": typeof _protectedScheduledTaskIdIndexRoute;
+  "/__protected/routines_/$routineId/edit/add": typeof _protectedRoutinesRoutineIdEditAddRoute;
   "/__protected/routines_/$routineId/edit/delete": typeof _protectedRoutinesRoutineIdEditDeleteRoute;
   "/__protected/settings/categories/$categoryId/delete": typeof _protectedSettingsCategoriesCategoryIdDeleteRoute;
   "/__protected/settings/categories/$categoryId/edit": typeof _protectedSettingsCategoriesCategoryIdEditRoute;
@@ -371,6 +381,7 @@ export interface FileRouteTypes {
     | "/activities/$activityId/"
     | "/history/$taskId/"
     | "/scheduled/$taskId/"
+    | "/routines/$routineId/edit/add"
     | "/routines/$routineId/edit/delete"
     | "/settings/categories/$categoryId/delete"
     | "/settings/categories/$categoryId/edit";
@@ -402,6 +413,7 @@ export interface FileRouteTypes {
     | "/activities/$activityId"
     | "/history/$taskId"
     | "/scheduled/$taskId"
+    | "/routines/$routineId/edit/add"
     | "/routines/$routineId/edit/delete"
     | "/settings/categories/$categoryId/delete"
     | "/settings/categories/$categoryId/edit";
@@ -438,6 +450,7 @@ export interface FileRouteTypes {
     | "/__protected/activities/$activityId/"
     | "/__protected/history/$taskId/"
     | "/__protected/scheduled/$taskId/"
+    | "/__protected/routines_/$routineId/edit/add"
     | "/__protected/routines_/$routineId/edit/delete"
     | "/__protected/settings/categories/$categoryId/delete"
     | "/__protected/settings/categories/$categoryId/edit";
@@ -667,6 +680,13 @@ declare module "@tanstack/react-router" {
       preLoaderRoute: typeof _protectedTimerTaskIdEditRouteImport;
       parentRoute: typeof _protectedTimerTaskIdRouteRoute;
     };
+    "/__protected/routines_/$routineId/edit/add": {
+      id: "/__protected/routines_/$routineId/edit/add";
+      path: "/add";
+      fullPath: "/routines/$routineId/edit/add";
+      preLoaderRoute: typeof _protectedRoutinesRoutineIdEditAddRouteImport;
+      parentRoute: typeof _protectedRoutinesRoutineIdEditRoute;
+    };
     "/__protected/routines_/$routineId/edit/delete": {
       id: "/__protected/routines_/$routineId/edit/delete";
       path: "/delete";
@@ -889,11 +909,14 @@ const _protectedTimerRouteRouteWithChildren =
   _protectedTimerRouteRoute._addFileChildren(_protectedTimerRouteRouteChildren);
 
 interface _protectedRoutinesRoutineIdEditRouteChildren {
+  _protectedRoutinesRoutineIdEditAddRoute: typeof _protectedRoutinesRoutineIdEditAddRoute;
   _protectedRoutinesRoutineIdEditDeleteRoute: typeof _protectedRoutinesRoutineIdEditDeleteRoute;
 }
 
 const _protectedRoutinesRoutineIdEditRouteChildren: _protectedRoutinesRoutineIdEditRouteChildren =
   {
+    _protectedRoutinesRoutineIdEditAddRoute:
+      _protectedRoutinesRoutineIdEditAddRoute,
     _protectedRoutinesRoutineIdEditDeleteRoute:
       _protectedRoutinesRoutineIdEditDeleteRoute,
   };

@@ -7,6 +7,7 @@ export const useMoveRoutineItem = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
+    scope: { id: "routine-item-order" },
     mutationFn: moveRoutineItem,
     onSettled: (_, __, { routine_id }) =>
       refreshRoutine(queryClient, routine_id),

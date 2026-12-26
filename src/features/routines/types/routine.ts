@@ -1,4 +1,5 @@
 import type { BaseEntity } from "@/types/core";
+import type { InsertMode } from "@/features/tasks/types/task";
 
 type Digit = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9";
 type Hour = `${"0" | "1"}${Digit}` | `2${"0" | "1" | "2" | "3"}`;
@@ -55,3 +56,21 @@ export interface RoutineNestableCandidate {
   id: number;
   name: string;
 }
+
+interface BaseCreateRoutineItemPayload {
+  insertMode: InsertMode;
+  routineId: number;
+}
+
+interface CreateRoutineActivityPayload extends BaseCreateRoutineItemPayload {
+  activityId: number;
+  nestedRoutineId?: never;
+}
+
+interface CreateNestedRoutineItemPayload extends BaseCreateRoutineItemPayload {
+  nestedRoutineId: number;
+  activityId?: never;
+}
+
+export type CreateRoutineItemPayload =
+  CreateRoutineActivityPayload | CreateNestedRoutineItemPayload;

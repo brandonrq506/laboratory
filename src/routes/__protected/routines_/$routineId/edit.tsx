@@ -7,8 +7,8 @@ import {
 import { routineByIdQueryOptions } from "@/features/routines/api/queries";
 import { useNavigateBack } from "@/hooks";
 
+import { AddLink, Button } from "@/components/core";
 import {
-  AddRoutineItemMenu,
   EditRoutineForm,
   RoutineItemList,
 } from "@/features/routines/components";
@@ -16,11 +16,11 @@ import {
   PageHeaderWithActions,
   SectionHeaderWithAction,
 } from "@/components/layout";
-import { Button } from "@/components/core";
 import { ChevronLeftIcon } from "@heroicons/react/24/outline";
 import { EditRoutineActions } from "./-components/edit-routine-actions";
 
-import { ROUTINE, ROUTINES } from "@/constants/entities";
+import { ITEMS, ROUTINE, ROUTINES } from "@/constants/entities";
+import { ADD } from "@/constants/actions";
 
 export const Route = createFileRoute("/__protected/routines_/$routineId/edit")({
   params: validateIdParam("routineId"),
@@ -63,7 +63,13 @@ function RouteComponent() {
       <SectionHeaderWithAction
         title="Activities"
         className="mt-6 pr-2.5"
-        action={<AddRoutineItemMenu routineId={routineId} />}
+        action={
+          <AddLink
+            to="/routines/$routineId/edit/add"
+            params={{ routineId }}
+            aria-label={`${ADD} ${ITEMS}`}
+          />
+        }
       />
       <RoutineItemList />
       <Outlet />
