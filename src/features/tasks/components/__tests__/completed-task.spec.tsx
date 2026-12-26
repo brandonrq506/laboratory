@@ -1,9 +1,12 @@
 import { render, screen } from "@/test/test-utils";
 import { CompletedTask } from "../completed-task";
 
+import {
+  makeCompletedDay,
+  withChangingTime,
+} from "@/test/utils/make-completed-task";
 import { MINUS_SIGN } from "../../constants/performance";
 import { completedTasks } from "@/test/store/tasks";
-import { makeCompletedDay } from "@/test/utils/make-completed-task";
 
 import type * as TanStackReactRouter from "@tanstack/react-router";
 
@@ -80,6 +83,26 @@ describe("CompletedTask", () => {
       "text-warning-text",
     );
   });
+
+  it.each([-10, 10])(
+    "shows the planned time instead of a judgment when its activity's time changes (%sm)",
+    (minutes) => {
+      const [task] = withChangingTime(makeCompletedDay([minutes]));
+
+      render(
+        <CompletedTask
+          task={task}
+          linkProps={{ to: "/timer/$taskId/edit", params: { taskId: task.id } }}
+        />,
+      );
+
+      expect(screen.getByText(/^planned/)).toHaveTextContent(
+        "planned 30m30 minutes",
+      );
+      expect(screen.getByText("30 minutes")).toHaveClass("sr-only");
+      expect(screen.queryByText(/ahead|late/i)).toBeNull();
+    },
+  );
 
   it("keeps the minutes won after its activity's expected time changes", () => {
     const task = completedTasks[2];

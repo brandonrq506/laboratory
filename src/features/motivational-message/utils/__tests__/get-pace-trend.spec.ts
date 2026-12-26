@@ -2,9 +2,12 @@ import {
   PACE_TREND_MIN_GAP_MINUTES,
   PACE_TREND_MIN_TASKS,
 } from "../../constants/pace-trend";
+import {
+  makeCompletedDay,
+  withChangingTime,
+} from "@/test/utils/make-completed-task";
 import { PACE_TREND } from "../../types/pace-trend";
 import { getPaceTrend } from "../get-pace-trend";
-import { makeCompletedDay } from "@/test/utils/make-completed-task";
 
 describe("getPaceTrend", () => {
   it(`returns null with fewer than ${PACE_TREND_MIN_TASKS} tasks`, () => {
@@ -39,6 +42,23 @@ describe("getPaceTrend", () => {
     );
     expect(getPaceTrend(makeCompletedDay([16, 0, 0, 7, 0, 0]))).toBe(
       PACE_TREND.SLOWING_DOWN,
+    );
+  });
+
+  it("ignores tasks whose time changes", () => {
+    const day = makeCompletedDay([5, 5, 5, 5, -70, -70, -70]);
+    const judged = day.slice(0, PACE_TREND_MIN_TASKS);
+    const workouts = withChangingTime(day.slice(PACE_TREND_MIN_TASKS));
+
+    expect(getPaceTrend(day)).toBe(PACE_TREND.SLOWING_DOWN);
+    expect(getPaceTrend([...judged, ...workouts])).toBeNull();
+  });
+
+  it("needs enough tasks besides the ones whose time changes", () => {
+    const [workout, ...judged] = makeCompletedDay([-15, -15, 5, 5]);
+
+    expect(getPaceTrend([...withChangingTime([workout]), ...judged])).toBe(
+      null,
     );
   });
 
