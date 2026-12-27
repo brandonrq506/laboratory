@@ -11,19 +11,21 @@ vi.mock("@/libs/tanstack-devtools", () => ({
   TanStackDevtoolsWrapper: () => null,
 }));
 
-const answerRenewalWith = (answer: () => Response | Promise<Response>) =>
-  server.use(http.post(apiRoutes.refreshSession, answer));
+const answerRenewalWith = (
+  answer: () => Response | Promise<Response>,
+  options?: { once: boolean },
+) => server.use(http.post(apiRoutes.refreshSession, answer, options));
 
 const acceptRenewal = () =>
   answerRenewalWith(() => HttpResponse.json({ access_token: "token" }));
 
 const dropRenewal = () => answerRenewalWith(() => HttpResponse.error());
 
-const rejectRenewal = () => {
+const rejectRenewal = (options?: { once: boolean }) => {
   const rejection = vi.fn(() =>
     HttpResponse.json({ error: "Invalid refresh token" }, { status: 401 }),
   );
-  answerRenewalWith(rejection);
+  answerRenewalWith(rejection, options);
 
   return rejection;
 };
@@ -129,14 +131,11 @@ describe("Moving to another page when the access token expired", () => {
   });
 
   it("asks to log in after a rejected session, even if another tab signed in since", async () => {
-    const { user, openCategories } = await openAccountPage();
+    const { openCategories } = await openAccountPage();
     rejectNextCategoriesRequest();
-    rejectRenewal();
+    rejectRenewal({ once: true });
 
     await openCategories();
-    const tryAgain = await screen.findByRole("button", { name: "Try again" });
-    acceptRenewal();
-    await user.click(tryAgain);
 
     expect(
       await screen.findByRole("heading", { name: "Login" }),

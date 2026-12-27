@@ -16,7 +16,7 @@ export const renderAppAt = (url: string) => {
     isAuth: true,
     isLoading: false,
     login: () => {},
-    logout: () => {},
+    logout: () => Promise.resolve(),
     ensureSession: () => Promise.resolve(true),
   };
   const router = createRouter({

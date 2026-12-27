@@ -60,18 +60,16 @@ declare module "@tanstack/react-router" {
 
 function InnerApp() {
   const auth = useAuth();
-  return (
-    <QueryClientProvider client={queryClient}>
-      <RouterProvider router={router} context={{ auth }} />
-    </QueryClientProvider>
-  );
+  return <RouterProvider router={router} context={{ auth }} />;
 }
 
 export function App() {
   return (
-    <AuthProvider>
-      <InnerApp />
-    </AuthProvider>
+    <QueryClientProvider client={queryClient}>
+      <AuthProvider router={router}>
+        <InnerApp />
+      </AuthProvider>
+    </QueryClientProvider>
   );
 }
 

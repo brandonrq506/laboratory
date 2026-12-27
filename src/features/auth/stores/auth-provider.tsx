@@ -6,40 +6,58 @@ import {
   useState,
 } from "react";
 import {
+  endSession,
   isSessionRejected,
   refreshAccessToken,
   setAccessToken,
   setLogoutHandler,
 } from "@/libs/auth-interceptors";
+import type { AnyRouter } from "@tanstack/react-router";
 import { AuthContext } from "./auth-context";
 import { FullScreenLoading } from "@/components/core";
 import type { SessionStatus } from "./auth-context-type";
 import { clearPreferencesFromLocalStorage } from "@/features/user-preferences/utils/local-storage";
-import { queryClient } from "@/libs/tanstack-query/query-client";
+import { flushSync } from "react-dom";
+import { useQueryClient } from "@tanstack/react-query";
 import { userPreferencesOptions } from "@/features/user-preferences/api/queries";
 
-export const AuthProvider = ({ children }: PropsWithChildren) => {
+interface AuthProviderProps extends PropsWithChildren {
+  router: Pick<AnyRouter, "clearCache" | "invalidate">;
+}
+
+export const AuthProvider = ({ children, router }: AuthProviderProps) => {
+  const queryClient = useQueryClient();
   const [sessionStatus, setSessionStatus] = useState<SessionStatus>("unknown");
   const [isLoading, setIsLoading] = useState(true);
   const hasAttemptedRefresh = useRef(false);
 
-  const login = useCallback((accessToken: string) => {
-    /* Drop the previous account's cached preferences before this one loads. */
-    queryClient.removeQueries(userPreferencesOptions());
-    clearPreferencesFromLocalStorage();
-    setAccessToken(accessToken);
-    setSessionStatus("active");
-  }, []);
+  const login = useCallback(
+    (accessToken: string) => {
+      /* Drop the previous account's cached preferences before this one loads. */
+      void queryClient.resetQueries(userPreferencesOptions());
+      clearPreferencesFromLocalStorage();
+      setAccessToken(accessToken);
+      setSessionStatus("active");
+    },
+    [queryClient],
+  );
 
-  const logout = useCallback(() => {
+  const logout = useCallback(async () => {
+    if (sessionStatus === "ended") return;
+
     /*
       The cached blob is deliberately kept so the sign-in screen still paints the
       last theme before React loads. `login` clears it for the next account.
     */
-    queryClient.removeQueries(userPreferencesOptions());
-    setAccessToken(null);
-    setSessionStatus("ended");
-  }, []);
+    endSession();
+    flushSync(() => setSessionStatus("ended"));
+
+    await router.invalidate();
+
+    router.clearCache();
+    queryClient.getMutationCache().clear();
+    await queryClient.resetQueries();
+  }, [queryClient, router, sessionStatus]);
 
   const ensureSession = useCallback(async () => {
     if (sessionStatus !== "unknown") return sessionStatus === "active";

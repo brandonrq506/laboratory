@@ -1,4 +1,4 @@
-import { act, render, screen, waitFor } from "@/test/test-utils";
+import { render, screen } from "@/test/test-utils";
 import userEvent from "@testing-library/user-event";
 
 import {
@@ -21,17 +21,15 @@ vi.mock("@/features/auth/api/tanstack/use-logout", () => ({
 describe("LogoutButton", () => {
   afterEach(() => vi.restoreAllMocks());
 
-  it("invalidates route data and navigates to login after logout completes", async () => {
+  it("opens the login page after logout completes", async () => {
     const user = userEvent.setup();
     const logout = createDeferred<void>();
     mutateAsync.mockReturnValue(logout.promise);
 
     const rootRoute = createRootRoute();
-    const loader = vi.fn<() => Promise<void>>().mockResolvedValue(undefined);
     const protectedRoute = createRoute({
       getParentRoute: () => rootRoute,
       path: "/activities",
-      loader,
       component: LogoutButton,
     });
     const loginRoute = createRoute({
@@ -51,21 +49,14 @@ describe("LogoutButton", () => {
     const button = await screen.findByRole("button", {
       name: /logout button/i,
     });
-    const invalidate = vi.spyOn(router, "invalidate");
 
     await user.click(button);
 
     expect(mutateAsync).toHaveBeenCalledTimes(1);
-    expect(invalidate).not.toHaveBeenCalled();
     expect(router.state.location.pathname).toBe("/activities");
 
-    await act(async () => {
-      logout.resolve();
-      await logout.promise;
-    });
+    logout.resolve();
 
-    await waitFor(() => expect(invalidate).toHaveBeenCalledTimes(1));
-    expect(loader).toHaveBeenCalledTimes(2);
     expect(
       await screen.findByRole("heading", { name: "Login" }),
     ).toBeInTheDocument();

@@ -6,10 +6,12 @@ import { apiRoutes } from "@/test/handlers/api-routes";
 import { server } from "@/test/server";
 import userEvent from "@testing-library/user-event";
 
+const router = { clearCache: vi.fn(), invalidate: vi.fn() };
+
 describe("LoginForm", () => {
   it("focuses on the 'Email' input by default", async () => {
     render(
-      <AuthProvider>
+      <AuthProvider router={router}>
         <LoginForm onLoginSuccess={async () => {}} />
       </AuthProvider>,
     );
@@ -21,7 +23,7 @@ describe("LoginForm", () => {
     const user = userEvent.setup();
 
     render(
-      <AuthProvider>
+      <AuthProvider router={router}>
         <LoginForm onLoginSuccess={async () => {}} />
       </AuthProvider>,
     );
@@ -38,7 +40,7 @@ describe("LoginForm", () => {
     const user = userEvent.setup();
 
     render(
-      <AuthProvider>
+      <AuthProvider router={router}>
         <LoginForm onLoginSuccess={async () => {}} />
       </AuthProvider>,
     );
@@ -63,7 +65,7 @@ describe("LoginForm", () => {
     );
 
     render(
-      <AuthProvider>
+      <AuthProvider router={router}>
         <LoginForm onLoginSuccess={onLoginSuccess} />
       </AuthProvider>,
     );
@@ -87,7 +89,7 @@ describe("LoginForm", () => {
     );
 
     render(
-      <AuthProvider>
+      <AuthProvider router={router}>
         <LoginForm onLoginSuccess={onLoginSuccess} />
       </AuthProvider>,
     );
