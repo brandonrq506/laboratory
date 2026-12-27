@@ -23,11 +23,11 @@ export const renderAppWithRealAuthAt = (url: string) => {
   );
 
   render(
-    <AuthProvider>
+    <AuthProvider router={router}>
       <App />
     </AuthProvider>,
     { wrapper: createQueryWrapper(queryClient) },
   );
 
-  return { router, user: userEvent.setup() };
+  return { queryClient, router, user: userEvent.setup() };
 };

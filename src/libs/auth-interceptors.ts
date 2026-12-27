@@ -11,18 +11,26 @@ declare module "axios" {
   interface AxiosRequestConfig {
     _retry?: boolean;
     _skipAuthRefresh?: boolean;
+    _sessionId?: number;
   }
 }
 
 const BEARER_PREFIX = "Bearer ";
 
 let accessToken: string | null = null;
+let currentSessionId = 0;
 let logoutHandler: () => void = () => {};
 // A single in-flight refresh shared by every request that 401s concurrently.
 let refreshPromise: Promise<string> | null = null;
 
 export const setAccessToken = (token: string | null) => {
   accessToken = token;
+};
+
+export const endSession = () => {
+  accessToken = null;
+  refreshPromise = null;
+  currentSessionId += 1;
 };
 
 export const setLogoutHandler = (handler: () => void) => {
@@ -117,14 +125,27 @@ const handleResponseError = async (error: AxiosError) => {
   }
 };
 
+const neverAnswer = () => new Promise<never>(() => {});
+
+const isFromEndedSession = (config?: InternalAxiosRequestConfig) =>
+  config !== undefined && config._sessionId !== currentSessionId;
+
 apiV1.interceptors.request.use((config) => {
+  config._sessionId = currentSessionId;
   if (accessToken) {
     config.headers.set("Authorization", `${BEARER_PREFIX}${accessToken}`);
   }
   return config;
 });
 
-apiV1.interceptors.response.use((response) => response, handleResponseError);
+apiV1.interceptors.response.use(
+  (response) =>
+    isFromEndedSession(response.config) ? neverAnswer() : response,
+  (error: AxiosError) =>
+    isFromEndedSession(error.config)
+      ? neverAnswer()
+      : handleResponseError(error),
+);
 
 export const resetInterceptors = () => {
   accessToken = null;

@@ -4,6 +4,6 @@ export type AuthContextType = {
   isAuth: boolean;
   isLoading: boolean;
   login: (accessToken: string) => void;
-  logout: () => void;
+  logout: () => Promise<void>;
   ensureSession: () => Promise<boolean>;
 };
