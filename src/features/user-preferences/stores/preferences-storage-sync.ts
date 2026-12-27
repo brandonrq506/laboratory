@@ -19,9 +19,8 @@ export const startPreferencesStorageSync = (client: QueryClient) => {
 
   const unsubscribeCache = client.getQueryCache().subscribe((event) => {
     /*
-      Removals are ignored so signing out cannot resurrect the entry between
-      `removeQueries` and `clearPreferencesFromLocalStorage`, and so cache
-      eviction never decides what the next cold start paints.
+      Removals are ignored so cache eviction never decides what the next cold
+      start paints.
     */
     if (event.query.queryHash !== queryHash || event.type === "removed") return;
 
