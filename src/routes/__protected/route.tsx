@@ -1,17 +1,19 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
+import { FullScreenLoading } from "@/components/core";
 import { MainLayout } from "@/components/layout";
 
 export const Route = createFileRoute("/__protected")({
-  beforeLoad: ({ context, location }) => {
-    if (!context.auth.isAuth) {
-      throw redirect({
-        to: "/login",
-        search: {
-          redirect: location.href,
-        },
-      });
-    }
+  beforeLoad: async ({ context: { auth }, location }) => {
+    if (await auth.ensureSession()) return;
+
+    throw redirect({
+      to: "/login",
+      search: {
+        redirect: location.href,
+      },
+    });
   },
+  pendingComponent: FullScreenLoading,
   component: RouteComponent,
 });
 

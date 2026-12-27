@@ -1,45 +1,13 @@
-import { AuthProvider, useAuth } from "@/features/auth/stores";
 import { HttpResponse, http } from "msw";
-import {
-  RouterProvider,
-  createMemoryHistory,
-  createRouter,
-} from "@tanstack/react-router";
-import { render, screen, waitFor } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
+import { screen, waitFor } from "@/test/test-utils";
 
-import {
-  createQueryWrapper,
-  createTestQueryClient,
-} from "@/test/utils/query-client";
 import { apiRoutes } from "@/test/handlers/api-routes";
-import { routeTree } from "@/routeTree.gen";
+import { renderAppWithRealAuthAt } from "@/test/utils/render-app-with-real-auth-at";
 import { server } from "@/test/server";
 
 vi.mock("@/libs/tanstack-devtools", () => ({
   TanStackDevtoolsWrapper: () => null,
 }));
-
-const renderSignedOutAt = (url: string) => {
-  const queryClient = createTestQueryClient();
-  const router = createRouter({
-    routeTree,
-    history: createMemoryHistory({ initialEntries: [url] }),
-    context: { queryClient, auth: undefined! },
-  });
-  const App = () => (
-    <RouterProvider router={router} context={{ auth: useAuth() }} />
-  );
-
-  render(
-    <AuthProvider>
-      <App />
-    </AuthProvider>,
-    { wrapper: createQueryWrapper(queryClient) },
-  );
-
-  return { router, user: userEvent.setup() };
-};
 
 beforeEach(() => {
   vi.spyOn(window, "scrollTo").mockImplementation(() => {});
@@ -54,7 +22,7 @@ describe("Login page", () => {
         HttpResponse.json({ access_token: "token" }, { status: 201 }),
       ),
     );
-    const { router, user } = renderSignedOutAt("/timer/new");
+    const { router, user } = renderAppWithRealAuthAt("/timer/new");
 
     await user.type(await screen.findByLabelText("Email"), "user@example.com");
     await user.type(screen.getByLabelText("Password"), "password");

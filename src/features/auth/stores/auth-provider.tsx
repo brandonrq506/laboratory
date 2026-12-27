@@ -6,18 +6,20 @@ import {
   useState,
 } from "react";
 import {
+  isSessionRejected,
   refreshAccessToken,
   setAccessToken,
   setLogoutHandler,
 } from "@/libs/auth-interceptors";
 import { AuthContext } from "./auth-context";
-import { Loading } from "@/components/core";
+import { FullScreenLoading } from "@/components/core";
+import type { SessionStatus } from "./auth-context-type";
 import { clearPreferencesFromLocalStorage } from "@/features/user-preferences/utils/local-storage";
 import { queryClient } from "@/libs/tanstack-query/query-client";
 import { userPreferencesOptions } from "@/features/user-preferences/api/queries";
 
 export const AuthProvider = ({ children }: PropsWithChildren) => {
-  const [isAuth, setIsAuth] = useState(false);
+  const [sessionStatus, setSessionStatus] = useState<SessionStatus>("unknown");
   const [isLoading, setIsLoading] = useState(true);
   const hasAttemptedRefresh = useRef(false);
 
@@ -26,7 +28,7 @@ export const AuthProvider = ({ children }: PropsWithChildren) => {
     queryClient.removeQueries(userPreferencesOptions());
     clearPreferencesFromLocalStorage();
     setAccessToken(accessToken);
-    setIsAuth(true);
+    setSessionStatus("active");
   }, []);
 
   const logout = useCallback(() => {
@@ -36,8 +38,24 @@ export const AuthProvider = ({ children }: PropsWithChildren) => {
     */
     queryClient.removeQueries(userPreferencesOptions());
     setAccessToken(null);
-    setIsAuth(false);
+    setSessionStatus("ended");
   }, []);
+
+  const ensureSession = useCallback(async () => {
+    if (sessionStatus !== "unknown") return sessionStatus === "active";
+
+    try {
+      await refreshAccessToken();
+    } catch (error) {
+      if (!isSessionRejected(error)) throw error;
+
+      setSessionStatus("ended");
+      return false;
+    }
+
+    setSessionStatus("active");
+    return true;
+  }, [sessionStatus]);
 
   useEffect(() => {
     setLogoutHandler(logout);
@@ -47,25 +65,26 @@ export const AuthProvider = ({ children }: PropsWithChildren) => {
     if (hasAttemptedRefresh.current) return;
     hasAttemptedRefresh.current = true;
 
-    refreshAccessToken()
-      .then(() => setIsAuth(true))
+    ensureSession()
       .catch((error: unknown) => {
         if (import.meta.env.DEV && import.meta.env.MODE !== "test") {
           console.error("Initial token refresh failed:", error);
         }
       })
       .finally(() => setIsLoading(false));
-  }, []);
+  }, [ensureSession]);
 
-  if (isLoading)
-    return (
-      <div className="flex h-screen items-center justify-center">
-        <Loading sizeStyles="size-10" />
-      </div>
-    );
+  if (isLoading) return <FullScreenLoading />;
 
   return (
-    <AuthContext value={{ isAuth, isLoading, login, logout }}>
+    <AuthContext
+      value={{
+        isAuth: sessionStatus === "active",
+        isLoading,
+        login,
+        logout,
+        ensureSession,
+      }}>
       {children}
     </AuthContext>
   );
