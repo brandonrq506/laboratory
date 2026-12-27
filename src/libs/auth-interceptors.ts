@@ -2,6 +2,7 @@ import {
   type AxiosError,
   HttpStatusCode,
   type InternalAxiosRequestConfig,
+  isAxiosError,
 } from "axios";
 
 import { REFRESH_ENDPOINT, apiV1 } from "./axios";
@@ -51,6 +52,10 @@ export const refreshAccessToken = (): Promise<string> => {
 
   return refreshPromise;
 };
+
+export const isSessionRejected = (refreshError: unknown): boolean =>
+  isAxiosError(refreshError) &&
+  refreshError.response?.status === HttpStatusCode.Unauthorized;
 
 const tokenSentWith = (config: InternalAxiosRequestConfig): string | null => {
   const header = config.headers.get("Authorization");
@@ -107,7 +112,7 @@ const handleResponseError = async (error: AxiosError) => {
     originalRequest.headers.set("Authorization", `${BEARER_PREFIX}${newToken}`);
     return apiV1(originalRequest);
   } catch (refreshError) {
-    logoutHandler();
+    if (isSessionRejected(refreshError)) logoutHandler();
     return Promise.reject(refreshError);
   }
 };
