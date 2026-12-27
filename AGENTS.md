@@ -4,6 +4,7 @@ Laboratory is a personal productivity app. This repo is its frontend; the Rails 
 
 ## Read first
 
+- **Proposing, planning or judging a feature**: `PRODUCT.md`. Update it in the same change that adds, removes or alters what the user can do.
 - **Naming** a type, util, constant or test: `GLOSSARY.md`. Use its terms over the ones it lists under _Avoid_.
 - **Typing an API request or response**: the matching serializer, controller and model in `../laboratory-api/app`. Response types and MSW mocks here are handwritten, so they can be wrong.
 - **Changing how a query or mutation fetches, caches or updates**: the current TanStack Query docs page for it. Search with `npx -y @tanstack/cli search-docs "<topic>" --library query --framework react`, pick a React guide or reference page, then read it with `npx -y @tanstack/cli doc query <path>`, where `<path>` is the URL after `/docs/`, minus any `#` anchor.
@@ -35,10 +36,10 @@ Laboratory is a personal productivity app. This repo is its frontend; the Rails 
 ## Verification
 
 1. After each step, run `npm run check:changed`. It checks types, then lints uncommitted files and runs the tests they affect.
-2. When the whole change is done, review the full diff as a refactoring pass. Then use `/code-review` and `/simplify`.
+2. When the whole change is done, review the full diff as a refactoring pass. Then use `/code-review`, and give its Standards reviewer the four `/simplify` angles too: reuse, simplification, efficiency and altitude.
 3. Finish with one passing run of `npm run linters`. It covers the whole project and also fixes formatting and lint in place.
 
 ## Pull requests
 
-- Title: `[ISSUE_NUMBER] What is different now`, such as `[1731] Now only display active routines`. Without an issue, use `[CODEX]`.
+- Title: `[ISSUE_NUMBER] What is different now`, such as `[1731] Now only display active routines`. Without an issue, use `[ad-hoc]`.
 - Body: fill in `pull_request_template.md`.

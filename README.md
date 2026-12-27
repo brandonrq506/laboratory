@@ -15,6 +15,7 @@ Personal productivity app for planning tasks, timing them and seeing how the day
 
 ## Learn more
 
+- `PRODUCT.md`: what the app is for, how it is used and what it does.
 - `GLOSSARY.md`: what the app's terms mean.
 - `docs/adr`: why past design decisions were made.
 - `AGENTS.md`: conventions for code and pull requests.
