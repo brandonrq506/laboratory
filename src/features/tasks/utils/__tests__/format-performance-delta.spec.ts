@@ -1,4 +1,4 @@
-import { MINUS_SIGN } from "../../constants/performance";
+import { MINUS_SIGN } from "@/constants/signs";
 import { formatPerformanceDelta } from "../format-performance-delta";
 
 describe("formatPerformanceDelta", () => {

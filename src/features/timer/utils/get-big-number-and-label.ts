@@ -1,5 +1,5 @@
-import { formatSixtieths } from "./format-sixtieths";
 import { minutesInHour } from "date-fns/constants";
+import { minutesToHHmm } from "@/utils";
 
 const getTextUnderNumber = (minutesLeft: number, unit: string) => {
   if (minutesLeft === 0) return "time's up";
@@ -13,14 +13,14 @@ const getTextUnderNumber = (minutesLeft: number, unit: string) => {
  *
  * @example
  * getBigNumberAndLabel(24); // { bigNumber: "24", label: "min left" }
- * getBigNumberAndLabel(-66); // { bigNumber: "1:06", label: "hours over" }
+ * getBigNumberAndLabel(-66); // { bigNumber: "01:06", label: "hours over" }
  */
 export const getBigNumberAndLabel = (minutesLeft: number) => {
   const minutes = Math.abs(minutesLeft);
   const hasHours = minutes >= minutesInHour;
 
   return {
-    bigNumber: hasHours ? formatSixtieths(minutes) : String(minutes),
+    bigNumber: hasHours ? minutesToHHmm(minutes) : String(minutes),
     label: getTextUnderNumber(minutesLeft, hasHours ? "hours" : "min"),
   };
 };

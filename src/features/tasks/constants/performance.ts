@@ -3,8 +3,6 @@ import {
   type PerformanceTier,
 } from "../types/performance-tier";
 
-export const PLUS_SIGN = "+";
-export const MINUS_SIGN = "−";
 export const MINUTE_SUFFIX = "m";
 
 export const PERFORMANCE_LABEL = {

@@ -4,7 +4,7 @@ import { Card, SectionHeaderWithAction } from "@/components/layout";
 
 import { RoutineCardItem } from "./routine-card-item";
 import { calculateTotalExpTime } from "../utils/calculate-total-exp-time";
-import { secondsToTime } from "@/utils";
+import { formatSeconds } from "@/utils";
 
 const MAX_VISIBLE_ITEMS = 5;
 
@@ -14,7 +14,7 @@ interface Props {
 
 export const RoutineCard = ({ routine }: Props) => {
   const totalExpTime = calculateTotalExpTime(routine.routine_items);
-  const totalTime = secondsToTime(totalExpTime);
+  const totalTime = formatSeconds(totalExpTime);
 
   return (
     <Card className="relative h-full w-full overflow-hidden">

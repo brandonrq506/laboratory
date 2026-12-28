@@ -58,7 +58,7 @@ describe("the expected time of the running task", () => {
     await update();
 
     await waitFor(() => expect(getRow("Study")).toHaveTextContent("45m"));
-    expect(screen.getByRole("button", { name: "5:00" })).toBeVisible();
+    expect(screen.getByRole("button", { name: "05:00" })).toBeVisible();
     expect(getRow("Work")).toHaveTextContent(minutesAfterStudyStart(45));
     await waitFor(() =>
       expect(tasks[0]).toMatchObject({

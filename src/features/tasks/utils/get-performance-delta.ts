@@ -2,7 +2,7 @@ import {
   PERFORMANCE_TIER,
   type PerformanceTier,
 } from "../types/performance-tier";
-import { secondsInMinute } from "date-fns/constants";
+import { secondsToRoundedMinutes } from "@/utils";
 
 interface Props {
   expected_seconds: number;
@@ -32,8 +32,7 @@ export function getPerformanceDelta({
   expected_seconds,
   duration_seconds,
 }: Props): PerformanceDelta {
-  const minutes =
-    Math.round((expected_seconds - duration_seconds) / secondsInMinute) || 0;
+  const minutes = secondsToRoundedMinutes(expected_seconds - duration_seconds);
 
   return { minutes, tier: getTier(minutes) };
 }

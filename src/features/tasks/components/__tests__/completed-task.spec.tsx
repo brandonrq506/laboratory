@@ -1,7 +1,7 @@
 import { render, screen } from "@/test/test-utils";
 import { CompletedTask } from "../completed-task";
 
-import { MINUS_SIGN } from "../../constants/performance";
+import { MINUS_SIGN } from "@/constants/signs";
 import { completedTasks } from "@/test/store/tasks";
 import { makeCompletedDay } from "@/test/utils/make-completed-task";
 

@@ -61,8 +61,8 @@ describe("TimerTime", () => {
   );
 
   it.each([
-    { showsTimeLeft: true, expected: "−6:10" },
-    { showsTimeLeft: false, expected: "1:06h" },
+    { showsTimeLeft: true, expected: "−06:10" },
+    { showsTimeLeft: false, expected: "01:06h" },
   ])(
     "shows $expected in red when late",
     async ({ showsTimeLeft, expected }) => {

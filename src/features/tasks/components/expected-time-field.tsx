@@ -1,5 +1,5 @@
 import { DurationButtons } from "./duration-buttons";
-import { secondsToTime } from "@/utils";
+import { formatSeconds } from "@/utils";
 
 interface Props {
   onChange: (seconds: number) => void;
@@ -12,7 +12,7 @@ export const ExpectedTimeField = ({ onChange, options, seconds }: Props) => (
     <p className="text-foreground text-sm leading-6 font-medium">
       Expected Time
       <output className="text-foreground-muted ml-2 font-normal tabular-nums">
-        {secondsToTime(seconds)}
+        {formatSeconds(seconds)}
       </output>
     </p>
     <div className="mt-2 sm:w-fit">

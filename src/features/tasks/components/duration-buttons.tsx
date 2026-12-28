@@ -1,5 +1,5 @@
 import { clsx } from "clsx";
-import { secondsInMinute } from "date-fns/constants";
+import { secondsToRoundedMinutes } from "@/utils";
 
 interface Props {
   disabled?: boolean;
@@ -18,7 +18,7 @@ export const DurationButtons = ({
 }: Props) => (
   <div role="group" aria-label={label} className="flex shrink-0 gap-1">
     {options.map((seconds) => {
-      const minutes = seconds / secondsInMinute;
+      const minutes = secondsToRoundedMinutes(seconds);
       const isSelected = seconds === selected;
 
       return (

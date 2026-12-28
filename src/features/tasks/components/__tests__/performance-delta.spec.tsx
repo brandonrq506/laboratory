@@ -1,5 +1,5 @@
 import { render, screen } from "@/test/test-utils";
-import { MINUS_SIGN } from "../../constants/performance";
+import { MINUS_SIGN } from "@/constants/signs";
 import { PERFORMANCE_TIER } from "../../types/performance-tier";
 import { PerformanceDelta } from "../performance-delta";
 
