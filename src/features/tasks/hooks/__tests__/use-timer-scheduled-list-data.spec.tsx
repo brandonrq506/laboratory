@@ -26,10 +26,6 @@ describe("useTimerScheduledListData", () => {
     vi.setSystemTime(NOW);
   });
 
-  afterEach(() => {
-    vi.useRealTimers();
-  });
-
   const renderTimerListData = async () => {
     const queryClient = createTestQueryClient();
     const { result } = renderHook(() => useTimerScheduledListData(), {

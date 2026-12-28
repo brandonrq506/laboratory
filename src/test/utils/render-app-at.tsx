@@ -3,7 +3,7 @@ import {
   createMemoryHistory,
   createRouter,
 } from "@tanstack/react-router";
-import { render } from "@testing-library/react";
+import { act, render } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 
 import { createQueryWrapper, createTestQueryClient } from "./query-client";
@@ -32,5 +32,7 @@ export const renderAppAt = (url: string) => {
     { wrapper: createQueryWrapper(queryClient) },
   );
 
-  return { router, user: userEvent.setup() };
+  const goBack = () => act(() => router.history.back());
+
+  return { goBack, router, user: userEvent.setup() };
 };

@@ -108,10 +108,6 @@ describe("TimerPanel", () => {
     vi.setSystemTime(NOW);
   });
 
-  afterEach(() => {
-    vi.useRealTimers();
-  });
-
   it("starts the picked activity and switches from the idle form to the running timer", async () => {
     const user = userEvent.setup();
     const { startBodies } = setupServer({ running: false });

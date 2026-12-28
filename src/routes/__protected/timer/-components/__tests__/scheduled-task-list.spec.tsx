@@ -97,10 +97,6 @@ describe("ScheduledTaskList with a routine group", () => {
     );
   });
 
-  afterEach(() => {
-    vi.useRealTimers();
-  });
-
   it("renders a wrap card with the routine name and the first child's EST", async () => {
     render(<ScheduledTaskList />);
 

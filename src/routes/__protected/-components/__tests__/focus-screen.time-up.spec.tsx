@@ -11,7 +11,7 @@ import {
   openFocusScreen,
   taskAfterNext,
 } from "@/test/utils/open-focus-screen";
-import { act, screen, waitFor } from "@/test/test-utils";
+import { act, fireEvent, screen, waitFor } from "@/test/test-utils";
 import { addSeconds, parseISO } from "date-fns";
 import { secondsInHour, secondsInMinute } from "date-fns/constants";
 
@@ -20,10 +20,6 @@ import { NOTIFICATION_DURATION } from "@/constants/durations";
 import { TASK_STATUS } from "@/features/tasks/types/task";
 import { apiRoutes } from "@/test/handlers/api-routes";
 import { server } from "@/test/server";
-
-vi.mock("@/libs/tanstack-devtools", () => ({
-  TanStackDevtoolsWrapper: () => null,
-}));
 
 const TWO_BEEPS = 2;
 
@@ -47,15 +43,8 @@ const openWithSecondsLeft = async (
 beforeEach(() => {
   vi.useFakeTimers({ shouldAdvanceTime: true });
   vi.stubGlobal("AudioContext", FakeAudioContext);
-  vi.spyOn(window, "scrollTo").mockImplementation(() => {});
   playTone.mockClear();
   closeAudio.mockClear();
-});
-
-afterEach(() => {
-  vi.useRealTimers();
-  vi.unstubAllGlobals();
-  vi.restoreAllMocks();
 });
 
 describe("When time is up", () => {
@@ -134,13 +123,15 @@ describe("Changes made on another device", () => {
   });
 
   it("notices a task finished just before opening, in its last seconds", async () => {
-    const { changeOnAnotherDevice, router, user } =
+    const { changeOnAnotherDevice, onRunningTaskRequest, router, user } =
       await openWithSecondsLeft(8);
     await user.click(screen.getByRole("button", { name: "Close" }));
     await screen.findByRole("heading", { name: "Scheduled Tasks" });
 
     changeOnAnotherDevice(focusedTask.id, { status: TASK_STATUS.COMPLETED });
-    await user.click(screen.getByRole("link", { name: "Open Focus Screen" }));
+    onRunningTaskRequest.mockClear();
+    fireEvent.click(screen.getByRole("link", { name: "Open Focus Screen" }));
+    await waitFor(() => expect(onRunningTaskRequest).toHaveBeenCalled());
     await passSeconds(10);
 
     expect(router.state.location.pathname).toBe("/timer");

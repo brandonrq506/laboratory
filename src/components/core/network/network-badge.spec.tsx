@@ -11,11 +11,6 @@ describe("NetworkBadge", () => {
     vi.useFakeTimers();
   });
 
-  afterEach(() => {
-    vi.useRealTimers();
-    vi.restoreAllMocks();
-  });
-
   it("dismisses a restored badge when reconnecting before the offline animation", () => {
     const animationFrames = new Map<number, FrameRequestCallback>();
     let nextAnimationFrameId = 0;

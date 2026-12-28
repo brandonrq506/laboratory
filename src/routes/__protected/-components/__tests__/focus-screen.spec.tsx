@@ -1,24 +1,5 @@
-import {
-  RUNNING_TASK_STARTED_AT,
-  findTimeLeft,
-  openFocusScreen,
-} from "@/test/utils/open-focus-screen";
-import { screen, waitFor } from "@/test/test-utils";
-
-vi.mock("@/libs/tanstack-devtools", () => ({
-  TanStackDevtoolsWrapper: () => null,
-}));
-
-beforeEach(() => {
-  vi.useFakeTimers({ toFake: ["Date"] });
-  vi.setSystemTime(RUNNING_TASK_STARTED_AT);
-  vi.spyOn(window, "scrollTo").mockImplementation(() => {});
-});
-
-afterEach(() => {
-  vi.useRealTimers();
-  vi.restoreAllMocks();
-});
+import { findTimeLeft, openFocusScreen } from "@/test/utils/open-focus-screen";
+import { screen } from "@/test/test-utils";
 
 const findTimerPage = () =>
   screen.findByRole("heading", { name: "Scheduled Tasks" });
@@ -34,12 +15,10 @@ describe("Opening and leaving the Focus Screen", () => {
   });
 
   it("shows the Timer page when its address is opened with no task running", async () => {
-    const { router } = await openFocusScreen({ running: [] });
+    const { router } = await openFocusScreen({ running: [], url: "/focus" });
 
-    await router.navigate({ to: "/focus" });
-
-    await waitFor(() => expect(router.state.location.pathname).toBe("/timer"));
     expect(await findTimerPage()).toBeVisible();
+    expect(router.state.location.pathname).toBe("/timer");
   });
 
   it("returns to the Timer page when closed, and leaves the task running", async () => {

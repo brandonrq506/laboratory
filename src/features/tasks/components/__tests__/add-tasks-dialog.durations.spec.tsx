@@ -9,10 +9,6 @@ import { renderAppAt } from "@/test/utils/render-app-at";
 import { scheduledTasks } from "@/test/store/tasks";
 import { server } from "@/test/server";
 
-vi.mock("@/libs/tanstack-devtools", () => ({
-  TanStackDevtoolsWrapper: () => null,
-}));
-
 const work = changingActivity;
 const study = { ...work, id: 91, name: "Work Study" };
 
@@ -43,12 +39,6 @@ const addedMinutes = (activityId: number, minutes?: number) => ({
   insert_mode: "append",
   ...(minutes && { expected_seconds: minutes * 60 }),
 });
-
-beforeEach(() => {
-  vi.spyOn(window, "scrollTo").mockImplementation(() => {});
-});
-
-afterEach(() => vi.restoreAllMocks());
 
 describe("AddTasksDialog durations", () => {
   it("shows an activity's own durations, with the usual one highlighted", async () => {

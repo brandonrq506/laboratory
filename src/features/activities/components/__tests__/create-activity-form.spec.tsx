@@ -7,10 +7,6 @@ import { categories } from "@/test/store/categories";
 import { renderAppAt } from "@/test/utils/render-app-at";
 import { server } from "@/test/server";
 
-vi.mock("@/libs/tanstack-devtools", () => ({
-  TanStackDevtoolsWrapper: () => null,
-}));
-
 const openAddActivity = async () => {
   const created: unknown[] = [];
   server.use(
@@ -25,12 +21,6 @@ const openAddActivity = async () => {
 
   return { ...view, created };
 };
-
-beforeEach(() => {
-  vi.spyOn(window, "scrollTo").mockImplementation(() => {});
-});
-
-afterEach(() => vi.restoreAllMocks());
 
 describe("CreateActivityForm", () => {
   it("saves a name, a category and an expected time", async () => {

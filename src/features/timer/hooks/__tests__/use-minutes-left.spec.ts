@@ -35,10 +35,6 @@ describe("useMinutesLeft", () => {
     vi.useFakeTimers();
   });
 
-  afterEach(() => {
-    vi.useRealTimers();
-  });
-
   it("rounds the time left up, and changes on the minute", () => {
     const { result } = renderMinutesLeft(10);
     expect(result.current).toBe(30);

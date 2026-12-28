@@ -33,6 +33,8 @@ Laboratory is a personal productivity app. This repo is its frontend; the Rails 
 - Specs go in a `__tests__` folder beside the code they test.
 - Import `render` and `screen` from `@/test/test-utils`, which adds the app's providers.
 - Mock the API with MSW: default handlers in `src/test/handlers`, URLs from its `api-routes.ts`, and `server.use` for one spec's special case.
+- `src/test/setup-dom.ts` unmounts the app and restores the clock, spies and stubbed globals after every test, so specs don't. Only the `node` project in `vite.config.ts`, which runs the specs of plain functions in `utils` folders, goes without it.
+- A passing run prints no warnings. Vitest hides them from agents, so check a new spec with `npx vitest run --silent=false <file>`. A `not wrapped in act` warning usually means the page kept changing with no `findBy` or `waitFor` waiting for it. Go back a page with `goBack` from `renderAppAt`.
 - Reuse the data in `src/test/store` and the helpers in `src/test/utils` before writing new ones.
 
 ## Verification

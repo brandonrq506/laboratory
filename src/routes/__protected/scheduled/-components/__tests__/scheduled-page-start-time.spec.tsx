@@ -29,7 +29,6 @@ const findFirstTask = (time: string) =>
 
 describe("scheduled page start time", () => {
   beforeEach(() => {
-    vi.spyOn(window, "scrollTo").mockImplementation(() => undefined);
     server.use(
       http.get(apiRoutes.dayWindows, () =>
         HttpResponse.json(
@@ -41,8 +40,6 @@ describe("scheduled page start time", () => {
       ),
     );
   });
-
-  afterEach(() => vi.restoreAllMocks());
 
   it.each([
     { date: TUESDAY, value: "08:00", time: "08:00 AM" },

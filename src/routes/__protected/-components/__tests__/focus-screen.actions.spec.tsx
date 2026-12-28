@@ -8,20 +8,10 @@ import {
 } from "@/test/utils/open-focus-screen";
 import { TASK_STATUS } from "@/features/tasks/types/task";
 
-vi.mock("@/libs/tanstack-devtools", () => ({
-  TanStackDevtoolsWrapper: () => null,
-}));
-
 const NOW = "2030-01-15T14:36:10.000Z";
 
 beforeEach(() => {
   vi.useFakeTimers({ now: new Date(NOW), toFake: ["Date"] });
-  vi.spyOn(window, "scrollTo").mockImplementation(() => {});
-});
-
-afterEach(() => {
-  vi.useRealTimers();
-  vi.restoreAllMocks();
 });
 
 const findFinish = () => screen.findByRole("button", { name: "Finish" });

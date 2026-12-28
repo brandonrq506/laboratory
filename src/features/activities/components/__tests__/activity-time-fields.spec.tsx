@@ -8,16 +8,6 @@ import {
 } from "@/test/utils/open-activity-form";
 import { screen } from "@/test/test-utils";
 
-vi.mock("@/libs/tanstack-devtools", () => ({
-  TanStackDevtoolsWrapper: () => null,
-}));
-
-beforeEach(() => {
-  vi.spyOn(window, "scrollTo").mockImplementation(() => {});
-});
-
-afterEach(() => vi.restoreAllMocks());
-
 describe("ActivityTimeFields", () => {
   it("starts with the same time every time", async () => {
     await openActivityForm();

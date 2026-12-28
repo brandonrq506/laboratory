@@ -10,8 +10,6 @@ const stubVisibleArea = (height: number, offsetTop = 0) => {
 };
 
 describe("useAreaAboveKeyboard", () => {
-  afterEach(() => vi.unstubAllGlobals());
-
   it("follows the visible area while the keyboard is open", () => {
     const viewport = stubVisibleArea(800);
     const { result } = renderHook(() => useAreaAboveKeyboard());

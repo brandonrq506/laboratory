@@ -26,7 +26,6 @@ const renderProtectiveModal = async (
 
 describe("ProtectiveModal", () => {
   beforeEach(() => vi.useFakeTimers());
-  afterEach(() => vi.useRealTimers());
 
   it("confirm button disabled by default", async () => {
     await renderProtectiveModal();

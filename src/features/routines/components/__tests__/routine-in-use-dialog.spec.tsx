@@ -8,10 +8,6 @@ import { routineByIdQueryOptions } from "../../api/queries";
 import { routines } from "@/test/store/routines";
 import { server } from "@/test/server";
 
-vi.mock("@/libs/tanstack-devtools", () => ({
-  TanStackDevtoolsWrapper: () => null,
-}));
-
 const [morning, workout] = routines;
 const shower = routines.find(({ name }) => name === "Shower")!;
 const morningWithOnlyShower: RoutineWithItems = {
@@ -33,11 +29,12 @@ const asParent = ({ id, name }: RoutineWithItems) => ({ id, name });
 
 const serveShower = (overrides: Partial<RoutineWithItems>) => {
   const served = { ...shower, ...overrides };
+  const servedMorning = { ...morningWithOnlyShower };
   server.use(
     http.get(apiRoutes.routine, ({ params }) =>
       Number(params.routineId) === shower.id
         ? HttpResponse.json(served)
-        : HttpResponse.json(morningWithOnlyShower),
+        : HttpResponse.json(servedMorning),
     ),
     http.patch(apiRoutes.routineHide, () => {
       served.hidden_at = "2026-12-25T00:00:00.000Z";
@@ -45,6 +42,7 @@ const serveShower = (overrides: Partial<RoutineWithItems>) => {
     }),
     http.delete(apiRoutes.routineItem, () => {
       served.parent_routines = [];
+      servedMorning.routine_items = [];
       return new HttpResponse(null, { status: 204 });
     }),
   );
@@ -63,12 +61,6 @@ const openDeleteDialog = async (dialogName: string) => {
 
   return { ...view, dialog };
 };
-
-beforeEach(() => {
-  vi.spyOn(window, "scrollTo").mockImplementation(() => {});
-});
-
-afterEach(() => vi.restoreAllMocks());
 
 describe("RoutineInUseDialog", () => {
   it("names the routines that use it instead of offering to delete", async () => {
@@ -113,7 +105,7 @@ describe("RoutineInUseDialog", () => {
 
   it("offers to delete once the last routine using it lets it go", async () => {
     serveShower({ parent_routines: [asParent(morning)] });
-    const { dialog, router, user } = await openDeleteDialog(
+    const { dialog, goBack, router, user } = await openDeleteDialog(
       "Shower is used in another routine",
     );
 
@@ -132,7 +124,7 @@ describe("RoutineInUseDialog", () => {
     await waitFor(() =>
       expect(queryClient.getQueryData(queryKey)?.parent_routines).toEqual([]),
     );
-    router.history.back();
+    goBack();
 
     expect(await screen.findByRole("dialog")).toHaveAccessibleName(
       "Delete Routine",

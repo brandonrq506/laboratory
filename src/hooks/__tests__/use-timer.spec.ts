@@ -7,10 +7,6 @@ describe("useTimer", () => {
     vi.setSystemTime(new Date("2024-01-01T10:00:00.000Z"));
   });
 
-  afterEach(() => {
-    vi.useRealTimers();
-  });
-
   it("computes remaining seconds and updates every second", () => {
     const start = "2024-01-01T10:00:00.000Z";
     const expSeconds = 10;

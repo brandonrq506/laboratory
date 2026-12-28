@@ -2,10 +2,6 @@ import { screen, waitFor } from "@/test/test-utils";
 import { createDeferred } from "@/test/utils/create-deferred";
 import { openFocusScreen } from "@/test/utils/open-focus-screen";
 
-vi.mock("@/libs/tanstack-devtools", () => ({
-  TanStackDevtoolsWrapper: () => null,
-}));
-
 const createLock = () => ({ release: vi.fn(() => Promise.resolve()) });
 
 const requestLock = vi.fn<() => Promise<ReturnType<typeof createLock>>>();
@@ -16,12 +12,10 @@ beforeEach(() => {
     configurable: true,
     value: { request: requestLock },
   });
-  vi.spyOn(window, "scrollTo").mockImplementation(() => {});
 });
 
 afterEach(() => {
   Reflect.deleteProperty(navigator, "wakeLock");
-  vi.restoreAllMocks();
 });
 
 const changeVisibility = (visibility: DocumentVisibilityState) => {

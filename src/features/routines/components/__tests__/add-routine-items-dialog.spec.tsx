@@ -9,10 +9,6 @@ import { renderAppAt } from "@/test/utils/render-app-at";
 import { routines } from "@/test/store/routines";
 import { server } from "@/test/server";
 
-vi.mock("@/libs/tanstack-devtools", () => ({
-  TanStackDevtoolsWrapper: () => null,
-}));
-
 const [morning, workout] = routines;
 const [angular, bathroom] = activities;
 const EDIT_PATH = `/routines/${morning.id}/edit`;
@@ -35,12 +31,6 @@ const openAddRoutineItemsDialog = async () => {
 
   return { ...view, added, dialog };
 };
-
-beforeEach(() => {
-  vi.spyOn(window, "scrollTo").mockImplementation(() => {});
-});
-
-afterEach(() => vi.restoreAllMocks());
 
 describe("AddRoutineItemsDialog adding", () => {
   it("adds an activity to the bottom of the routine and stays open", async () => {
@@ -171,9 +161,9 @@ describe("AddRoutineItemsDialog closing", () => {
   };
 
   it("returns to Edit Routine with the browser's Back button", async () => {
-    const { router } = await openAddRoutineItemsDialog();
+    const { goBack, router } = await openAddRoutineItemsDialog();
 
-    router.history.back();
+    goBack();
 
     await expectOnlyEditRoutineOpen(router);
   });

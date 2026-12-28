@@ -7,10 +7,6 @@ import { resetInterceptors } from "@/libs/auth-interceptors";
 import { server } from "@/test/server";
 import { temporaryRenewalFailures } from "@/test/utils/temporary-renewal-failures";
 
-vi.mock("@/libs/tanstack-devtools", () => ({
-  TanStackDevtoolsWrapper: () => null,
-}));
-
 const answerRenewalWith = (
   answer: () => Response | Promise<Response>,
   options?: { once: boolean },
@@ -42,15 +38,18 @@ const rejectNextCategoriesRequest = () =>
 const findCategoriesPage = () =>
   screen.findByRole("heading", { name: "Category Settings" });
 
+const hideConsoleErrorsAndWarnings = () => {
+  vi.spyOn(console, "error").mockImplementation(() => {});
+  vi.spyOn(console, "warn").mockImplementation(() => {});
+};
+
 beforeEach(() => {
   resetInterceptors();
-  vi.spyOn(window, "scrollTo").mockImplementation(() => {});
 });
-
-afterEach(() => vi.restoreAllMocks());
 
 describe("Opening a protected page", () => {
   it("shows the offline page without a connection, then the page once it is back", async () => {
+    hideConsoleErrorsAndWarnings();
     vi.spyOn(navigator, "onLine", "get").mockReturnValue(false);
     dropRenewal();
     const { router, user } = renderAppWithRealAuthAt("/settings/categories");
@@ -67,6 +66,7 @@ describe("Opening a protected page", () => {
   it.each(temporaryRenewalFailures)(
     "offers to try again when %s",
     async (_reason, failRenewal) => {
+      hideConsoleErrorsAndWarnings();
       answerRenewalWith(failRenewal);
       renderAppWithRealAuthAt("/settings/categories");
 
@@ -117,6 +117,7 @@ describe("Moving to another page when the access token expired", () => {
   };
 
   it("keeps the user signed in when the connection drops during the renewal", async () => {
+    hideConsoleErrorsAndWarnings();
     const { user, openCategories } = await openAccountPage();
     rejectNextCategoriesRequest();
     dropRenewal();

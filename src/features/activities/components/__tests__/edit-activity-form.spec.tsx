@@ -6,17 +6,7 @@ import { apiRoutes } from "@/test/handlers/api-routes";
 import { renderAppAt } from "@/test/utils/render-app-at";
 import { server } from "@/test/server";
 
-vi.mock("@/libs/tanstack-devtools", () => ({
-  TanStackDevtoolsWrapper: () => null,
-}));
-
 const [activity] = activities;
-
-beforeEach(() => {
-  vi.spyOn(window, "scrollTo").mockImplementation(() => {});
-});
-
-afterEach(() => vi.restoreAllMocks());
 
 describe("EditActivityForm", () => {
   it("renames the activity", async () => {
