@@ -10,7 +10,7 @@ export const applyResolvedTheme = (resolved: ResolvedTheme) => {
 
   root.classList.toggle(THEME.DARK, resolved === THEME.DARK);
   /*
-    The pre-paint script sets this inline, where it beats the `:root.dark` rule.
+    The pre-paint script sets this inline, where it beats the `.dark` rule.
     It must be kept in sync or native controls keep the previous scheme.
   */
   root.style.colorScheme = resolved;

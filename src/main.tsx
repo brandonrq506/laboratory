@@ -52,8 +52,9 @@ declare module "@tanstack/react-router" {
   interface Register {
     router: typeof router;
   }
-  // Lets modal routes declare `staticData: { modal: true }` to opt out of scroll reset.
+  // Lets routes declare `staticData`: `modal` opts out of scroll reset, and `fullScreen` out of the menu.
   interface StaticDataRouteOption {
+    fullScreen?: boolean;
     modal?: boolean;
   }
 }

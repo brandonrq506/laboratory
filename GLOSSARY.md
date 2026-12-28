@@ -32,6 +32,10 @@ _Avoid_: Presets, choices
 The Duration Option a Task gets when none is picked.
 _Avoid_: Default duration
 
+**Focus Screen**:
+A full-screen view of the Task in progress, left open and in sight so the user notices when its Expected Time is up.
+_Avoid_: Focus mode, focus page
+
 ## Planning
 
 **Expected Start**:
