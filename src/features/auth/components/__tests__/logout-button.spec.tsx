@@ -19,8 +19,6 @@ vi.mock("@/features/auth/api/tanstack/use-logout", () => ({
 }));
 
 describe("LogoutButton", () => {
-  afterEach(() => vi.restoreAllMocks());
-
   it("opens the login page after logout completes", async () => {
     const user = userEvent.setup();
     const logout = createDeferred<void>();
@@ -42,7 +40,6 @@ describe("LogoutButton", () => {
       history: createMemoryHistory({ initialEntries: ["/activities"] }),
       defaultPendingMinMs: 0,
     });
-    vi.spyOn(window, "scrollTo").mockImplementation(() => {});
 
     await router.load();
     render(<RouterProvider router={router} />);

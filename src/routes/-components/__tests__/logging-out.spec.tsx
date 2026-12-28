@@ -11,10 +11,6 @@ import { scheduledTasks } from "@/test/store/tasks";
 import { server } from "@/test/server";
 import { timerScheduledTasksQueryOptions } from "@/features/tasks/api/queries";
 
-vi.mock("@/libs/tanstack-devtools", () => ({
-  TanStackDevtoolsWrapper: () => null,
-}));
-
 const unauthorized = () =>
   HttpResponse.json({ error: "Unauthorized" }, { status: 401 });
 
@@ -101,10 +97,7 @@ const expectOnlySecondAccountsTask = async (app: App) => {
 
 beforeEach(() => {
   resetInterceptors();
-  vi.spyOn(window, "scrollTo").mockImplementation(() => {});
 });
-
-afterEach(() => vi.restoreAllMocks());
 
 const letLateAnswersArrive = () => apiV1.get("/tasks");
 

@@ -26,10 +26,6 @@ describe("InProgressTaskForm", () => {
     vi.setSystemTime(NOW);
   });
 
-  afterEach(() => {
-    vi.useRealTimers();
-  });
-
   // Catches: an In Progress Task being moved to start in the future.
   it("rejects a start time later than now and does not submit", async () => {
     const user = userEvent.setup();

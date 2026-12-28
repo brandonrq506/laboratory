@@ -7,10 +7,6 @@ import { renderAppAt } from "@/test/utils/render-app-at";
 import { routines } from "@/test/store/routines";
 import { server } from "@/test/server";
 
-vi.mock("@/libs/tanstack-devtools", () => ({
-  TanStackDevtoolsWrapper: () => null,
-}));
-
 const hiddenRoutine = routines.find(({ hidden_at }) => hidden_at !== null)!;
 
 const openHiddenRoutine = async () => {
@@ -26,12 +22,6 @@ const openHiddenRoutine = async () => {
 
   return view;
 };
-
-beforeEach(() => {
-  vi.spyOn(window, "scrollTo").mockImplementation(() => {});
-});
-
-afterEach(() => vi.restoreAllMocks());
 
 describe("Edit Routine page", () => {
   it("opens as a page of its own, not over the Routines page", async () => {
@@ -105,9 +95,11 @@ describe("Edit Routine page", () => {
 
   it("never asks for a routine it just deleted", async () => {
     const list = createDeferred<void>();
+    const onListRequest = vi.fn();
     const onRoutineRequest = vi.fn();
     server.use(
       http.get(apiRoutes.routines, async () => {
+        onListRequest();
         await list.promise;
         return HttpResponse.json(routines);
       }),
@@ -119,10 +111,7 @@ describe("Edit Routine page", () => {
     const { user } = renderAppAt(`/routines/${hiddenRoutine.id}/edit/delete`);
 
     await user.click(await screen.findByRole("button", { name: "Confirm" }));
-    await waitFor(() =>
-      expect(onRoutineRequest).toHaveBeenCalledWith("DELETE"),
-    );
-    await new Promise((resolve) => setTimeout(resolve, 100));
+    await waitFor(() => expect(onListRequest).toHaveBeenCalled());
     list.resolve();
     await screen.findByRole("heading", { name: "Hidden Routines" });
     server.events.removeAllListeners();

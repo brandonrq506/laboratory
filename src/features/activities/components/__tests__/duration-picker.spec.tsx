@@ -7,10 +7,6 @@ import {
 } from "@/test/utils/open-activity-form";
 import { screen, waitFor } from "@/test/test-utils";
 
-vi.mock("@/libs/tanstack-devtools", () => ({
-  TanStackDevtoolsWrapper: () => null,
-}));
-
 type User = Awaited<ReturnType<typeof openActivityForm>>["user"];
 
 const queryAddDuration = () =>
@@ -23,12 +19,6 @@ const typeNewDuration = async (user: User, minutes: string) => {
   await user.click(screen.getByRole("button", { name: "Add a duration" }));
   await user.keyboard(minutes);
 };
-
-beforeEach(() => {
-  vi.spyOn(window, "scrollTo").mockImplementation(() => {});
-});
-
-afterEach(() => vi.restoreAllMocks());
 
 describe("DurationPicker", () => {
   it("shows the saved durations and the usual one", async () => {

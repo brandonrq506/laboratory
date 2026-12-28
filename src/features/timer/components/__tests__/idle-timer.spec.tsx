@@ -77,10 +77,6 @@ describe("IdleTimer", () => {
       vi.setSystemTime(NOW);
     });
 
-    afterEach(() => {
-      vi.useRealTimers();
-    });
-
     it("creates and starts the selected activity with the current time floored to the second", async () => {
       const user = userEvent.setup();
       const { requests, release } = setupCreateStartServer();

@@ -22,10 +22,6 @@ describe("PerformanceSummaryCard", () => {
     vi.setSystemTime(MORNING);
   });
 
-  afterEach(() => {
-    vi.useRealTimers();
-  });
-
   it("renders net minutes and today's message with tasks", () => {
     render(<PerformanceSummaryCard tasks={TASKS} />);
 

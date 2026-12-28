@@ -122,8 +122,9 @@ describe("useUpdateTask", () => {
       wrapper: createQueryWrapper(queryClient),
     });
 
-    await result.current.mutateAsync(payload).catch(() => undefined);
+    result.current.mutate(payload);
 
+    await waitFor(() => expect(result.current.isSuccess).toBe(true));
     expect(bodies).toEqual([edit]);
   });
 });

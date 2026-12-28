@@ -9,10 +9,6 @@ import { routines } from "@/test/store/routines";
 import { secondsInMinute } from "date-fns/constants";
 import { server } from "@/test/server";
 
-vi.mock("@/libs/tanstack-devtools", () => ({
-  TanStackDevtoolsWrapper: () => null,
-}));
-
 const makeRoutine = () => {
   const [firstItem, secondItem] = routines[0].routine_items;
 
@@ -52,12 +48,6 @@ const openEditRoutine = async () => {
 
 const getWorkDuration = (name: string) =>
   getDurations("Work").getByRole("button", { name });
-
-beforeEach(() => {
-  vi.spyOn(window, "scrollTo").mockImplementation(() => {});
-});
-
-afterEach(() => vi.restoreAllMocks());
 
 describe("the duration of a routine's item", () => {
   it("is plain text, whether its activity's time changes or not", async () => {

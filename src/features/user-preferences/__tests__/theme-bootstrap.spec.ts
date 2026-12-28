@@ -25,7 +25,6 @@ beforeEach(() => {
   `;
 });
 afterEach(() => {
-  vi.restoreAllMocks();
   systemTheme.restore();
 });
 

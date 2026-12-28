@@ -44,10 +44,6 @@ describe("TimerTime", () => {
     vi.useFakeTimers({ toFake: ["Date"] });
   });
 
-  afterEach(() => {
-    vi.useRealTimers();
-  });
-
   it.each([
     { showsTimeLeft: true, expected: "24:10" },
     { showsTimeLeft: false, expected: "35:50" },

@@ -15,18 +15,8 @@ import { parseISO } from "date-fns";
 import { secondsInMinute } from "date-fns/constants";
 import { server } from "@/test/server";
 
-vi.mock("@/libs/tanstack-devtools", () => ({
-  TanStackDevtoolsWrapper: () => null,
-}));
-
 beforeEach(() => {
   vi.useFakeTimers({ now: parseISO(STUDY_START), toFake: ["Date"] });
-  vi.spyOn(window, "scrollTo").mockImplementation(() => {});
-});
-
-afterEach(() => {
-  vi.useRealTimers();
-  vi.restoreAllMocks();
 });
 
 const getOptions = () =>

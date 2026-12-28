@@ -53,10 +53,6 @@ describe("ScheduledTaskList actions", () => {
     vi.setSystemTime(NOW);
   });
 
-  afterEach(() => {
-    vi.useRealTimers();
-  });
-
   describe("task action button", () => {
     it("starts the task: sends it as in progress and removes its row before the response", async () => {
       setupTasksServer({ scheduled: [first, second] });

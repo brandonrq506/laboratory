@@ -11,16 +11,6 @@ import { renderAppWithRealAuthAt } from "@/test/utils/render-app-with-real-auth-
 import { savePreferencesToLocalStorage } from "@/features/user-preferences/utils/local-storage";
 import { server } from "@/test/server";
 
-vi.mock("@/libs/tanstack-devtools", () => ({
-  TanStackDevtoolsWrapper: () => null,
-}));
-
-beforeEach(() => {
-  vi.spyOn(window, "scrollTo").mockImplementation(() => {});
-});
-
-afterEach(() => vi.restoreAllMocks());
-
 describe("Login page", () => {
   it("lets a dialog opened by signing in close for good", async () => {
     server.use(

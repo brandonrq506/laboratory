@@ -5,9 +5,6 @@ describe("useTimeout", () => {
   beforeEach(() => {
     vi.useFakeTimers();
   });
-  afterEach(() => {
-    vi.useRealTimers();
-  });
 
   it("starts with default delay and calls callback once", () => {
     const cb = vi.fn();

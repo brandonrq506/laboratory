@@ -1,6 +1,7 @@
 /**
  * Opens the Focus Screen on a one-hour Task, with a server that remembers which Task is running.
  * `failChanges` makes the server refuse to save, and `holdChanges` makes it wait before answering.
+ * The Task has just started, unless the spec sets its own clock first.
  */
 import { ANSWER, type Answer } from "./serve-timer-changes";
 import { HttpResponse, http } from "msw";
@@ -11,6 +12,7 @@ import {
   type TaskAPI,
 } from "@/features/tasks/types/task";
 import { inProgressTasks, scheduledTasks } from "@/test/store/tasks";
+import { parseISO } from "date-fns";
 import { screen } from "@testing-library/react";
 import { secondsInHour } from "date-fns/constants";
 
@@ -28,6 +30,12 @@ export const focusedTask: InProgressTaskAPI = {
 };
 
 export const [nextTask, taskAfterNext] = scheduledTasks;
+
+const setClockToTaskStart = () =>
+  vi.useFakeTimers({
+    now: parseISO(RUNNING_TASK_STARTED_AT),
+    toFake: ["Date"],
+  });
 
 const createTaskStore = (initialTasks: TaskAPI[]) => {
   let tasks = initialTasks;
@@ -132,10 +140,17 @@ const serveTasks = (initialTasks: TaskAPI[]) => {
 
 export const openFocusScreen = async ({
   running = [focusedTask],
+  url = "/timer",
   waiting = [nextTask, taskAfterNext],
-}: { running?: InProgressTaskAPI[]; waiting?: ScheduledTaskAPI[] } = {}) => {
+}: {
+  running?: InProgressTaskAPI[];
+  url?: string;
+  waiting?: ScheduledTaskAPI[];
+} = {}) => {
+  if (!vi.isFakeTimers()) setClockToTaskStart();
+
   const tasks = serveTasks([...running, ...waiting]);
-  const app = renderAppAt("/timer");
+  const app = renderAppAt(url);
   await screen.findByRole("heading", { name: "Scheduled Tasks" });
 
   if (running.length > 0)

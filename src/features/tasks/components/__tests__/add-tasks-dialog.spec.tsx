@@ -12,10 +12,6 @@ import { routines } from "@/test/store/routines";
 import { scheduledTasks } from "@/test/store/tasks";
 import { server } from "@/test/server";
 
-vi.mock("@/libs/tanstack-devtools", () => ({
-  TanStackDevtoolsWrapper: () => null,
-}));
-
 const FUTURE_DATE = "2030-01-15";
 const [angular, bathroom] = activities;
 
@@ -54,12 +50,6 @@ const setOnline = (isOnline: boolean) => {
   vi.spyOn(navigator, "onLine", "get").mockReturnValue(isOnline);
   fireEvent(window, new Event(isOnline ? "online" : "offline"));
 };
-
-beforeEach(() => {
-  vi.spyOn(window, "scrollTo").mockImplementation(() => {});
-});
-
-afterEach(() => vi.restoreAllMocks());
 
 describe("AddTasksDialog adding", () => {
   it("adds to today from the Timer page and stays open", async () => {
@@ -298,9 +288,9 @@ describe("AddTasksDialog creating an activity", () => {
   });
 
   it("adds the new activity to the top when that is selected", async () => {
-    const { added, router, user } = await openForm();
+    const { added, goBack, user } = await openForm();
 
-    router.history.back();
+    goBack();
     await user.click(
       await screen.findByRole("button", { name: "New tasks go to the bottom" }),
     );
@@ -317,9 +307,9 @@ describe("AddTasksDialog creating an activity", () => {
   });
 
   it("returns to the dialog without adding anything when left", async () => {
-    const { added, router } = await openForm();
+    const { added, goBack } = await openForm();
 
-    router.history.back();
+    goBack();
 
     expect(await screen.findByRole("combobox", { name: "Search" })).toHaveValue(
       "Yoga",
@@ -351,9 +341,9 @@ describe("AddTasksDialog creating an activity", () => {
   });
 
   it("still closes with Escape after leaving the form", async () => {
-    const { router, user } = await openForm();
+    const { goBack, router, user } = await openForm();
 
-    router.history.back();
+    goBack();
     await screen.findByRole("combobox", { name: "Search" });
     await user.keyboard("{Escape}");
 
@@ -362,9 +352,9 @@ describe("AddTasksDialog creating an activity", () => {
   });
 
   it("adds the first result with Enter when a new search follows the form", async () => {
-    const { added, router, user } = await openForm();
+    const { added, goBack, user } = await openForm();
 
-    router.history.back();
+    goBack();
     const search = await screen.findByRole("combobox", { name: "Search" });
     await user.type(search, "bathr{Enter}", {
       initialSelectionStart: 0,
@@ -377,7 +367,7 @@ describe("AddTasksDialog creating an activity", () => {
   });
 
   it("adds nothing when left while the activity is still being saved", async () => {
-    const { added, router, user } = await openForm();
+    const { added, goBack, router, user } = await openForm();
     const response = createDeferred<void>();
     const savedActivities = [...activities];
     server.use(
@@ -390,7 +380,7 @@ describe("AddTasksDialog creating an activity", () => {
     );
 
     await user.click(screen.getByRole("button", { name: "Add Activity" }));
-    router.history.back();
+    goBack();
     response.resolve();
 
     expect(await screen.findByRole("option", { name: "Yoga" })).toBeVisible();
@@ -456,11 +446,11 @@ describe("AddTasksDialog closing", () => {
   });
 
   it("closes with the browser's Back button and stays on the page", async () => {
-    const { router } = await openAddTasksDialog(
+    const { goBack, router } = await openAddTasksDialog(
       `/scheduled?date=${FUTURE_DATE}`,
     );
 
-    router.history.back();
+    goBack();
 
     await expectClosedOn(router, "/scheduled");
   });
@@ -472,7 +462,8 @@ describe("AddTasksDialog accessibility", () => {
     const search = dialog.getByRole("combobox", { name: "Search" });
     const magnifyingGlass = search.previousElementSibling!;
 
-    search.blur();
+    await user.tab();
+    expect(search).not.toHaveFocus();
     await user.click(magnifyingGlass);
 
     expect(search).toHaveFocus();

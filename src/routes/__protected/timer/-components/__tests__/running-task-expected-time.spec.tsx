@@ -15,18 +15,8 @@ import { TASK_STATUS, type TaskAPI } from "@/features/tasks/types/task";
 import { addMinutes } from "date-fns";
 import { secondsInMinute } from "date-fns/constants";
 
-vi.mock("@/libs/tanstack-devtools", () => ({
-  TanStackDevtoolsWrapper: () => null,
-}));
-
 beforeEach(() => {
   vi.useFakeTimers({ now: addMinutes(STUDY_START, 5), toFake: ["Date"] });
-  vi.spyOn(window, "scrollTo").mockImplementation(() => {});
-});
-
-afterEach(() => {
-  vi.useRealTimers();
-  vi.restoreAllMocks();
 });
 
 const openRunningTask = async (
