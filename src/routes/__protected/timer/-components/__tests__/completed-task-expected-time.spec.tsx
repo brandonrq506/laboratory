@@ -9,6 +9,7 @@ import {
   openTasksPage,
   queryExpectedTimeOptions,
   queryPickedTime,
+  shower,
   write,
 } from "@/test/utils/open-tasks-page";
 import { addMinutes, parseISO } from "date-fns";
@@ -104,6 +105,54 @@ describe("the expected time of a completed task", () => {
 
     expect(await screen.findByText("On time")).toBeInTheDocument();
     expect(edits).toEqual([expect.objectContaining({ activity_id: write.id })]);
+    expect(edits[0]).not.toHaveProperty("expected_seconds");
+  });
+
+  it("keeps the same time for another activity when it is picked again", async () => {
+    const { edits, openForm, pick, switchActivity, update } =
+      await openCompletedTasks();
+
+    await openForm("Work");
+    await switchActivity("Write");
+    await pick(30);
+    await update();
+
+    await waitFor(() =>
+      expect(edits).toEqual([
+        expect.objectContaining({
+          activity_id: write.id,
+          expected_seconds: 30 * secondsInMinute,
+        }),
+      ]),
+    );
+  });
+
+  it("isn't asked for another activity that takes the same time every time", async () => {
+    const { edits, openForm, pick, switchActivity, update } =
+      await openCompletedTasks();
+
+    await openForm("Work");
+    await pick(45);
+    await switchActivity("Shower");
+    expect(queryExpectedTimeOptions()).toBeNull();
+    await update();
+
+    await waitFor(() => expect(edits).toHaveLength(1));
+    expect(edits[0]).toHaveProperty("activity_id", shower.id);
+    expect(edits[0]).not.toHaveProperty("expected_seconds");
+  });
+
+  it("comes back with the task's own activity", async () => {
+    const { edits, openForm, switchActivity, update } =
+      await openCompletedTasks();
+
+    await openForm("Work");
+    await switchActivity("Write");
+    await switchActivity("Work");
+    expect(queryPickedTime()).toHaveTextContent("30");
+    await update();
+
+    await waitFor(() => expect(edits).toHaveLength(1));
     expect(edits[0]).not.toHaveProperty("expected_seconds");
   });
 
