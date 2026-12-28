@@ -28,6 +28,8 @@ Laboratory is a personal productivity app. This repo is its frontend; the Rails 
 
 ## Tests
 
+- Test application behavior: what the user can do, what the app saves, and what the screen shows as a result. A change that only moves elements around leaves every test passing.
+- Assert that something is absent when the app's state decides it, such as no `Stop` while nothing is running. When a ticket removes something for good, deleting its tests is enough.
 - Specs go in a `__tests__` folder beside the code they test.
 - Import `render` and `screen` from `@/test/test-utils`, which adds the app's providers.
 - Mock the API with MSW: default handlers in `src/test/handlers`, URLs from its `api-routes.ts`, and `server.use` for one spec's special case.
