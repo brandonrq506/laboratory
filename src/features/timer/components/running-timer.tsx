@@ -1,5 +1,5 @@
 import { Dot, DurationLabel } from "@/components/core";
-import { FocusScreenLink } from "./focus-screen-link";
+import { ArrowsPointingOutIcon } from "@heroicons/react/24/outline";
 import type { InProgressTaskAPI } from "@/features/tasks/types/task";
 import { Link } from "@tanstack/react-router";
 import { RunningTimerButton } from "./running-timer-button";
@@ -17,7 +17,12 @@ export const RunningTimer = ({ task }: Props) => {
 
   return (
     <div className="flex items-center gap-2">
-      <FocusScreenLink />
+      <Link
+        to="/focus"
+        aria-label="Open Focus Screen"
+        className="text-foreground-faint hover:text-foreground-muted focus-visible:ring-primary-text relative rounded-lg p-1.5 outline-hidden transition before:absolute before:-inset-2 before:content-[''] focus-visible:ring-2">
+        <ArrowsPointingOutIcon aria-hidden className="size-5" />
+      </Link>
       <Link
         to="/timer/$taskId/edit"
         params={{ taskId: task.id }}
