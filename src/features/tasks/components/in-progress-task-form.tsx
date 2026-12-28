@@ -1,4 +1,4 @@
-import { useForm } from "react-hook-form";
+import { useController, useForm, useWatch } from "react-hook-form";
 
 import { ActivityComboBox } from "@/features/activities/components/activity-combo-box";
 import { Button } from "@/components/core/button/button";
@@ -11,7 +11,7 @@ import { TextArea } from "@/components/form/textarea/text-area";
 import { TimeInput } from "@/components/form/time-input/time-input";
 import { hasChangingTime } from "@/features/activities/utils/has-changing-time";
 import { instantOnTransform } from "@/components/form/time-input/utils/time-input-transforms";
-import { useInProgressExpectedTime } from "../hooks/use-in-progress-expected-time";
+import { usePickedActivity } from "../hooks/use-picked-activity";
 
 import { TASK } from "@/constants/entities";
 import { UPDATE } from "@/constants/actions";
@@ -33,12 +33,20 @@ export const InProgressTaskForm = ({
   task,
   onSubmit,
 }: Props) => {
-  const form = useForm<InProgressFormType>({ values: initialValues });
-  const { control, formState, handleSubmit, register } = form;
+  const { control, formState, getValues, handleSubmit, register, resetField } =
+    useForm<InProgressFormType>({ values: initialValues });
   const { isSubmitting, errors, dirtyFields } = formState;
 
-  const { activity, changeExpectedTime, expectedSeconds, followActivity } =
-    useInProgressExpectedTime(form, task);
+  const { field: expectedTime } = useController({
+    control,
+    name: "expected_seconds",
+  });
+  const { followActivity, pickedActivity } = usePickedActivity({
+    pickedOption: useWatch({ control, name: "activity" }),
+    resetExpectedTime: (seconds) =>
+      resetField("expected_seconds", { defaultValue: seconds }),
+    task,
+  });
 
   return (
     <form
@@ -50,18 +58,18 @@ export const InProgressTaskForm = ({
           name="activity"
           hideLabel
           rules={{
-            onChange: followActivity,
+            onChange: () => followActivity(getValues("activity")),
             required: "Please select an activity",
           }}
         />
         <CategoryBadge category={task.activity.category} />
       </div>
 
-      {activity && hasChangingTime(activity) && (
+      {pickedActivity && hasChangingTime(pickedActivity) && (
         <ExpectedTimeField
-          onChange={changeExpectedTime}
-          options={activity.exp_seconds_options}
-          seconds={expectedSeconds}
+          onChange={expectedTime.onChange}
+          options={pickedActivity.exp_seconds_options}
+          seconds={expectedTime.value}
         />
       )}
 

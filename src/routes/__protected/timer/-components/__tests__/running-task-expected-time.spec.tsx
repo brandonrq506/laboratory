@@ -29,15 +29,7 @@ const openRunningTask = async (
   ]);
   await page.openForm(name);
 
-  const switchTo = async (activityName: string) => {
-    await page.user.clear(screen.getByRole("combobox"));
-    await page.user.type(screen.getByRole("combobox"), activityName);
-    await page.user.click(
-      await screen.findByRole("option", { name: activityName }),
-    );
-  };
-
-  return { ...page, switchTo };
+  return page;
 };
 
 describe("the expected time of the running task", () => {
@@ -59,9 +51,9 @@ describe("the expected time of the running task", () => {
   });
 
   it("starts at the usual duration of another activity", async () => {
-    const { edits, switchTo, update } = await openRunningTask("Study");
+    const { edits, switchActivity, update } = await openRunningTask("Study");
 
-    await switchTo("Write");
+    await switchActivity("Write");
 
     expect(queryPickedTime()).toHaveTextContent("60");
     expect(screen.getByRole("button", { name: "90 minutes" })).toBeVisible();
@@ -77,9 +69,10 @@ describe("the expected time of the running task", () => {
   });
 
   it("keeps the same time for another activity when it is picked again", async () => {
-    const { edits, pick, switchTo, update } = await openRunningTask("Study");
+    const { edits, pick, switchActivity, update } =
+      await openRunningTask("Study");
 
-    await switchTo("Write");
+    await switchActivity("Write");
     await pick(study.exp_seconds / secondsInMinute);
     await update();
 
@@ -94,10 +87,11 @@ describe("the expected time of the running task", () => {
   });
 
   it("isn't asked for another activity that takes the same time every time", async () => {
-    const { edits, pick, switchTo, update } = await openRunningTask("Study");
+    const { edits, pick, switchActivity, update } =
+      await openRunningTask("Study");
 
     await pick(45);
-    await switchTo("Shower");
+    await switchActivity("Shower");
     expect(queryExpectedTimeOptions()).toBeNull();
     await update();
 
@@ -107,23 +101,23 @@ describe("the expected time of the running task", () => {
   });
 
   it("is asked when the task moves to an activity whose time changes", async () => {
-    const { switchTo } = await openRunningTask("Yoga", {
+    const { switchActivity } = await openRunningTask("Yoga", {
       activity: { ...shower, id: 94, name: "Yoga" },
     });
     expect(queryExpectedTimeOptions()).toBeNull();
 
-    await switchTo("Write");
+    await switchActivity("Write");
 
     expect(queryPickedTime()).toHaveTextContent("60");
   });
 
   it("comes back with the task's own activity", async () => {
-    const { edits, switchTo, update } = await openRunningTask("Study", {
+    const { edits, switchActivity, update } = await openRunningTask("Study", {
       expected_seconds: 45 * secondsInMinute,
     });
 
-    await switchTo("Write");
-    await switchTo("Study");
+    await switchActivity("Write");
+    await switchActivity("Study");
     expect(queryPickedTime()).toHaveTextContent("45");
     await update();
 

@@ -81,7 +81,7 @@ A feature fits when every answer is yes:
 - See the Scheduled Tasks in order with their Expected Starts, which move as the day does. Tasks from the same Routine are grouped, and can be expanded, moved or deleted together.
 - Start a Scheduled Task with one tap, which also finishes the one in progress.
 - Drag, edit, delete or move a Scheduled Task to another date.
-- See today's Completed Tasks with their Performance Deltas, the Performance Summary and a Motivational Message. Add or correct one by hand.
+- See today's Completed Tasks with their Performance Deltas, the Performance Summary and a Motivational Message. Add one by hand, or correct one, including its Expected Time when its Activity has Duration Options.
 
 ### Adding tasks: a pop-up on Timer and Scheduled
 
@@ -96,7 +96,7 @@ A feature fits when every answer is yes:
 
 ### History: a past date
 
-- See the Completed Tasks and Net Delta of one day at a time. Add or correct Tasks.
+- See the Completed Tasks and Net Delta of one day at a time. Add Tasks or correct them, as on Timer.
 
 ### Activities, Categories and Routines
 
@@ -113,6 +113,7 @@ A feature fits when every answer is yes:
 ### Limits to know before proposing
 
 - **The original plan isn't kept.** A Scheduled Task that is deleted leaves no trace, so the app can't compare what was planned with what was done. One that is never started stays on the Timer list the next day.
+- **A corrected Expected Time leaves no mark.** The user can change it after completing the Task, because a wrong pick would show minutes won or lost that never were. It also means a Task that ran over can be made to look on time, and the app doesn't show that it was changed.
 - **Categories only add color for now.** There are no totals per Category, Activity, week or month, so the app doesn't yet answer how much time went to each.
 - **Routines combine only one level deep, on purpose.** A morning Routine that contains a breakfast Routine can't go inside a Friday Routine. Deeper levels would be hard to show clearly in the list of Scheduled Tasks, so this is unlikely to change.
 - **A Task belongs to one day.** One still running at midnight ends at 11:59 PM.

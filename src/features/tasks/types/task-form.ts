@@ -14,6 +14,7 @@ export type CompletedTaskFormType = Pick<
   "start_time" | "end_time"
 > & {
   activity: Option | null;
+  expected_seconds: number;
   note: string;
 };
 

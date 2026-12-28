@@ -4,13 +4,14 @@
  */
 import { HttpResponse, http } from "msw";
 import { addSeconds, parseISO } from "date-fns";
+import { screen, within } from "@testing-library/react";
 import { secondsInHour, secondsInMinute } from "date-fns/constants";
-import { screen } from "@testing-library/react";
 
 import { inProgressTasks, scheduledTasks } from "@/test/store/tasks";
 import type { TaskAPI } from "@/features/tasks/types/task";
 import { apiRoutes } from "@/test/handlers/api-routes";
 import { changingActivity } from "@/test/store/changing-activity";
+import { createDeferred } from "./create-deferred";
 import { formatDatetimeTo12hTime } from "@/utils/format-datetime-to-12h-time";
 import { renderAppAt } from "./render-app-at";
 import { server } from "@/test/server";
@@ -81,6 +82,18 @@ export const queryExpectedTimeOptions = () =>
 export const queryPickedTime = () =>
   screen.queryByRole("button", { current: true });
 
+export const holdSaveThenFail = () => {
+  const response = createDeferred<void>();
+  server.use(
+    http.patch(apiRoutes.task, async () => {
+      await response.promise;
+      return HttpResponse.json({}, { status: 500 });
+    }),
+  );
+
+  return { failSave: response.resolve };
+};
+
 export const openTasksPage = async (
   url: string,
   changeTasks: (tasks: TaskAPI[]) => TaskAPI[] = (tasks) => tasks,
@@ -119,10 +132,17 @@ export const openTasksPage = async (
   const pick = (minutes: number) =>
     user.click(screen.getByRole("button", { name: `${minutes} minutes` }));
 
+  const switchActivity = async (activityName: string) => {
+    const picker = within(screen.getByRole("dialog")).getByRole("combobox");
+    await user.clear(picker);
+    await user.type(picker, activityName);
+    await user.click(await screen.findByRole("option", { name: activityName }));
+  };
+
   const update = () =>
     user.click(screen.getByRole("button", { name: "Update Task" }));
 
-  return { edits, openForm, pick, router, tasks, update, user };
+  return { edits, openForm, pick, router, switchActivity, tasks, update, user };
 };
 
 export const minutesAfterStudyStart = (minutes: number) =>
