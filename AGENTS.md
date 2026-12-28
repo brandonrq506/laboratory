@@ -39,7 +39,8 @@ Laboratory is a personal productivity app. This repo is its frontend; the Rails 
 
 1. After each step, run `npm run check:changed`. It checks types, then lints uncommitted files and runs the tests they affect.
 2. When the whole change is done, review the full diff as a refactoring pass. Then use `/code-review`, and give its Standards reviewer the four `/simplify` angles too: reuse, simplification, efficiency and altitude.
-3. Finish with one passing run of `npm run linters`. It covers the whole project and also fixes formatting and lint in place.
+3. Test the names on a **blind reader**. Give one Sonnet agent every name the change adds or renames, each with one line showing how it is used, and have it say from those lines alone, without tools, what each one does and any side effect. Where it gets one wrong, rename it or make the line show what was missed, then try the new line on a fresh agent.
+4. Finish with one passing run of `npm run linters`. It covers the whole project and also fixes formatting and lint in place.
 
 ## Pull requests
 
