@@ -2,26 +2,26 @@ import { render, screen } from "@/test/test-utils";
 import userEvent from "@testing-library/user-event";
 
 import { CompletedTaskForm } from "../completed-task-form";
+import type { CompletedTaskFormType } from "../../types/task-form";
 
 import { completedTasks } from "@/test/store/tasks";
 
 describe("CompletedTaskForm", () => {
-  it('renders both "Start Time" and "End Time" inputs when', () => {
-    const task = completedTasks[0];
+  const task = completedTasks[0];
+  const initialValues: CompletedTaskFormType = {
+    activity: { label: task.activity.name, value: task.activity.id },
+    end_time: task.end_time,
+    expected_seconds: task.expected_seconds,
+    note: task.note,
+    start_time: task.start_time,
+  };
 
+  it('renders both "Start Time" and "End Time" inputs when', () => {
     render(
       <CompletedTaskForm
         task={task}
         onSubmit={vi.fn()}
-        initialValues={{
-          start_time: task.start_time,
-          end_time: task.end_time,
-          activity: {
-            label: task.activity.name,
-            value: task.activity.id,
-          },
-          note: task.note,
-        }}
+        initialValues={initialValues}
       />,
     );
 
@@ -30,21 +30,11 @@ describe("CompletedTaskForm", () => {
   });
 
   it("displays the correct button text", () => {
-    const task = completedTasks[0];
-
     render(
       <CompletedTaskForm
         task={task}
         onSubmit={vi.fn()}
-        initialValues={{
-          end_time: task.end_time,
-          start_time: task.start_time,
-          activity: {
-            label: task.activity.name,
-            value: task.activity.id,
-          },
-          note: task.note,
-        }}
+        initialValues={initialValues}
       />,
     );
     expect(
@@ -54,8 +44,6 @@ describe("CompletedTaskForm", () => {
 
   it("shows error message when end time is before start time", async () => {
     const user = userEvent.setup();
-    const task = completedTasks[0];
-
     const now = new Date().toISOString().substring(0, 16);
     const pastTime = new Date(Date.now() - 60 * 60 * 1000).toISOString();
 
@@ -64,13 +52,9 @@ describe("CompletedTaskForm", () => {
         task={task}
         onSubmit={vi.fn()}
         initialValues={{
+          ...initialValues,
           start_time: now,
           end_time: pastTime,
-          activity: {
-            label: task.activity.name,
-            value: task.activity.id,
-          },
-          note: task.note,
         }}
       />,
     );
@@ -83,21 +67,11 @@ describe("CompletedTaskForm", () => {
   });
 
   it("sets the notes textarea to have 4 rows", () => {
-    const task = completedTasks[0];
-
     render(
       <CompletedTaskForm
         task={task}
         onSubmit={vi.fn()}
-        initialValues={{
-          start_time: task.start_time,
-          end_time: task.end_time,
-          activity: {
-            label: task.activity.name,
-            value: task.activity.id,
-          },
-          note: task.note,
-        }}
+        initialValues={initialValues}
       />,
     );
 
@@ -108,21 +82,12 @@ describe("CompletedTaskForm", () => {
   it("asks for an activity when it was cleared and does not submit", async () => {
     const user = userEvent.setup();
     const onSubmit = vi.fn();
-    const task = completedTasks[0];
 
     render(
       <CompletedTaskForm
         task={task}
         onSubmit={onSubmit}
-        initialValues={{
-          start_time: task.start_time,
-          end_time: task.end_time,
-          activity: {
-            label: task.activity.name,
-            value: task.activity.id,
-          },
-          note: task.note,
-        }}
+        initialValues={initialValues}
       />,
     );
 

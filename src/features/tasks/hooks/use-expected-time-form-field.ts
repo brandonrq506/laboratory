@@ -1,19 +1,19 @@
 /**
- * The Expected Time in the form of an In Progress Task. It follows the Activity picked there:
- * another Activity starts at its Usual Duration, and the Task's own one at the time the Task has.
+ * The Expected Time in the form of a Task that can switch Activity. It follows the Activity picked
+ * there: another Activity starts at its Usual Duration, and the Task's own one at the time the Task
+ * has.
  */
-import { type UseFormReturn, useController, useWatch } from "react-hook-form";
+import { useController, useFormContext, useWatch } from "react-hook-form";
 import { useQuery } from "@tanstack/react-query";
 
-import type { InProgressFormType } from "../types/task-form";
-import type { InProgressTaskAPI } from "../types/task";
+import type { BaseTaskAPI } from "../types/task";
 import type { Option } from "@/types/core/option";
+import type { TaskActivityFormValues } from "../types/task-form";
 import { activityListQueryOptions } from "@/features/activities/api/queries";
 
-export const useInProgressExpectedTime = (
-  { control, getValues, resetField }: UseFormReturn<InProgressFormType>,
-  task: InProgressTaskAPI,
-) => {
+export const useExpectedTimeFormField = (task: BaseTaskAPI) => {
+  const { control, getValues, resetField } =
+    useFormContext<TaskActivityFormValues>();
   const { data: activities = [] } = useQuery(activityListQueryOptions());
   const { field } = useController({ control, name: "expected_seconds" });
   const pickedActivity = useWatch({ control, name: "activity" });

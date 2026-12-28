@@ -9,17 +9,18 @@ export interface NewTaskForm {
   start_time: string;
 }
 
-export type CompletedTaskFormType = Pick<
-  CompletedTaskAPI,
-  "start_time" | "end_time"
-> & {
+export interface TaskActivityFormValues {
   activity: Option | null;
-  note: string;
-};
+  expected_seconds: number;
+}
 
-export interface InProgressFormType {
-  activity: Option | null;
-  expected_seconds: InProgressTaskAPI["expected_seconds"];
+export interface CompletedTaskFormType extends TaskActivityFormValues {
+  end_time: CompletedTaskAPI["end_time"];
+  note: CompletedTaskAPI["note"];
+  start_time: CompletedTaskAPI["start_time"];
+}
+
+export interface InProgressFormType extends TaskActivityFormValues {
   start_time: InProgressTaskAPI["start_time"];
   note: InProgressTaskAPI["note"];
 }

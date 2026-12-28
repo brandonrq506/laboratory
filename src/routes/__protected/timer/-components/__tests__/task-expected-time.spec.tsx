@@ -1,7 +1,7 @@
-import { HttpResponse, http } from "msw";
 import {
   STUDY_START,
   getRow,
+  holdSaveThenFail,
   minutesAfterStudyStart,
   openTasksPage,
   queryExpectedTimeOptions,
@@ -9,11 +9,8 @@ import {
 } from "@/test/utils/open-tasks-page";
 import { screen, waitFor } from "@/test/test-utils";
 
-import { apiRoutes } from "@/test/handlers/api-routes";
-import { createDeferred } from "@/test/utils/create-deferred";
 import { parseISO } from "date-fns";
 import { secondsInMinute } from "date-fns/constants";
-import { server } from "@/test/server";
 
 beforeEach(() => {
   vi.useFakeTimers({ now: parseISO(STUDY_START), toFake: ["Date"] });
@@ -102,19 +99,13 @@ describe("the expected time of a waiting task", () => {
 
   it("goes back to the previous one when it can't be saved", async () => {
     const { openForm, pick, update } = await openTasksPage("/timer");
-    const response = createDeferred<void>();
-    server.use(
-      http.patch(apiRoutes.task, async () => {
-        await response.promise;
-        return HttpResponse.json({}, { status: 500 });
-      }),
-    );
+    const { failSave } = holdSaveThenFail();
 
     await openForm("Work");
     await pick(45);
     await update();
     await waitFor(() => expect(getRow("Work")).toHaveTextContent("45m"));
-    response.resolve();
+    failSave();
 
     await waitFor(() => expect(getRow("Work")).toHaveTextContent("30m"));
   });

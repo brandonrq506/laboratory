@@ -4,6 +4,7 @@ import { useUpdateTask } from "../api/tanstack/use-update-task";
 import type { CompletedTaskAPI } from "../types/task";
 import { CompletedTaskForm } from "./completed-task-form";
 import type { CompletedTaskFormType } from "../types/task-form";
+import type { DirtyFields } from "@/types/core/form";
 import type { NavigateOptions } from "@tanstack/react-router";
 
 type Props = {
@@ -15,7 +16,10 @@ export const EditCompletedTaskForm = ({ task, fallbackNavigation }: Props) => {
   const { mutate } = useUpdateTask();
   const navigateBack = useNavigateBack({ fallback: fallbackNavigation });
 
-  const handleSubmit = (data: CompletedTaskFormType) => {
+  const handleSubmit = (
+    data: CompletedTaskFormType,
+    dirtyFields: DirtyFields<CompletedTaskFormType>,
+  ) => {
     if (!data.activity) return;
 
     mutate({
@@ -25,6 +29,9 @@ export const EditCompletedTaskForm = ({ task, fallbackNavigation }: Props) => {
         start_time: data.start_time,
         end_time: data.end_time,
         note: data.note,
+        ...(dirtyFields.expected_seconds && {
+          expected_seconds: data.expected_seconds,
+        }),
       },
     });
 
@@ -42,6 +49,7 @@ export const EditCompletedTaskForm = ({ task, fallbackNavigation }: Props) => {
           label: task.activity.name,
           value: task.activity.id,
         },
+        expected_seconds: task.expected_seconds,
         note: task.note,
       }}
     />
