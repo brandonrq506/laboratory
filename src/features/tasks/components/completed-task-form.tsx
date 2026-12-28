@@ -1,11 +1,13 @@
 import { useForm } from "react-hook-form";
 
-import { TextArea, TimeInput, instantOnTransform } from "@/components/form";
-import { ActivityComboBox } from "@/features/activities/components";
-import { Button } from "@/components/core";
-import { CategoryBadge } from "@/features/categories/components";
+import { ActivityComboBox } from "@/features/activities/components/activity-combo-box";
+import { Button } from "@/components/core/button/button";
+import { CategoryBadge } from "@/features/categories/components/category-badge";
 import type { CompletedTaskAPI } from "../types/task";
 import type { CompletedTaskFormType } from "../types/task-form";
+import { TextArea } from "@/components/form/textarea/text-area";
+import { TimeInput } from "@/components/form/time-input/time-input";
+import { instantOnTransform } from "@/components/form/time-input/utils/time-input-transforms";
 
 import { TASK } from "@/constants/entities";
 import { UPDATE } from "@/constants/actions";

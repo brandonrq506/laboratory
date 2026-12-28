@@ -1,5 +1,7 @@
 import { ArrowPathIcon, PlayIcon } from "@heroicons/react/24/solid";
-import { IconButton, Loading, OfflineIcon } from "@/components/core";
+import { IconButton } from "@/components/core/button/icon-button";
+import { Loading } from "@/components/core/loading/loading";
+import { OfflineIcon } from "@/components/core/network/offline-icon";
 
 /*
 This should be implemented like RunningTimerButton once we have optimistic update to start and create task endpoint

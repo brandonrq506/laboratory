@@ -1,7 +1,7 @@
-import { useDisclosure } from "@/hooks";
+import { useDisclosure } from "@/hooks/use-disclosure";
 
 import { DeleteTaskDialog } from "./delete-task-dialog";
-import { IconButton } from "@/components/core";
+import { IconButton } from "@/components/core/button/icon-button";
 import { TrashIcon } from "@heroicons/react/24/outline";
 
 import { DELETE } from "@/constants/actions";

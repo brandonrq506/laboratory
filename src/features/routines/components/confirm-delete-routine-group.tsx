@@ -1,7 +1,7 @@
 import { ConfirmDeleteRoutineGroupDialog } from "./confirm-delete-routine-group-dialog";
 import { DeleteRoutineGroupButton } from "./delete-routine-group-button";
 
-import { useDisclosure } from "@/hooks";
+import { useDisclosure } from "@/hooks/use-disclosure";
 
 interface Props {
   routineName: string;

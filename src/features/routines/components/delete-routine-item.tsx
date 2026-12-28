@@ -1,6 +1,7 @@
 import { useDeleteRoutineItem } from "../api/tanstack/use-delete-routine-item";
 
-import { IconButton, Loading } from "@/components/core";
+import { IconButton } from "@/components/core/button/icon-button";
+import { Loading } from "@/components/core/loading/loading";
 import { TrashIcon } from "@heroicons/react/24/outline";
 
 import { ITEM, ROUTINE } from "@/constants/entities";

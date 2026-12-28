@@ -1,4 +1,4 @@
-import { useUserPreference } from "@/features/user-preferences/hooks";
+import { useUserPreference } from "@/features/user-preferences/hooks/use-user-preference";
 
 import {
   Dialog,
@@ -7,11 +7,11 @@ import {
   TransitionChild,
 } from "@headlessui/react";
 
-import { DesktopSidebarToggle } from "@/features/user-preferences/components";
+import { DesktopSidebarToggle } from "@/features/user-preferences/components/desktop-sidebar-toggle";
 import { Items } from "./items";
-import { LinkedInProfile } from "@/components/core";
-import { LogoutButton } from "@/features/auth/components";
-import { Username } from "@/features/user/components";
+import { LinkedInProfile } from "@/components/core/social/linked-in-profile";
+import { LogoutButton } from "@/features/auth/components/logout-button";
+import { Username } from "@/features/user/components/username";
 import { XMarkIcon } from "@heroicons/react/24/outline";
 import appLogo from "@/assets/app_logo.png";
 import clsx from "clsx";

@@ -1,8 +1,8 @@
 import { useDeleteCategory } from "@/features/categories/api/tanstack/use-delete-category";
-import { useNavigateBack } from "@/hooks";
+import { useNavigateBack } from "@/hooks/use-navigate-back";
 import { useSuspenseQuery } from "@tanstack/react-query";
 
-import { ProtectiveModal } from "@/components/core";
+import { ProtectiveModal } from "@/components/core/modal/protective-modal";
 import { categoryByIdQueryOptions } from "@/features/categories/api/queries";
 import { createFileRoute } from "@tanstack/react-router";
 

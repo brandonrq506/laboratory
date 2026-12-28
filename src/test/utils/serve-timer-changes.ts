@@ -15,7 +15,7 @@ import { moveTasksAfter } from "@/features/tasks/utils/move-tasks-after";
 import { scheduledTasks } from "@/test/store/tasks";
 import { server } from "@/test/server";
 
-import type { ObjectValues } from "@/types/core";
+import type { ObjectValues } from "@/types/core/object-values";
 
 export const ANSWER = { SAVED: 200, FAILED: 500 } as const;
 

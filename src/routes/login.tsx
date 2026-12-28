@@ -1,13 +1,14 @@
-import { Card, HeadingLarge } from "@/components/layout";
 import {
   type NavigateOptions,
   createFileRoute,
   redirect,
   useRouter,
 } from "@tanstack/react-router";
-import { LoginForm } from "@/features/auth/components";
-import { getPageTitle } from "@/utils";
-import { validateRedirectSearch } from "@/utils/search";
+import { Card } from "@/components/layout/card";
+import { HeadingLarge } from "@/components/layout/headings/heading-large";
+import { LoginForm } from "@/features/auth/components/login-form";
+import { getPageTitle } from "@/utils/get-page-title";
+import { validateRedirectSearch } from "@/utils/search/validate-redirect-search";
 
 const TIMER_PATH: NavigateOptions["to"] = "/timer";
 

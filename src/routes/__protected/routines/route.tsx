@@ -2,14 +2,15 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 
 import { EyeIcon, EyeSlashIcon, PlusIcon } from "@heroicons/react/24/outline";
 import { Link, Outlet, createFileRoute } from "@tanstack/react-router";
-import { ResponsiveButton, ResponsiveLinkButton } from "@/components/core";
-import { PageHeaderWithActions } from "@/components/layout";
+import { PageHeaderWithActions } from "@/components/layout/headings/page-header-with-actions";
+import { ResponsiveButton } from "@/components/core/button/responsive-button";
+import { ResponsiveLinkButton } from "@/components/core/button/responsive-link-button";
 import { routineListQueryOptions } from "@/features/routines/api/queries";
 
 import { ADD } from "@/constants/actions";
 import { ROUTINE } from "@/constants/entities";
-import { RoutineCard } from "@/features/routines/components";
-import { getPageTitle } from "@/utils";
+import { RoutineCard } from "@/features/routines/components/routine-card";
+import { getPageTitle } from "@/utils/get-page-title";
 
 interface RoutinesSearch {
   hidden?: true;

@@ -1,9 +1,10 @@
 import { useCompleteTask } from "@/features/tasks/api/tanstack/use-complete-task";
-import { useOnlineStatus } from "@/hooks";
+import { useOnlineStatus } from "@/hooks/use-online-status";
 
 import { ArrowPathIcon, StopIcon } from "@heroicons/react/24/solid";
-import { IconButton, OfflineIcon } from "@/components/core";
+import { IconButton } from "@/components/core/button/icon-button";
 import type { InProgressTaskAPI } from "@/features/tasks/types/task";
+import { OfflineIcon } from "@/components/core/network/offline-icon";
 import { toTaskCompletedNow } from "../utils/to-task-completed-now";
 
 interface Props {

@@ -1,12 +1,12 @@
-import { useNavigateBack } from "@/hooks";
+import { useNavigateBack } from "@/hooks/use-navigate-back";
 
 import { ACTIVITY } from "@/constants/entities";
 import { ADD } from "@/constants/actions";
-import { CreateActivityForm } from "@/features/activities/components";
-import { ResponsiveDialog } from "@/components/core";
+import { CreateActivityForm } from "@/features/activities/components/create-activity-form";
+import { ResponsiveDialog } from "@/components/core/modal/responsive-dialog";
 import { categoryListQueryOptions } from "@/features/categories/api/queries";
 import { createFileRoute } from "@tanstack/react-router";
-import { getPageTitle } from "@/utils";
+import { getPageTitle } from "@/utils/get-page-title";
 
 export const Route = createFileRoute("/__protected/activities/new")({
   loader: ({ context }) =>

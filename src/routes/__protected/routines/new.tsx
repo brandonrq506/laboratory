@@ -1,9 +1,9 @@
-import { useNavigateBack } from "@/hooks";
+import { useNavigateBack } from "@/hooks/use-navigate-back";
 
 import { CreateRoutineForm } from "@/features/routines/components/create-routine-form";
-import { Modal } from "@/components/core";
+import { Modal } from "@/components/core/modal/modal";
 import { createFileRoute } from "@tanstack/react-router";
-import { getPageTitle } from "@/utils";
+import { getPageTitle } from "@/utils/get-page-title";
 
 export const Route = createFileRoute("/__protected/routines/new")({
   head: () => ({ meta: [{ title: getPageTitle("New Routine") }] }),

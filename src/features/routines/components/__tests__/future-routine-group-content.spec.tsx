@@ -24,12 +24,12 @@ import {
   timerScheduledTasksQueryOptions,
 } from "@/features/tasks/api/queries";
 import { FutureRoutineGroupContent } from "../future-routine-group-content";
-import { ScheduledItemCard } from "@/features/tasks/components";
+import { ScheduledItemCard } from "@/features/tasks/components/scheduled-item-card";
 import { apiRoutes } from "@/test/handlers/api-routes";
 import { server } from "@/test/server";
 
 import { CANCEL, CONFIRM } from "@/constants/actions";
-import { formatDatetimeTo12hTime } from "@/utils";
+import { formatDatetimeTo12hTime } from "@/utils/format-datetime-to-12h-time";
 
 import type * as TanStackReactRouter from "@tanstack/react-router";
 

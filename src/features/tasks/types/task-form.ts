@@ -1,5 +1,5 @@
 import type { CompletedTaskAPI, InProgressTaskAPI, TASK_STATUS } from "./task";
-import type { Option } from "@/types/core";
+import type { Option } from "@/types/core/option";
 
 export interface NewTaskForm {
   activity: Option | null;

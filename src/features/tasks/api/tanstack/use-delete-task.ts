@@ -1,7 +1,7 @@
 import type { BaseTaskAPI } from "../../types/task";
 import { deleteTask } from "../axios/delete-task";
-import { optimisticMutation } from "@/utils/tanstack/helpers";
-import { removeById } from "@/utils/array";
+import { optimisticMutation } from "@/utils/tanstack/helpers/optimistic-mutation";
+import { removeById } from "@/utils/array/remove-by-id";
 import { taskKeys } from "../queries";
 import { useMutation } from "@tanstack/react-query";
 

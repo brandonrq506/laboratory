@@ -8,7 +8,7 @@ import {
   ListboxOption,
   ListboxOptions,
 } from "@headlessui/react";
-import type { Option } from "@/types/core";
+import type { Option } from "@/types/core/option";
 import type { SelectType } from "./types";
 import { clsx } from "clsx";
 

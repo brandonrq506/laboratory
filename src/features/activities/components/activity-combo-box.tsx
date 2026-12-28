@@ -1,11 +1,11 @@
 import { useQuery } from "@tanstack/react-query";
 
 import type { ComboBoxType } from "@/components/form/combo-box/types";
-import { ControlComboBox } from "@/components/form";
+import { ControlComboBox } from "@/components/form/combo-box/control-combo-box";
 import type { FieldValues } from "react-hook-form";
-import type { OptionControllerProps } from "@/types/core";
+import type { OptionControllerProps } from "@/types/core/form";
 import { activityListQueryOptions } from "../api/queries";
-import { transformToOption } from "@/utils";
+import { transformToOption } from "@/utils/transform-to-option";
 
 type ActivityComboBoxProps = Omit<ComboBoxType, "options" | "label">;
 

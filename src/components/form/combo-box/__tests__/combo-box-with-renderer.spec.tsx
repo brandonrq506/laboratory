@@ -2,7 +2,7 @@ import { render, screen } from "@/test/test-utils";
 import userEvent from "@testing-library/user-event";
 
 import { ComboBoxWithRenderer } from "../combo-box-with-renderer";
-import type { EnhancedOption } from "@/types/core";
+import type { EnhancedOption } from "@/types/core/option";
 
 import { COLOR_NAME } from "@/features/colors/types/color";
 

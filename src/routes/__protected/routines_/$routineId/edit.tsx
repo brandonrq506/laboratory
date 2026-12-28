@@ -1,23 +1,18 @@
 import { Outlet, createFileRoute } from "@tanstack/react-router";
-import {
-  getPageTitle,
-  mapApiNotFoundToRouteNotFound,
-  validateIdParam,
-} from "@/utils";
+import { getPageTitle } from "@/utils/get-page-title";
+import { mapApiNotFoundToRouteNotFound } from "@/utils/map-api-not-found-to-route-not-found";
 import { routineByIdQueryOptions } from "@/features/routines/api/queries";
-import { useNavigateBack } from "@/hooks";
+import { useNavigateBack } from "@/hooks/use-navigate-back";
+import { validateIdParam } from "@/utils/validate-id-param";
 
-import { AddLink, Button } from "@/components/core";
-import {
-  EditRoutineForm,
-  RoutineItemList,
-} from "@/features/routines/components";
-import {
-  PageHeaderWithActions,
-  SectionHeaderWithAction,
-} from "@/components/layout";
+import { AddLink } from "@/components/core/button/add-link";
+import { Button } from "@/components/core/button/button";
 import { ChevronLeftIcon } from "@heroicons/react/24/outline";
 import { EditRoutineActions } from "./-components/edit-routine-actions";
+import { EditRoutineForm } from "@/features/routines/components/edit-routine-form";
+import { PageHeaderWithActions } from "@/components/layout/headings/page-header-with-actions";
+import { RoutineItemList } from "@/features/routines/components/routine-item-list";
+import { SectionHeaderWithAction } from "@/components/layout/headings/section-header-with-action";
 
 import { ITEMS, ROUTINE, ROUTINES } from "@/constants/entities";
 import { ADD } from "@/constants/actions";

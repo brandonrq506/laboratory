@@ -1,7 +1,7 @@
 import { type Control, useWatch } from "react-hook-form";
 
 import type { CategoryFormValues } from "../types/category-form";
-import { ExampleCompletedTask } from "@/features/tasks/components";
+import { ExampleCompletedTask } from "@/features/tasks/components/example-completed-task";
 
 import { TASK_STATUS } from "@/features/tasks/types/task";
 

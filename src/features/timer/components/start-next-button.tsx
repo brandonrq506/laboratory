@@ -1,6 +1,6 @@
-import { Button } from "@/components/core";
+import { Button } from "@/components/core/button/button";
 import type { ScheduledTaskAPI } from "@/features/tasks/types/task";
-import { floorMilliseconds } from "@/utils";
+import { floorMilliseconds } from "@/utils/floor-milliseconds";
 import { useActivateTask } from "@/features/tasks/api/tanstack/use-activate-task";
 
 interface Props {

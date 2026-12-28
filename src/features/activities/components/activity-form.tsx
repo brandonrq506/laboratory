@@ -2,10 +2,10 @@ import { FormProvider, useForm } from "react-hook-form";
 
 import { ACTIVITY_TIME, type ActivityFormValues } from "../types/activity-form";
 import { ActivityTimeFields } from "./activity-time-fields";
-import { Button } from "@/components/core";
-import { CategorySelect } from "@/features/categories/components";
+import { Button } from "@/components/core/button/button";
+import { CategorySelect } from "@/features/categories/components/category-select";
 import { SUGGESTED_DURATIONS } from "../utils/durations";
-import { TextInput } from "@/components/form";
+import { TextInput } from "@/components/form/text-input/text-input";
 
 const defaultActivity: ActivityFormValues = {
   activity_time: ACTIVITY_TIME.SAME,

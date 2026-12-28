@@ -1,7 +1,7 @@
 import { useFormContext } from "react-hook-form";
 
 import type { ActivityFormValues } from "../types/activity-form";
-import { NumberInput } from "@/components/form";
+import { NumberInput } from "@/components/form/number-input/number-input";
 import { TimeError } from "./time-error";
 
 export const ActivityDurationFields = () => {

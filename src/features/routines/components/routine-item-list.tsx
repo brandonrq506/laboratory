@@ -1,7 +1,7 @@
 import { getRouteApi } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 
-import { EmptyList } from "@/components/core";
+import { EmptyList } from "@/components/core/list/empty-list";
 import { SortableRoutineItemList } from "./sortable-routine-item-list";
 import { routineByIdQueryOptions } from "../api/queries";
 

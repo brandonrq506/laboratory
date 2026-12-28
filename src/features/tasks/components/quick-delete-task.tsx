@@ -1,6 +1,6 @@
 import { useDeleteTask } from "../api/tanstack/use-delete-task";
 
-import { IconButton } from "@/components/core";
+import { IconButton } from "@/components/core/button/icon-button";
 import { TrashIcon } from "@heroicons/react/24/outline";
 
 import { DELETE } from "@/constants/actions";

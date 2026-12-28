@@ -2,13 +2,14 @@ import { ComboboxOption } from "@headlessui/react";
 import type { MutationStatus } from "@tanstack/react-query";
 import { clsx } from "clsx";
 
-import { Dot, QueryStatusIndicator } from "@/components/core";
 import type { ActivityWithCategory } from "@/features/activities/types/activity";
 import type { AddableChoice } from "../types/addable-choice";
+import { Dot } from "@/components/core/dot/dot";
 import { DurationButtons } from "./duration-buttons";
+import { QueryStatusIndicator } from "@/components/core/query-status-indicator/query-status-indicator";
 import { getColorByName } from "@/features/colors/utils/get-color-by-name";
 import { hasChangingTime } from "@/features/activities/utils/has-changing-time";
-import { useOnlineStatus } from "@/hooks";
+import { useOnlineStatus } from "@/hooks/use-online-status";
 
 const ROUTINE_DOT_STYLES =
   "ring-foreground-subtle rounded-full fill-white ring-1 dark:ring-white";

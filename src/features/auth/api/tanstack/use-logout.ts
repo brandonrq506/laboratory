@@ -1,4 +1,4 @@
-import { useAuth } from "../../stores";
+import { useAuth } from "../../stores/use-auth";
 import { useMutation } from "@tanstack/react-query";
 
 import { logout as logoutFn } from "../axios/logout";

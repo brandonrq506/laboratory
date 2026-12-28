@@ -6,7 +6,7 @@ import { INSERT_MODE } from "../../types/task";
 import { activities } from "@/test/store/activities";
 import { apiRoutes } from "@/test/handlers/api-routes";
 import { createDeferred } from "@/test/utils/create-deferred";
-import { localDateToUtc } from "@/utils";
+import { localDateToUtc } from "@/utils/date-conversion";
 import { renderAppAt } from "@/test/utils/render-app-at";
 import { routines } from "@/test/store/routines";
 import { scheduledTasks } from "@/test/store/tasks";

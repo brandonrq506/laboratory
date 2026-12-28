@@ -1,4 +1,4 @@
-import type { BaseEntity } from "@/types/core";
+import type { BaseEntity } from "@/types/core/base-entity";
 import type { CategoryModel } from "@/features/categories/types/category";
 
 export interface ActivityEditableColumns {

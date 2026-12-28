@@ -18,7 +18,7 @@ import { apiRoutes } from "@/test/handlers/api-routes";
 import { server } from "@/test/server";
 
 import { addSeconds } from "date-fns";
-import { formatDatetimeTo12hTime } from "@/utils";
+import { formatDatetimeTo12hTime } from "@/utils/format-datetime-to-12h-time";
 
 vi.mock("@tanstack/react-router", async (importOriginal) => ({
   ...(await importOriginal<typeof TanStackReactRouter>()),

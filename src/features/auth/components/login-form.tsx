@@ -1,8 +1,8 @@
 import { useForm } from "react-hook-form";
 import { useLogin } from "../api/tanstack/use-login";
 
-import { Button } from "@/components/core";
-import { TextInput } from "@/components/form";
+import { Button } from "@/components/core/button/button";
+import { TextInput } from "@/components/form/text-input/text-input";
 
 import { HttpStatusCode, isAxiosError } from "axios";
 import type { LoginFormType } from "../types/login-form";

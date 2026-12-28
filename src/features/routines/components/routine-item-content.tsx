@@ -1,11 +1,9 @@
-import {
-  Badge,
-  DurationLabel,
-  RainbowBadge,
-  StartTimeLabel,
-} from "@/components/core";
+import { Badge } from "@/components/core/badge/badge";
 import { DeleteRoutineItem } from "./delete-routine-item";
+import { DurationLabel } from "@/components/core/time/duration-label";
 import { Fragment } from "react/jsx-runtime";
+import { RainbowBadge } from "@/components/core/badge/rainbow-badge";
+import { StartTimeLabel } from "@/components/core/time/start-time-label";
 
 import {
   ROUTINE_ITEM_TYPE,

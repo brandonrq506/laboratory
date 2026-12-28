@@ -2,7 +2,7 @@ import {
   PERFORMANCE_TIER,
   type PerformanceTier,
 } from "../types/performance-tier";
-import { secondsToRoundedMinutes } from "@/utils";
+import { secondsToRoundedMinutes } from "@/utils/duration";
 
 interface Props {
   expected_seconds: number;

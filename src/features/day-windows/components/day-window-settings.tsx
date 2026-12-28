@@ -1,5 +1,5 @@
 import { DayWindowRow } from "./day-window-row";
-import { HeadingSmall } from "@/components/layout";
+import { HeadingSmall } from "@/components/layout/headings/heading-small";
 import { clsx } from "clsx";
 
 import { ISO_DAY } from "../types/day-window";

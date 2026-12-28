@@ -4,8 +4,9 @@ import type {
   RoutineItem,
   RoutineItemWithExpectedStartTime,
 } from "../types/routine";
-import { floorMilliseconds, splitHHMM } from "@/utils";
 import { calculateTimelineStartTimes } from "@/utils/calculate-timeline-start-times";
+import { floorMilliseconds } from "@/utils/floor-milliseconds";
+import { splitHHMM } from "@/utils/split-hhmm";
 
 const deriveInitialStartTime = (startTime: string | null) => {
   const now = floorMilliseconds(new Date());

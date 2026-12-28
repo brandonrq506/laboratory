@@ -1,5 +1,5 @@
-import { Card } from "@/components/layout";
-import { LinkButton } from "@/components/core";
+import { Card } from "@/components/layout/card";
+import { LinkButton } from "@/components/core/button/link-button";
 import type { NotFoundRouteProps } from "@tanstack/react-router";
 import { getNotFoundPageContent } from "../-utils/get-not-found-page-content";
 

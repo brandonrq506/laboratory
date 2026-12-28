@@ -1,7 +1,7 @@
 import type { TimeInputTransform } from "../types";
 
 import { format, isValid, set } from "date-fns";
-import { splitHHMM } from "@/utils";
+import { splitHHMM } from "@/utils/split-hhmm";
 
 const HHMM_FORMAT = "HH:mm";
 

@@ -1,4 +1,4 @@
-import type { ObjectValues } from "@/types/core";
+import type { ObjectValues } from "@/types/core/object-values";
 
 export const DAY_OUTCOME = {
   ON_TRACK: "onTrack",

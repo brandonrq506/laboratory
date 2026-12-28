@@ -3,7 +3,7 @@ import { render, screen } from "@/test/test-utils";
 import { ScheduledTaskForm } from "../scheduled-task-form";
 
 import { scheduledTasks } from "@/test/store/tasks";
-import { utcToLocalDate } from "@/utils";
+import { utcToLocalDate } from "@/utils/date-conversion";
 
 describe("ScheduledTaskForm", () => {
   it("does not focus notes when an existing note is present", () => {

@@ -7,9 +7,11 @@ import { routineByIdQueryOptions } from "../api/queries";
 
 import type { EditRoutineForm as FormType } from "../types/routine-form";
 
-import { TextInput, TimeInput, wallClockTransform } from "@/components/form";
-import { Button } from "@/components/core";
+import { Button } from "@/components/core/button/button";
+import { TextInput } from "@/components/form/text-input/text-input";
+import { TimeInput } from "@/components/form/time-input/time-input";
 import { UPDATE } from "@/constants/actions";
+import { wallClockTransform } from "@/components/form/time-input/utils/time-input-transforms";
 
 const routeApi = getRouteApi("/__protected/routines_/$routineId/edit");
 

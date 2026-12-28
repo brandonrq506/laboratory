@@ -1,13 +1,11 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 
-import {
-  CategoryBadge,
-  NewCategoryButton,
-} from "@/features/categories/components";
 import { Link, Outlet, createFileRoute } from "@tanstack/react-router";
-import { PageHeaderWithActions } from "@/components/layout";
+import { CategoryBadge } from "@/features/categories/components/category-badge";
+import { NewCategoryButton } from "@/features/categories/components/new-category-button";
+import { PageHeaderWithActions } from "@/components/layout/headings/page-header-with-actions";
 import { categoryListQueryOptions } from "@/features/categories/api/queries";
-import { getPageTitle } from "@/utils";
+import { getPageTitle } from "@/utils/get-page-title";
 
 export const Route = createFileRoute("/__protected/settings/categories")({
   loader: ({ context: { queryClient } }) =>

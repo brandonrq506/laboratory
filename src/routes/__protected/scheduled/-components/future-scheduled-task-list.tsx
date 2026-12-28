@@ -1,10 +1,8 @@
-import {
-  FutureScheduledCardContent,
-  ScheduledItemCard,
-  ScheduledItemCardOverlay,
-  SortableTaskList,
-} from "@/features/tasks/components";
-import { Loading } from "@/components/core";
+import { FutureScheduledCardContent } from "@/features/tasks/components/future-scheduled-card-content";
+import { Loading } from "@/components/core/loading/loading";
+import { ScheduledItemCard } from "@/features/tasks/components/scheduled-item-card";
+import { ScheduledItemCardOverlay } from "@/features/tasks/components/scheduled-item-card-overlay";
+import { SortableTaskList } from "@/features/tasks/components/sortable-task-list";
 import { TaskErrorList } from "@/features/tasks/components/task-error-list";
 
 import { useFutureScheduledListData } from "@/features/tasks/hooks/use-future-scheduled-list-data";

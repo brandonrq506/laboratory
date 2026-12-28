@@ -1,11 +1,13 @@
-import { type RenderOptions, render } from "@testing-library/react";
+import {
+  type RenderOptions,
+  render as renderWithoutProviders,
+} from "@testing-library/react";
 import { CommonProviders } from "./common-wrapper";
 import type { ReactElement } from "react";
 
-const customRender = (
+export const render = (
   ui: ReactElement,
   options?: Omit<RenderOptions, "wrapper">,
-) => render(ui, { wrapper: CommonProviders, ...options });
+) => renderWithoutProviders(ui, { wrapper: CommonProviders, ...options });
 
 export * from "@testing-library/react";
-export { customRender as render };

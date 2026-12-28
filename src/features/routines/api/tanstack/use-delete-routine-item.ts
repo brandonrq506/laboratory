@@ -2,9 +2,9 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { deleteRoutineItem } from "../axios/delete-routine-item";
 import { refreshRoutines } from "../../utils/refresh-routines";
-import { removeById } from "@/utils/array";
+import { removeById } from "@/utils/array/remove-by-id";
 import { routineByIdQueryOptions } from "../queries";
-import { snapshotQueries } from "@/utils/tanstack/helpers";
+import { snapshotQueries } from "@/utils/tanstack/helpers/snapshot-queries";
 
 export const useDeleteRoutineItem = () => {
   const queryClient = useQueryClient();

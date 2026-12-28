@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { routineByIdQueryOptions } from "@/features/routines/api/queries";
-import { useNavigateBack } from "@/hooks";
+import { useNavigateBack } from "@/hooks/use-navigate-back";
 import { useSuspenseQuery } from "@tanstack/react-query";
 
-import { DeleteRoutineDialog } from "@/features/routines/components";
+import { DeleteRoutineDialog } from "@/features/routines/components/delete-routine-dialog";
 
 export const Route = createFileRoute(
   "/__protected/routines_/$routineId/edit/delete",

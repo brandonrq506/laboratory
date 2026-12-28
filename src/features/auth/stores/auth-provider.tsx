@@ -14,7 +14,7 @@ import {
 } from "@/libs/auth-interceptors";
 import type { AnyRouter } from "@tanstack/react-router";
 import { AuthContext } from "./auth-context";
-import { FullScreenLoading } from "@/components/core";
+import { FullScreenLoading } from "@/components/core/loading/full-screen-loading";
 import type { SessionStatus } from "./auth-context-type";
 import { clearPreferencesFromLocalStorage } from "@/features/user-preferences/utils/local-storage";
 import { flushSync } from "react-dom";

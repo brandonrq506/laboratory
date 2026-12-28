@@ -9,7 +9,7 @@ import type {
   DateFilterOperators,
   ExactFilterOperators,
   SortParams,
-} from "@/types/core";
+} from "@/types/core/api-query";
 
 import { TASK_STATUS, type TaskStatus } from "../types/task";
 

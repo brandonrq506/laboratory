@@ -3,7 +3,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { hideRoutine } from "../axios/hide-routine";
 import { refreshRoutine } from "../../utils/refresh-routine";
 import { routineByIdQueryOptions } from "../queries";
-import { snapshotQueries } from "@/utils/tanstack/helpers";
+import { snapshotQueries } from "@/utils/tanstack/helpers/snapshot-queries";
 
 export const useHideRoutine = () => {
   const queryClient = useQueryClient();

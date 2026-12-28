@@ -1,4 +1,4 @@
-import { useUserPreference } from "@/features/user-preferences/hooks";
+import { useUserPreference } from "@/features/user-preferences/hooks/use-user-preference";
 
 import { Link } from "@tanstack/react-router";
 import clsx from "clsx";

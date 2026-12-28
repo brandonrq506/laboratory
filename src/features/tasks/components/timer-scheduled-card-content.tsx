@@ -1,4 +1,4 @@
-import { TimerRoutineGroupContent } from "@/features/routines/components";
+import { TimerRoutineGroupContent } from "@/features/routines/components/timer-routine-group-content";
 import { TimerScheduledTaskContent } from "./timer-scheduled-task-content";
 
 import { CARD_TYPE, type ScheduledRenderItem } from "../types/scheduled-list";

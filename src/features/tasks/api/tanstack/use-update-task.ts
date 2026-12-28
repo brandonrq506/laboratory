@@ -1,6 +1,6 @@
 import type { BaseTaskAPI, TaskAPI } from "../../types/task";
 import { taskByIdQueryOptions, taskKeys } from "../queries";
-import { optimisticMutation } from "@/utils/tanstack/helpers";
+import { optimisticMutation } from "@/utils/tanstack/helpers/optimistic-mutation";
 import { updateTask } from "../axios/update-task";
 import { useMutation } from "@tanstack/react-query";
 

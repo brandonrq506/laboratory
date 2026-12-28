@@ -1,4 +1,5 @@
-import type { ObjectValues, Option } from "@/types/core";
+import type { ObjectValues } from "@/types/core/object-values";
+import type { Option } from "@/types/core/option";
 
 export const ACTIVITY_TIME = {
   SAME: "same",

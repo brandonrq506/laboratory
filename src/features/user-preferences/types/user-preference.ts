@@ -1,4 +1,5 @@
-import type { BaseEntity, ObjectValues } from "@/types/core";
+import type { BaseEntity } from "@/types/core/base-entity";
+import type { ObjectValues } from "@/types/core/object-values";
 import type { THEME } from "./theme";
 
 export const USER_PREFERENCE_KEY = {

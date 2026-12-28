@@ -4,7 +4,7 @@ import type { InsertMode } from "@/features/tasks/types/task";
 import { RoutineItemOption } from "./routine-item-option";
 import { filterOptions } from "@/components/form/combo-box/utils/filter-options";
 import { routineNestableCandidateListQueryOptions } from "../api/queries";
-import { transformToOption } from "@/utils";
+import { transformToOption } from "@/utils/transform-to-option";
 
 interface Props {
   insertMode: InsertMode;

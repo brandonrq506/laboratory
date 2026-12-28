@@ -1,8 +1,8 @@
-import { useNavigateBack } from "@/hooks";
+import { useNavigateBack } from "@/hooks/use-navigate-back";
 
-import { AddRoutineItemsDialog } from "@/features/routines/components";
+import { AddRoutineItemsDialog } from "@/features/routines/components/add-routine-items-dialog";
 import { createFileRoute } from "@tanstack/react-router";
-import { getPageTitle } from "@/utils";
+import { getPageTitle } from "@/utils/get-page-title";
 import { validateAddTasksSearch } from "@/features/tasks/utils/validate-add-tasks-search";
 
 export const Route = createFileRoute(

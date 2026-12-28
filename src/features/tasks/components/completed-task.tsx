@@ -1,11 +1,12 @@
 import { Link, type LinkProps } from "@tanstack/react-router";
-import { Card } from "@/components/layout";
+import { Card } from "@/components/layout/card";
 import type { CompletedTaskAPI } from "../types/task";
 import { DeleteTask } from "./delete-task";
-import { Dot } from "@/components/core";
+import { Dot } from "@/components/core/dot/dot";
 import { TaskNotePreview } from "./task-note-preview";
 
-import { formatDatetimeTo12hTime, formatSeconds } from "@/utils";
+import { formatDatetimeTo12hTime } from "@/utils/format-datetime-to-12h-time";
+import { formatSeconds } from "@/utils/duration";
 import { getColorByName } from "@/features/colors/utils/get-color-by-name";
 import { getCompletedTaskDelta } from "../utils/get-completed-task-delta";
 import { getDurationInSeconds } from "../utils/get-duration-in-seconds";

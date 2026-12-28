@@ -1,4 +1,4 @@
-import { floorSeconds } from "@/utils";
+import { floorSeconds } from "@/utils/floor-seconds";
 
 import { endOfDay, min, roundToNearestMinutes } from "date-fns";
 

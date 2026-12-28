@@ -1,5 +1,5 @@
 import axios, { type AxiosError, type AxiosResponse } from "axios";
-import { isHtmlResponse } from "@/utils";
+import { isHtmlResponse } from "@/utils/is-html-response";
 
 const API_URL = import.meta.env.VITE_API_URL;
 

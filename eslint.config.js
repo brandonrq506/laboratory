@@ -40,15 +40,24 @@ const LIBRARIES_AND_SHARED_CODE_COME_FIRST = [
   },
 ];
 
+const NO_BARREL_FILES = {
+  selector:
+    ":matches(ExportNamedDeclaration, ExportAllDeclaration)[source.value=/^(\\.|@\\/)/], ExportNamedDeclaration:not([source])[specifiers.length>0]",
+  message:
+    "Export a thing where it is defined, and import it from there. A file that re-exports others makes every importer load all of them.",
+};
+
+const RESTRICTED_IN_TESTS_TOO = [CLASS_NAMES_USE_CLSX, NO_BARREL_FILES];
+
 const ALWAYS_RESTRICTED = [
-  CLASS_NAMES_USE_CLSX,
+  ...RESTRICTED_IN_TESTS_TOO,
   ...LIBRARIES_AND_SHARED_CODE_COME_FIRST,
 ];
 
 const OPTIMISTIC_CHANGES_COME_FROM_THE_HELPER = {
   selector: "Property[key.name='onMutate']",
   message:
-    "Use optimisticMutation from @/utils/tanstack/helpers. It undoes a failed change and keeps the others.",
+    "Use optimisticMutation from @/utils/tanstack/helpers/optimistic-mutation. It undoes a failed change and keeps the others.",
 };
 
 const HOOKS_WITH_THEIR_OWN_UNDO_CODE = [
@@ -62,7 +71,7 @@ const HOOKS_WITH_THEIR_OWN_UNDO_CODE = [
 const TASK_REFRESHES_WAIT_FOR_PENDING_CHANGES = {
   selector: "CallExpression[callee.property.name='invalidateQueries']",
   message:
-    "Use invalidateQueries from @/utils/tanstack/helpers. It waits for the changes that are still being saved.",
+    "Use invalidateQueries from @/utils/tanstack/helpers/invalidate-queries. It waits for the changes that are still being saved.",
 };
 
 /** @type {import('eslint').Linter.Config[]} */
@@ -128,7 +137,7 @@ export default [
       "no-multi-assign": "error",
       "no-negated-condition": "error",
       "no-nested-ternary": "error",
-      "no-restricted-syntax": ["error", CLASS_NAMES_USE_CLSX],
+      "no-restricted-syntax": ["error", ...RESTRICTED_IN_TESTS_TOO],
       "no-return-assign": ["error", "always"],
       "no-self-compare": "error",
       "no-template-curly-in-string": "error",
@@ -181,7 +190,8 @@ export default [
             {
               group: ["@heroicons/react/*"],
               importNames: ["SlashIcon"],
-              message: "Use OfflineIcon from @/components/core.",
+              message:
+                "Use OfflineIcon from @/components/core/network/offline-icon.",
             },
           ],
         },

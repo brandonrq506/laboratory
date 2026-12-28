@@ -1,4 +1,4 @@
-import { IconButton } from "@/components/core";
+import { IconButton } from "@/components/core/button/icon-button";
 import { TrashIcon } from "@heroicons/react/24/outline";
 
 interface Props {

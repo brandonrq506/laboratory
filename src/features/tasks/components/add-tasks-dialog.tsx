@@ -4,7 +4,7 @@ import { ActivityOption } from "./activity-option";
 import { AddDialog } from "./add-dialog";
 import { RoutineOptions } from "./routine-options";
 
-import { localDateToUtc } from "@/utils";
+import { localDateToUtc } from "@/utils/date-conversion";
 import { useCreateScheduledTask } from "../api/tanstack/use-create-scheduled-task";
 
 interface Props {

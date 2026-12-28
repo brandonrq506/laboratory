@@ -5,7 +5,7 @@ import type {
 } from "../types/task";
 import { addSeconds, differenceInSeconds } from "date-fns";
 import { calculateTimelineStartTimes } from "@/utils/calculate-timeline-start-times";
-import { floorMilliseconds } from "@/utils";
+import { floorMilliseconds } from "@/utils/floor-milliseconds";
 
 export const calculateScheduledTaskStartTimes = (
   tasks: readonly ScheduledTaskAPI[],

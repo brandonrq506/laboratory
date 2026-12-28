@@ -3,17 +3,17 @@ import { useState } from "react";
 import { useSuspenseQuery } from "@tanstack/react-query";
 
 import { AddTasksLink } from "@/features/tasks/components/add-tasks-link";
-import { DateFilter } from "@/components/core/date";
+import { DateFilter } from "@/components/core/date/date-filter";
 import { FutureScheduledTaskList } from "./-components/future-scheduled-task-list";
-import { HeadingLarge } from "@/components/layout";
+import { HeadingLarge } from "@/components/layout/headings/heading-large";
 import { StartTimeControl } from "./-components/start-time-control";
 
 import { dayWindowsQueryOptions } from "@/features/day-windows/api/queries";
 import { futureTasksQueryOptions } from "@/features/tasks/api/queries";
 import { getDayStart } from "@/features/day-windows/utils/get-day-start";
-import { getPageTitle } from "@/utils";
+import { getPageTitle } from "@/utils/get-page-title";
 import { redirectScheduledPastDate } from "@/utils/task-date-routing";
-import { validateDateSearch } from "@/utils/search";
+import { validateDateSearch } from "@/utils/search/validate-date-search";
 
 type ScheduledSearch = {
   date: string;

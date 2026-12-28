@@ -1,12 +1,12 @@
 import { useNavigate } from "@tanstack/react-router";
 import { useUpdateTask } from "../api/tanstack/use-update-task";
 
-import type { DirtyFields } from "@/types/core";
+import type { DirtyFields } from "@/types/core/form";
 import type { InProgressFormType } from "../types/task-form";
 import type { InProgressTaskAPI } from "../types/task";
 import { InProgressTaskForm } from "./in-progress-task-form";
 import { adjustInProgressStartTime } from "../utils/adjust-in-progress-start-time";
-import { floorSeconds } from "@/utils";
+import { floorSeconds } from "@/utils/floor-seconds";
 
 type Props = {
   task: InProgressTaskAPI;

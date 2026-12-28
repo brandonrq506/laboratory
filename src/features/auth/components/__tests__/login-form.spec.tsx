@@ -1,6 +1,6 @@
 import { HttpResponse, http } from "msw";
 import { render, screen, waitFor } from "@/test/test-utils";
-import { AuthProvider } from "../../stores";
+import { AuthProvider } from "../../stores/auth-provider";
 import { LoginForm } from "../login-form";
 import { apiRoutes } from "@/test/handlers/api-routes";
 import { server } from "@/test/server";

@@ -4,7 +4,7 @@ import {
   createFileRoute,
   linkOptions,
 } from "@tanstack/react-router";
-import { Card } from "@/components/layout";
+import { Card } from "@/components/layout/card";
 import clsx from "clsx";
 
 const settingsTabs = linkOptions([

@@ -2,17 +2,19 @@ import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useTable } from "@tanstack/react-table";
 
-import { EmptyState, Loading, SortIcon } from "@/components/core";
 import {
   activityTableColumnHelper,
   activityTableFeatures,
 } from "../utils/activity-table-features";
 import { ActivityActionMenu } from "./activity-action-menu";
-import { CategoryBadge } from "@/features/categories/components";
-import { StateInputText } from "@/components/form";
+import { CategoryBadge } from "@/features/categories/components/category-badge";
+import { EmptyState } from "@/components/core/table/empty-state";
+import { Loading } from "@/components/core/loading/loading";
+import { SortIcon } from "@/components/core/table/sort-icon";
+import { StateInputText } from "@/components/form/text-input/state-input-text";
 import { activityListQueryOptions } from "../api/queries";
 import { clsx } from "clsx";
-import { secondsToHHmm } from "@/utils";
+import { secondsToHHmm } from "@/utils/duration";
 
 export const ActivityTable = () => {
   const { data, isPending, isSuccess } = useQuery(activityListQueryOptions());

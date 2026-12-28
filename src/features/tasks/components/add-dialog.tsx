@@ -1,19 +1,17 @@
 import { Combobox, ComboboxOptions } from "@headlessui/react";
 import { Suspense, useRef, useState } from "react";
 
-import {
-  DialogCloseButton,
-  Loading,
-  QueryStatusIndicator,
-  ResponsiveDialog,
-} from "@/components/core";
 import { ActivityOptions } from "./activity-options";
 import type { ActivityWithCategory } from "@/features/activities/types/activity";
 import { AddTasksSearch } from "./add-tasks-search";
 import type { AddableChoice } from "../types/addable-choice";
-import { CreateActivityForm } from "@/features/activities/components";
+import { CreateActivityForm } from "@/features/activities/components/create-activity-form";
+import { DialogCloseButton } from "@/components/core/modal/dialog-close-button";
 import { InsertModeButton } from "./insert-mode-button";
+import { Loading } from "@/components/core/loading/loading";
 import type { MutationStatus } from "@tanstack/react-query";
+import { QueryStatusIndicator } from "@/components/core/query-status-indicator/query-status-indicator";
+import { ResponsiveDialog } from "@/components/core/modal/responsive-dialog";
 
 import { INSERT_MODE, type InsertMode } from "../types/task";
 import { ACTIVITY } from "@/constants/entities";

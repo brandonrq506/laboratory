@@ -1,7 +1,7 @@
 import { useUnhideRoutine } from "../api/tanstack/use-unhide-routine";
 
 import { EyeSlashIcon } from "@heroicons/react/24/outline";
-import { IconButton } from "@/components/core";
+import { IconButton } from "@/components/core/button/icon-button";
 
 import { ROUTINE } from "@/constants/entities";
 import { UNHIDE } from "@/constants/actions";

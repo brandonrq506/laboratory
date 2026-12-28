@@ -1,4 +1,4 @@
-import { ProtectiveModal } from "@/components/core";
+import { ProtectiveModal } from "@/components/core/modal/protective-modal";
 import { useDeleteActivity } from "../api/tanstack/use-delete-activity";
 
 import { ACTIVITY } from "@/constants/entities";

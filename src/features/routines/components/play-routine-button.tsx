@@ -1,6 +1,6 @@
 import { useApplyRoutine } from "@/features/routines/api/tanstack/use-apply-routine";
 
-import { IconButton } from "@/components/core";
+import { IconButton } from "@/components/core/button/icon-button";
 import { PlayIcon } from "@heroicons/react/24/solid";
 
 import { ROUTINE } from "@/constants/entities";

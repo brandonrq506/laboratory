@@ -1,4 +1,4 @@
-import { useNavigateBack } from "@/hooks";
+import { useNavigateBack } from "@/hooks/use-navigate-back";
 import { useSuspenseQuery } from "@tanstack/react-query";
 
 import { DeleteActivityDialog } from "@/features/activities/components/delete-activity-dialog";

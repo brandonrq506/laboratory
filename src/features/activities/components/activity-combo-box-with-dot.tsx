@@ -1,10 +1,11 @@
 import { type FieldValues, useController } from "react-hook-form";
 import { useQuery } from "@tanstack/react-query";
 
-import type { EnhancedOption, OptionControllerProps } from "@/types/core";
 import type { ComboBoxType } from "@/components/form/combo-box/types";
-import { ComboBoxWithRenderer } from "@/components/form";
-import { Dot } from "@/components/core";
+import { ComboBoxWithRenderer } from "@/components/form/combo-box/combo-box-with-renderer";
+import { Dot } from "@/components/core/dot/dot";
+import type { EnhancedOption } from "@/types/core/option";
+import type { OptionControllerProps } from "@/types/core/form";
 import { activityListQueryOptions } from "../api/queries";
 import { getColorByName } from "@/features/colors/utils/get-color-by-name";
 

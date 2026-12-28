@@ -1,4 +1,4 @@
-import { SortableItemCardOverlay } from "@/components/core";
+import { SortableItemCardOverlay } from "@/components/core/dnd/sortable-item-card-overlay";
 
 import { CARD_INDENT_CLASS } from "../constants/card-indent";
 

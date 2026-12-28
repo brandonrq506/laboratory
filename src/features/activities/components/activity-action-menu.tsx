@@ -1,6 +1,6 @@
 import { PencilIcon, TrashIcon } from "@heroicons/react/24/outline";
 import { MenuItem } from "@headlessui/react";
-import { ThreeDotsMenu } from "@/components/core";
+import { ThreeDotsMenu } from "@/components/core/menu/three-dots-menu";
 
 import { DELETE, UPDATE } from "@/constants/actions";
 import { ACTIVITY } from "@/constants/entities";

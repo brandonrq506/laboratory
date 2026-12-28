@@ -5,9 +5,9 @@ import {
   todayCompletedTasksQueryOptions,
 } from "@/features/tasks/api/queries";
 import { ScheduledTaskList } from "./-components/scheduled-task-list";
-import { TimerPanel } from "@/features/timer/components";
+import { TimerPanel } from "@/features/timer/components/timer-panel";
 import { TodayCompletedTaskList } from "./-components/today-completed-task-list";
-import { getPageTitle } from "@/utils";
+import { getPageTitle } from "@/utils/get-page-title";
 
 export const Route = createFileRoute("/__protected/timer")({
   loader: ({ context: { queryClient } }) => {

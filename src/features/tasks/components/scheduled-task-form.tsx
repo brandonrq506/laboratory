@@ -1,13 +1,16 @@
 import { useController, useForm } from "react-hook-form";
 
-import { Badge, Button, DurationLabel } from "@/components/core";
-import { DateInput, TextArea } from "@/components/form";
+import { Badge } from "@/components/core/badge/badge";
+import { Button } from "@/components/core/button/button";
+import { DateInput } from "@/components/form/date-input/date-input";
+import { DurationLabel } from "@/components/core/time/duration-label";
 import { ExpectedTimeField } from "./expected-time-field";
-import { HeadingLarge } from "@/components/layout";
+import { HeadingLarge } from "@/components/layout/headings/heading-large";
 import type { ScheduleForm } from "../types/task-form";
 import type { ScheduledTaskAPI } from "../types/task";
+import { TextArea } from "@/components/form/textarea/text-area";
 
-import { getToday } from "@/utils";
+import { getToday } from "@/utils/get-today";
 import { hasChangingTime } from "@/features/activities/utils/has-changing-time";
 
 import type { DirtyFields } from "@/types/core/form";

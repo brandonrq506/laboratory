@@ -1,4 +1,4 @@
-import { floorSeconds } from "@/utils";
+import { floorSeconds } from "@/utils/floor-seconds";
 
 import { getMinutes, getSeconds, roundToNearestMinutes } from "date-fns";
 

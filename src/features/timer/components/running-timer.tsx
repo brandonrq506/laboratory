@@ -1,5 +1,6 @@
-import { Dot, DurationLabel } from "@/components/core";
 import { ArrowsPointingOutIcon } from "@heroicons/react/24/outline";
+import { Dot } from "@/components/core/dot/dot";
+import { DurationLabel } from "@/components/core/time/duration-label";
 import type { InProgressTaskAPI } from "@/features/tasks/types/task";
 import { Link } from "@tanstack/react-router";
 import { RunningTimerButton } from "./running-timer-button";

@@ -14,7 +14,7 @@ import { apiRoutes } from "@/test/handlers/api-routes";
 import { server } from "@/test/server";
 
 import { calculateFutureTaskStartTimes } from "@/features/tasks/utils/calculate-future-task-start-times";
-import { formatDatetimeTo12hTime } from "@/utils";
+import { formatDatetimeTo12hTime } from "@/utils/format-datetime-to-12h-time";
 
 import type * as TanStackReactRouter from "@tanstack/react-router";
 import type { ScheduledTaskAPI } from "@/features/tasks/types/task";

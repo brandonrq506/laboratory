@@ -7,7 +7,7 @@ import {
   type InputProps,
   Label,
 } from "@headlessui/react";
-import type { ObjectValues } from "@/types/core";
+import type { ObjectValues } from "@/types/core/object-values";
 import clsx from "clsx";
 
 const INPUT_TYPE = {

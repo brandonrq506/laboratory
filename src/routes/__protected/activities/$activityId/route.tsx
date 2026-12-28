@@ -1,11 +1,9 @@
 import { Outlet, createFileRoute } from "@tanstack/react-router";
-import {
-  getPageTitle,
-  mapApiNotFoundToRouteNotFound,
-  validateIdParam,
-} from "@/utils";
 import { ACTIVITY } from "@/constants/entities";
 import { activityByIdQueryOptions } from "@/features/activities/api/queries";
+import { getPageTitle } from "@/utils/get-page-title";
+import { mapApiNotFoundToRouteNotFound } from "@/utils/map-api-not-found-to-route-not-found";
+import { validateIdParam } from "@/utils/validate-id-param";
 
 export const Route = createFileRoute("/__protected/activities/$activityId")({
   staticData: { modal: true },

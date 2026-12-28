@@ -1,4 +1,4 @@
-import { FutureRoutineGroupContent } from "@/features/routines/components";
+import { FutureRoutineGroupContent } from "@/features/routines/components/future-routine-group-content";
 import { FutureScheduledTaskContent } from "./future-scheduled-task-content";
 
 import { CARD_TYPE, type ScheduledRenderItem } from "../types/scheduled-list";

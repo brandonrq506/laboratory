@@ -1,12 +1,12 @@
 import { useCreateStartTask } from "@/features/tasks/api/tanstack/use-create-start-task";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
-import { useOnlineStatus } from "@/hooks";
+import { useOnlineStatus } from "@/hooks/use-online-status";
 
-import { ActivityComboBoxWithDot } from "@/features/activities/components";
+import { ActivityComboBoxWithDot } from "@/features/activities/components/activity-combo-box-with-dot";
 import { IdleTimerButton } from "./idle-timer-button";
-import type { Option } from "@/types/core";
-import { floorMilliseconds } from "@/utils";
+import type { Option } from "@/types/core/option";
+import { floorMilliseconds } from "@/utils/floor-milliseconds";
 
 import { TASK_STATUS } from "@/features/tasks/types/task";
 

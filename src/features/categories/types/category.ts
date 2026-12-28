@@ -1,4 +1,4 @@
-import type { BaseEntity } from "@/types/core";
+import type { BaseEntity } from "@/types/core/base-entity";
 import type { Colors } from "@/features/colors/types/color";
 
 export interface CategoryModel extends BaseEntity {

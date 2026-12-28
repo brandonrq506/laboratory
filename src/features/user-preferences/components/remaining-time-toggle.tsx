@@ -1,7 +1,7 @@
 import { useUpdateUserPreference } from "../api/tanstack/use-update-user-preference";
-import { useUserPreference } from "../hooks";
+import { useUserPreference } from "../hooks/use-user-preference";
 
-import { Toggle } from "@/components/core";
+import { Toggle } from "@/components/core/toggle/toggle";
 
 import { USER_PREFERENCE_KEY } from "@/features/user-preferences/types/user-preference";
 

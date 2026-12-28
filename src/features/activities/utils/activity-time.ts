@@ -9,7 +9,7 @@ import {
   minutesToHoursAndMinutes,
   minutesToSeconds,
   secondsToRoundedMinutes,
-} from "@/utils";
+} from "@/utils/duration";
 import { addDuration } from "./durations";
 import { hasChangingTime } from "./has-changing-time";
 

@@ -1,5 +1,5 @@
 import { ADD } from "@/constants/actions";
-import { AddLink } from "@/components/core";
+import { AddLink } from "@/components/core/button/add-link";
 import { TASKS } from "@/constants/entities";
 import { linkOptions } from "@tanstack/react-router";
 

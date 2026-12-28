@@ -1,10 +1,8 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 
-import {
-  CompletedTask,
-  PerformanceSummaryCard,
-  TaskList,
-} from "@/features/tasks/components";
+import { CompletedTask } from "@/features/tasks/components/completed-task";
+import { PerformanceSummaryCard } from "@/features/tasks/components/performance-summary-card";
+import { TaskList } from "@/features/tasks/components/task-list";
 import { getRouteApi } from "@tanstack/react-router";
 import { historyTasksQueryOptions } from "@/features/tasks/api/queries";
 

@@ -1,5 +1,5 @@
 import { type FieldValues, useController } from "react-hook-form";
-import type { OptionControllerProps } from "@/types/core";
+import type { OptionControllerProps } from "@/types/core/form";
 import { Select } from "./select";
 import type { SelectType } from "./types";
 

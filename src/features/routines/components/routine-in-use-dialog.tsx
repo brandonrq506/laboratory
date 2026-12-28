@@ -1,13 +1,14 @@
 import { useHideRoutine } from "../api/tanstack/use-hide-routine";
 
-import { Button, Modal } from "@/components/core";
 import {
   ChevronRightIcon,
   InformationCircleIcon,
 } from "@heroicons/react/24/outline";
 import { Description, DialogTitle } from "@headlessui/react";
+import { Button } from "@/components/core/button/button";
 import { Link } from "@tanstack/react-router";
-import { pluralize } from "@/utils";
+import { Modal } from "@/components/core/modal/modal";
+import { pluralize } from "@/utils/pluralize";
 
 import { CANCEL, CLOSE, HIDE } from "@/constants/actions";
 import { ROUTINE } from "@/constants/entities";

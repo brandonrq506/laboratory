@@ -1,14 +1,14 @@
-import { PageHeaderWithActions } from "@/components/layout";
+import { PageHeaderWithActions } from "@/components/layout/headings/page-header-with-actions";
 
 import { Outlet, createFileRoute } from "@tanstack/react-router";
-import { ActivityTable } from "@/features/activities/components";
+import { ActivityTable } from "@/features/activities/components/activity-table";
 import { PlusIcon } from "@heroicons/react/24/outline";
-import { ResponsiveLinkButton } from "@/components/core";
+import { ResponsiveLinkButton } from "@/components/core/button/responsive-link-button";
 import { activityListQueryOptions } from "@/features/activities/api/queries";
 
 import { ACTIVITIES, ACTIVITY } from "@/constants/entities";
 import { ADD } from "@/constants/actions";
-import { getPageTitle } from "@/utils";
+import { getPageTitle } from "@/utils/get-page-title";
 
 export const Route = createFileRoute("/__protected/activities")({
   loader: ({ context }) =>

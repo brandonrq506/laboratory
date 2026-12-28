@@ -1,8 +1,8 @@
 import { ComboboxInput } from "@headlessui/react";
 import { MagnifyingGlassIcon } from "@heroicons/react/20/solid";
-import { OfflineIcon } from "@/components/core";
+import { OfflineIcon } from "@/components/core/network/offline-icon";
 
-import { useOnlineStatus } from "@/hooks";
+import { useOnlineStatus } from "@/hooks/use-online-status";
 
 interface Props {
   autoFocus: boolean;

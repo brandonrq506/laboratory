@@ -1,5 +1,6 @@
-import type { BaseEntity, ObjectValues } from "@/types/core";
 import type { ActivityWithCategory } from "@/features/activities/types/activity";
+import type { BaseEntity } from "@/types/core/base-entity";
+import type { ObjectValues } from "@/types/core/object-values";
 
 export const TASK_STATUS = {
   SCHEDULED: "scheduled",

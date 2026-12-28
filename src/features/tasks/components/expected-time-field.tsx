@@ -1,5 +1,5 @@
 import { DurationButtons } from "./duration-buttons";
-import { formatSeconds } from "@/utils";
+import { formatSeconds } from "@/utils/duration";
 
 interface Props {
   onChange: (seconds: number) => void;

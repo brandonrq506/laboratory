@@ -1,5 +1,6 @@
-import { DurationLabel, StartTimeLabel } from "@/components/core";
+import { DurationLabel } from "@/components/core/time/duration-label";
 import { RoutineGroupName } from "./routine-group-name";
+import { StartTimeLabel } from "@/components/core/time/start-time-label";
 import { TaskCountLabel } from "./task-count-label";
 
 import type { ScheduledTaskPreview } from "@/features/tasks/types/task";

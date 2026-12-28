@@ -1,10 +1,10 @@
 import { useForm } from "react-hook-form";
 
-import { Button } from "@/components/core";
+import { Button } from "@/components/core/button/button";
 import { CategoryFormTaskExample } from "./category-form-task-example";
 import type { CategoryFormValues } from "../types/category-form";
-import { ColorSelect } from "@/features/colors/components";
-import { TextInput } from "@/components/form";
+import { ColorSelect } from "@/features/colors/components/color-select";
+import { TextInput } from "@/components/form/text-input/text-input";
 
 import { COLOR_NAME } from "@/features/colors/types/color";
 
