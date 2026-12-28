@@ -1,6 +1,11 @@
 import { formatSixtieths } from "./format-sixtieths";
 import { minutesInHour } from "date-fns/constants";
 
+const getTextUnderNumber = (minutesLeft: number, unit: string) => {
+  if (minutesLeft === 0) return "time's up";
+  return minutesLeft > 0 ? `${unit} left` : `${unit} over`;
+};
+
 /**
  * The two texts the Focus Screen shows for the minutes left: a big number and the words under it.
  *
@@ -13,10 +18,9 @@ import { minutesInHour } from "date-fns/constants";
 export const getBigNumberAndLabel = (minutesLeft: number) => {
   const minutes = Math.abs(minutesLeft);
   const hasHours = minutes >= minutesInHour;
-  const isTimeUp = minutesLeft <= 0;
 
   return {
     bigNumber: hasHours ? formatSixtieths(minutes) : String(minutes),
-    label: `${hasHours ? "hours" : "min"} ${isTimeUp ? "over" : "left"}`,
+    label: getTextUnderNumber(minutesLeft, hasHours ? "hours" : "min"),
   };
 };

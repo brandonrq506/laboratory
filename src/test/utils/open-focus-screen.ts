@@ -83,15 +83,17 @@ const serveTasks = (initialTasks: TaskAPI[]) => {
   const store = createTaskStore(initialTasks);
   const { save, ...controls } = createSaveResponseControls();
   const savedChanges: object[] = [];
+  const onRunningTaskRequest = vi.fn();
 
   server.use(
-    http.get(apiRoutes.tasks, ({ request }) =>
-      HttpResponse.json(
-        store.withStatus(
-          new URL(request.url).searchParams.get("filter[status][eq]"),
-        ),
-      ),
-    ),
+    http.get(apiRoutes.tasks, ({ request }) => {
+      const status = new URL(request.url).searchParams.get(
+        "filter[status][eq]",
+      );
+      if (status === TASK_STATUS.IN_PROGRESS) onRunningTaskRequest();
+
+      return HttpResponse.json(store.withStatus(status));
+    }),
     http.patch<{ taskId: string }, object>(
       apiRoutes.task,
       async ({ params, request }) => {
@@ -120,7 +122,10 @@ const serveTasks = (initialTasks: TaskAPI[]) => {
 
   return {
     ...controls,
+    changeOnAnotherDevice: store.change,
+    onRunningTaskRequest,
     savedChanges,
+    startOnAnotherDevice: store.activate,
     statusOf: (taskId: number) => store.find(taskId)?.status,
   };
 };

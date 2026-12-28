@@ -1,3 +1,4 @@
+import { closeSound, prepareSound } from "@/features/timer/utils/beep";
 import {
   inProgressTasksQueryOptions,
   timerScheduledTasksQueryOptions,
@@ -16,8 +17,14 @@ export const Route = createFileRoute("/__protected/focus")({
     void queryClient.query(inProgressTasksQueryOptions()).catch(() => {});
     void queryClient.query(timerScheduledTasksQueryOptions()).catch(() => {});
   },
-  onEnter: keepScreenOn,
-  onLeave: letScreenTurnOff,
+  onEnter: () => {
+    keepScreenOn();
+    prepareSound();
+  },
+  onLeave: () => {
+    letScreenTurnOff();
+    closeSound();
+  },
   head: () => ({ meta: [{ title: getPageTitle("Focus Screen") }] }),
   component: FocusScreen,
 });

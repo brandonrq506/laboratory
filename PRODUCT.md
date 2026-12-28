@@ -48,7 +48,7 @@ It is used on both the phone and the computer, so every step has to work on both
 
 The best features make one of these easier:
 
-- **They move on without telling the app.** Most big overruns are this, not slow work: the user started something else and didn't unlock the phone or the computer to say so, or forgot the timer was running. Nothing tells them that the time is up.
+- **They move on without telling the app.** Most big overruns are this, not slow work: the user started something else and didn't unlock the phone or the computer to say so, or forgot the timer was running. Only the Focus Screen tells them that the time is up, and it has to be open.
 - **Timing takes energy.** The user has to remember to do it, every time. On low-energy days they forget or want nothing to do with the app, and an emergency fits none of their Activities. The record of the day has holes, and leaving them is fine. A hole is only the space between two Tasks: starting late or going to bed early isn't missing time.
 - **The plan can't hold a time.** Most days have a meeting, an appointment or a target, and being on time for it is how the user knows the plan is going as expected. Today they work it out by hand.
 - **Evenings slip.** At night the user sometimes stops recording and rests, and later wishes they had used the time better.
@@ -77,7 +77,7 @@ A feature fits when every answer is yes:
 
 - Start any Activity right away, or stop the Task in progress. Only one runs at a time.
 - See the time elapsed or remaining, which turns red when the Task is late, and the Expected Time under its name.
-- Open the Focus Screen, a full-screen view of the Task in progress that keeps the phone's screen on and shows the minutes left. Finish the Task there, or start the next one.
+- Open the Focus Screen, a full-screen view of the Task in progress that keeps the phone's screen on, shows the minutes left, and beeps twice when time is up. Finish the Task there, or start the next one.
 - See the Scheduled Tasks in order with their Expected Starts, which move as the day does. Tasks from the same Routine are grouped, and can be expanded, moved or deleted together.
 - Start a Scheduled Task with one tap, which also finishes the one in progress.
 - Drag, edit, delete or move a Scheduled Task to another date.
@@ -118,7 +118,7 @@ A feature fits when every answer is yes:
 - **A Task belongs to one day.** One still running at midnight ends at 11:59 PM.
 - **Expected Starts can be out of date.** They are worked out again when the screen changes, not every minute (#1391). Tasks left from past days count in them too.
 - **Day End is saved but not used yet.**
-- **It is a web app that needs a connection.** It has no notifications or sounds yet. A sound can play while the app is open on the screen (#2012). Reaching the user when it is closed or in the background needs notifications sent by the API at the right time (#1067), which is much more work.
+- **It is a web app that needs a connection.** It has no notifications yet, and its only sound is the two beeps of the Focus Screen, which has to be open on the screen. Reaching the user when it is closed or in the background needs notifications sent by the API at the right time (#1067), which is much more work.
 
 ## Tried and dropped
 
