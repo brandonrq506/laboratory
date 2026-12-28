@@ -1,4 +1,5 @@
 import { Dot, DurationLabel } from "@/components/core";
+import { FocusScreenLink } from "./focus-screen-link";
 import type { InProgressTaskAPI } from "@/features/tasks/types/task";
 import { Link } from "@tanstack/react-router";
 import { RunningTimerButton } from "./running-timer-button";
@@ -16,6 +17,7 @@ export const RunningTimer = ({ task }: Props) => {
 
   return (
     <div className="flex items-center gap-2">
+      <FocusScreenLink />
       <Link
         to="/timer/$taskId/edit"
         params={{ taskId: task.id }}

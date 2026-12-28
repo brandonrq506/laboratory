@@ -1,4 +1,9 @@
-import { createFileRoute, redirect } from "@tanstack/react-router";
+import {
+  Outlet,
+  createFileRoute,
+  redirect,
+  useMatches,
+} from "@tanstack/react-router";
 import { FullScreenLoading } from "@/components/core";
 import { MainLayout } from "@/components/layout";
 
@@ -18,5 +23,10 @@ export const Route = createFileRoute("/__protected")({
 });
 
 function RouteComponent() {
-  return <MainLayout />;
+  const isFullScreen = useMatches({
+    select: (matches) =>
+      matches.some(({ staticData }) => staticData.fullScreen),
+  });
+
+  return isFullScreen ? <Outlet /> : <MainLayout />;
 }

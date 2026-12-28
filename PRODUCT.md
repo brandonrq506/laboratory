@@ -77,6 +77,7 @@ A feature fits when every answer is yes:
 
 - Start any Activity right away, or stop the Task in progress. Only one runs at a time.
 - See the time elapsed or remaining, which turns red when the Task is late, and the Expected Time under its name.
+- Open the Focus Screen, a full-screen view of the Task in progress that keeps the phone's screen on and shows the minutes left. Finish the Task there, or start the next one.
 - See the Scheduled Tasks in order with their Expected Starts, which move as the day does. Tasks from the same Routine are grouped, and can be expanded, moved or deleted together.
 - Start a Scheduled Task with one tap, which also finishes the one in progress.
 - Drag, edit, delete or move a Scheduled Task to another date.

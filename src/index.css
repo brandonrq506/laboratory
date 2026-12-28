@@ -125,7 +125,7 @@
   --surface-edge: rgb(0 0 0 / 5%);
 }
 
-:root.dark {
+.dark {
   color-scheme: dark;
   --background: var(--color-gray-950);
   --surface: var(--color-gray-900);
