@@ -1,6 +1,6 @@
 import { Badge, RainbowBadge } from "@/components/core";
 import { ROUTINE_ITEM_TYPE, type RoutineItem } from "../types/routine";
-import { secondsToTime } from "@/utils";
+import { formatSeconds } from "@/utils";
 
 interface Props {
   item: RoutineItem;
@@ -22,7 +22,7 @@ export const RoutineCardItem = ({ item }: Props) => {
         )}
       </div>
       <div>
-        <span className="text-xs">{secondsToTime(item.item_exp_seconds)}</span>
+        <span className="text-xs">{formatSeconds(item.item_exp_seconds)}</span>
       </div>
     </div>
   );

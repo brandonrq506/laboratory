@@ -2,7 +2,7 @@ import { useTimer } from "@/hooks";
 import { useUserPreference } from "@/features/user-preferences/hooks";
 
 import clsx from "clsx";
-import { formatRunningTime } from "../utils/format-running-time";
+import { formatRunningTime } from "@/utils";
 
 import { USER_PREFERENCE_KEY } from "@/features/user-preferences/types/user-preference";
 

@@ -1,6 +1,6 @@
 import { ClockIcon } from "@heroicons/react/24/outline";
 
-import { secondsToTime } from "@/utils";
+import { formatSeconds } from "@/utils";
 
 interface Props {
   seconds: number;
@@ -9,6 +9,6 @@ interface Props {
 export const DurationLabel = ({ seconds }: Props) => (
   <div className="flex gap-1">
     <ClockIcon className="size-4" />
-    <p className="tabular-nums">{secondsToTime(seconds)}</p>
+    <p className="tabular-nums">{formatSeconds(seconds)}</p>
   </div>
 );

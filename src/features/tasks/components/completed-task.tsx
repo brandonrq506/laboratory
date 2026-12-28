@@ -5,7 +5,7 @@ import { DeleteTask } from "./delete-task";
 import { Dot } from "@/components/core";
 import { TaskNotePreview } from "./task-note-preview";
 
-import { formatDatetimeTo12hTime, secondsToTime } from "@/utils";
+import { formatDatetimeTo12hTime, formatSeconds } from "@/utils";
 import { getColorByName } from "@/features/colors/utils/get-color-by-name";
 import { getCompletedTaskDelta } from "../utils/get-completed-task-delta";
 import { getDurationInSeconds } from "../utils/get-duration-in-seconds";
@@ -26,7 +26,7 @@ export const CompletedTask = ({ task, linkProps }: Props) => {
           <Dot sizeStyles="size-2" colorStyles={color.fillClass} />
           <p className="text-sm font-semibold">{task.activity.name}</p>
           <p className="text-foreground-muted text-xs tabular-nums">
-            {secondsToTime(durationSeconds)}
+            {formatSeconds(durationSeconds)}
           </p>
         </div>
 

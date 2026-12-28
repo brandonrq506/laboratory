@@ -1,4 +1,5 @@
-import { MINUS_SIGN, MINUTE_SUFFIX, PLUS_SIGN } from "../constants/performance";
+import { MINUS_SIGN, PLUS_SIGN } from "@/constants/signs";
+import { MINUTE_SUFFIX } from "../constants/performance";
 
 const getSign = (minutes: number) => {
   if (minutes > 0) return PLUS_SIGN;
