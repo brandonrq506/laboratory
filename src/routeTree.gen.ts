@@ -13,6 +13,7 @@ import { Route as _protectedRouteRouteImport } from "./routes/__protected/route"
 import { Route as LoginRouteImport } from "./routes/login";
 import { Route as _protectedIndexRouteImport } from "./routes/__protected/index";
 import { Route as _protectedActivitiesRouteRouteImport } from "./routes/__protected/activities/route";
+import { Route as _protectedFocusTestRouteImport } from "./routes/__protected/focus-test";
 import { Route as _protectedHistoryRouteRouteImport } from "./routes/__protected/history/route";
 import { Route as _protectedRoutinesRouteRouteImport } from "./routes/__protected/routines/route";
 import { Route as _protectedScheduledRouteRouteImport } from "./routes/__protected/scheduled/route";
@@ -65,6 +66,11 @@ const _protectedActivitiesRouteRoute =
     path: "/activities",
     getParentRoute: () => _protectedRouteRoute,
   } as any);
+const _protectedFocusTestRoute = _protectedFocusTestRouteImport.update({
+  id: "/focus-test",
+  path: "/focus-test",
+  getParentRoute: () => _protectedRouteRoute,
+} as any);
 const _protectedHistoryRouteRoute = _protectedHistoryRouteRouteImport.update({
   id: "/history",
   path: "/history",
@@ -251,6 +257,7 @@ export interface FileRoutesByFullPath {
   "/scheduled": typeof _protectedScheduledRouteRouteWithChildren;
   "/settings": typeof _protectedSettingsRouteRouteWithChildren;
   "/timer": typeof _protectedTimerRouteRouteWithChildren;
+  "/focus-test": typeof _protectedFocusTestRoute;
   "/activities/$activityId": typeof _protectedActivitiesActivityIdRouteRouteWithChildren;
   "/history/$taskId": typeof _protectedHistoryTaskIdRouteRouteWithChildren;
   "/scheduled/$taskId": typeof _protectedScheduledTaskIdRouteRouteWithChildren;
@@ -285,6 +292,7 @@ export interface FileRoutesByTo {
   "/routines": typeof _protectedRoutinesRouteRouteWithChildren;
   "/scheduled": typeof _protectedScheduledRouteRouteWithChildren;
   "/timer": typeof _protectedTimerRouteRouteWithChildren;
+  "/focus-test": typeof _protectedFocusTestRoute;
   "/": typeof _protectedIndexRoute;
   "/settings/categories": typeof _protectedSettingsCategoriesRouteRouteWithChildren;
   "/timer/$taskId": typeof _protectedTimerTaskIdRouteRouteWithChildren;
@@ -320,6 +328,7 @@ export interface FileRoutesById {
   "/__protected/scheduled": typeof _protectedScheduledRouteRouteWithChildren;
   "/__protected/settings": typeof _protectedSettingsRouteRouteWithChildren;
   "/__protected/timer": typeof _protectedTimerRouteRouteWithChildren;
+  "/__protected/focus-test": typeof _protectedFocusTestRoute;
   "/__protected/": typeof _protectedIndexRoute;
   "/__protected/activities/$activityId": typeof _protectedActivitiesActivityIdRouteRouteWithChildren;
   "/__protected/history/$taskId": typeof _protectedHistoryTaskIdRouteRouteWithChildren;
@@ -359,6 +368,7 @@ export interface FileRouteTypes {
     | "/scheduled"
     | "/settings"
     | "/timer"
+    | "/focus-test"
     | "/activities/$activityId"
     | "/history/$taskId"
     | "/scheduled/$taskId"
@@ -393,6 +403,7 @@ export interface FileRouteTypes {
     | "/routines"
     | "/scheduled"
     | "/timer"
+    | "/focus-test"
     | "/"
     | "/settings/categories"
     | "/timer/$taskId"
@@ -427,6 +438,7 @@ export interface FileRouteTypes {
     | "/__protected/scheduled"
     | "/__protected/settings"
     | "/__protected/timer"
+    | "/__protected/focus-test"
     | "/__protected/"
     | "/__protected/activities/$activityId"
     | "/__protected/history/$taskId"
@@ -489,6 +501,13 @@ declare module "@tanstack/react-router" {
       path: "/activities";
       fullPath: "/activities";
       preLoaderRoute: typeof _protectedActivitiesRouteRouteImport;
+      parentRoute: typeof _protectedRouteRoute;
+    };
+    "/__protected/focus-test": {
+      id: "/__protected/focus-test";
+      path: "/focus-test";
+      fullPath: "/focus-test";
+      preLoaderRoute: typeof _protectedFocusTestRouteImport;
       parentRoute: typeof _protectedRouteRoute;
     };
     "/__protected/history": {
@@ -933,6 +952,7 @@ interface _protectedRouteRouteChildren {
   _protectedScheduledRouteRoute: typeof _protectedScheduledRouteRouteWithChildren;
   _protectedSettingsRouteRoute: typeof _protectedSettingsRouteRouteWithChildren;
   _protectedTimerRouteRoute: typeof _protectedTimerRouteRouteWithChildren;
+  _protectedFocusTestRoute: typeof _protectedFocusTestRoute;
   _protectedIndexRoute: typeof _protectedIndexRoute;
   _protectedRoutinesRoutineIdEditRoute: typeof _protectedRoutinesRoutineIdEditRouteWithChildren;
 }
@@ -944,6 +964,7 @@ const _protectedRouteRouteChildren: _protectedRouteRouteChildren = {
   _protectedScheduledRouteRoute: _protectedScheduledRouteRouteWithChildren,
   _protectedSettingsRouteRoute: _protectedSettingsRouteRouteWithChildren,
   _protectedTimerRouteRoute: _protectedTimerRouteRouteWithChildren,
+  _protectedFocusTestRoute: _protectedFocusTestRoute,
   _protectedIndexRoute: _protectedIndexRoute,
   _protectedRoutinesRoutineIdEditRoute:
     _protectedRoutinesRoutineIdEditRouteWithChildren,
