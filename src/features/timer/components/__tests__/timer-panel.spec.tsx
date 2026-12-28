@@ -25,8 +25,8 @@ vi.mock("@tanstack/react-router", async (importOriginal) => ({
 
 /* Frozen clock: 30m45s after `runningTask.start_time`, 1h expected => 29m15s left. */
 const NOW = new Date("2030-01-15T10:30:45.000Z");
-const ELAPSED = /00:30:45/;
-const REMAINING = /00:29:15/;
+const ELAPSED = "30:45";
+const REMAINING = "29:15";
 
 const activity = activities[0];
 const runningTask: InProgressTaskAPI = {

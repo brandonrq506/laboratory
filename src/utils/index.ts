@@ -10,7 +10,6 @@ export { isHtmlResponse } from "./is-html-response";
 export { mapApiNotFoundToRouteNotFound } from "./map-api-not-found-to-route-not-found";
 export { pluralize } from "./pluralize";
 export { secondsToHHmm } from "./seconds-to-hhmm";
-export { secondsToHHmmss } from "./seconds-to-hhmmss";
 export { secondsToTime } from "./seconds-to-time";
 export { splitHHMM } from "./split-hhmm";
 export { transformToOption } from "./transform-to-option";
