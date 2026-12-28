@@ -11,20 +11,20 @@ const at = (seconds: number) => addSeconds(parseISO(START_TIME), seconds);
 const renderMinutesLeft = (secondsSinceStart: number) => {
   vi.setSystemTime(at(secondsSinceStart));
   const onRender = vi.fn();
+  const onTimeUp = vi.fn();
 
   const { result, rerender, unmount } = renderHook(
     (expected_seconds: number) => {
       onRender();
-      return useMinutesLeft({
-        ...inProgressTasks[0],
-        start_time: START_TIME,
-        expected_seconds,
-      });
+      return useMinutesLeft(
+        { ...inProgressTasks[0], start_time: START_TIME, expected_seconds },
+        { onTimeUp },
+      );
     },
     { initialProps: HALF_HOUR },
   );
 
-  return { result, rerender, unmount, onRender };
+  return { result, rerender, unmount, onRender, onTimeUp };
 };
 
 const passSeconds = (seconds: number) =>
@@ -98,5 +98,61 @@ describe("useMinutesLeft", () => {
     unmount();
 
     expect(vi.getTimerCount()).toBe(0);
+  });
+
+  it("tells once that time is up, as it happens", () => {
+    const { onTimeUp } = renderMinutesLeft(HALF_HOUR - 90);
+
+    passSeconds(89);
+    expect(onTimeUp).not.toHaveBeenCalled();
+
+    passSeconds(1);
+    expect(onTimeUp).toHaveBeenCalledTimes(1);
+
+    passSeconds(5 * 60);
+    expect(onTimeUp).toHaveBeenCalledTimes(1);
+  });
+
+  it("doesn't tell it for a task that was already late", () => {
+    const { onTimeUp } = renderMinutesLeft(HALF_HOUR);
+
+    passSeconds(2 * 60);
+
+    expect(onTimeUp).not.toHaveBeenCalled();
+  });
+
+  it("doesn't tell it to a user who comes back moments after", () => {
+    const { onTimeUp, result } = renderMinutesLeft(0);
+
+    vi.setSystemTime(at(HALF_HOUR + 2));
+    act(() => {
+      document.dispatchEvent(new Event("visibilitychange"));
+    });
+
+    expect(result.current).toBe(0);
+    expect(onTimeUp).not.toHaveBeenCalled();
+  });
+
+  it("doesn't tell it while the page is hidden", () => {
+    const visibility = vi
+      .spyOn(document, "visibilityState", "get")
+      .mockReturnValue("hidden");
+    const { onTimeUp } = renderMinutesLeft(HALF_HOUR - 10);
+
+    passSeconds(20);
+
+    expect(onTimeUp).not.toHaveBeenCalled();
+    visibility.mockRestore();
+  });
+
+  it("tells it at the new end when the expected time changes", () => {
+    const { onTimeUp, rerender } = renderMinutesLeft(HALF_HOUR - 10);
+
+    rerender(HALF_HOUR + 5 * 60);
+    passSeconds(10);
+    expect(onTimeUp).not.toHaveBeenCalled();
+
+    passSeconds(5 * 60);
+    expect(onTimeUp).toHaveBeenCalledTimes(1);
   });
 });

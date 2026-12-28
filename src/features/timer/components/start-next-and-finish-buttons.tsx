@@ -8,6 +8,7 @@ import {
 import { FinishButton } from "./finish-button";
 import type { InProgressTaskAPI } from "@/features/tasks/types/task";
 import { StartNextButton } from "./start-next-button";
+import { getTimeUntilStillRunningCheck } from "../utils/get-time-until-still-running-check";
 
 interface Props {
   task: InProgressTaskAPI;
@@ -16,7 +17,12 @@ interface Props {
 export const StartNextAndFinishButtons = ({ task }: Props) => {
   const isOnline = useOnlineStatus();
   const isSaving = useIsMutating({ mutationKey: taskKeys.all }) > 0;
-  const { data: scheduledTasks } = useQuery(timerScheduledTasksQueryOptions());
+  const { data: scheduledTasks } = useQuery({
+    ...timerScheduledTasksQueryOptions(),
+    refetchOnMount: "always",
+    refetchInterval: () => getTimeUntilStillRunningCheck(task),
+    refetchIntervalInBackground: true,
+  });
 
   const nextTask = scheduledTasks?.at(0);
   const isDisabled = !isOnline || isSaving;

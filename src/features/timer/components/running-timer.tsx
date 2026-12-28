@@ -7,6 +7,7 @@ import { TimerTime } from "./timer-time";
 import { TimerTimeTab } from "./timer-time-tab";
 
 import { getColorByName } from "@/features/colors/utils/get-color-by-name";
+import { prepareSound } from "../utils/beep";
 
 type Props = {
   task: InProgressTaskAPI;
@@ -20,6 +21,7 @@ export const RunningTimer = ({ task }: Props) => {
       <Link
         to="/focus"
         aria-label="Open Focus Screen"
+        onClick={prepareSound}
         className="text-foreground-faint hover:text-foreground-muted focus-visible:ring-primary-text relative rounded-lg p-1.5 outline-hidden transition before:absolute before:-inset-2 before:content-[''] focus-visible:ring-2">
         <ArrowsPointingOutIcon aria-hidden className="size-5" />
       </Link>
