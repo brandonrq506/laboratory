@@ -8,7 +8,7 @@ import {
   hoursToMinutes,
   minutesToHoursAndMinutes,
   minutesToSeconds,
-  secondsToNearestMinute,
+  secondsToRoundedMinutes,
 } from "@/utils";
 import { addDuration } from "./durations";
 import { hasChangingTime } from "./has-changing-time";
@@ -33,7 +33,7 @@ export const getActivityTimeFormValues = (
   activity: ActivityWithCategory,
 ): Partial<ActivityFormValues> => {
   const { exp_seconds, exp_seconds_options } = activity;
-  const usual = secondsToNearestMinute(exp_seconds);
+  const usual = secondsToRoundedMinutes(exp_seconds);
   const sameTimeFields = minutesToSameTimeFields(usual);
 
   if (!hasChangingTime(activity)) return sameTimeFields;
@@ -42,7 +42,7 @@ export const getActivityTimeFormValues = (
     ...sameTimeFields,
     activity_time: ACTIVITY_TIME.CHANGES,
     durations: {
-      options: exp_seconds_options.map(secondsToNearestMinute),
+      options: exp_seconds_options.map(secondsToRoundedMinutes),
       usual,
     },
   };

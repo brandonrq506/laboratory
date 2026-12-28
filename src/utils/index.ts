@@ -8,7 +8,7 @@ export {
   minutesToHoursAndMinutes,
   minutesToSeconds,
   secondsToHHmm,
-  secondsToNearestMinute,
+  secondsToRoundedMinutes,
 } from "./duration";
 export { floorMilliseconds } from "./floor-milliseconds";
 export { floorSeconds } from "./floor-seconds";

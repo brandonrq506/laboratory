@@ -4,7 +4,7 @@ import {
   minutesToHHmm,
   minutesToHoursAndMinutes,
   secondsToHHmm,
-  secondsToNearestMinute,
+  secondsToRoundedMinutes,
 } from "../duration";
 import { secondsInDay, secondsInHour } from "date-fns/constants";
 
@@ -13,7 +13,7 @@ afterEach(() => {
   vi.unstubAllEnvs();
 });
 
-describe("secondsToNearestMinute", () => {
+describe("secondsToRoundedMinutes", () => {
   it.each([
     [2700, 45],
     [29, 0],
@@ -21,11 +21,11 @@ describe("secondsToNearestMinute", () => {
     [-90, -1],
     [-91, -2],
   ])("rounds %d seconds to %d minutes", (seconds, expected) => {
-    expect(secondsToNearestMinute(seconds)).toBe(expected);
+    expect(secondsToRoundedMinutes(seconds)).toBe(expected);
   });
 
   it("never returns negative zero", () => {
-    expect(secondsToNearestMinute(-10)).toBe(0);
+    expect(secondsToRoundedMinutes(-10)).toBe(0);
   });
 });
 

@@ -41,10 +41,10 @@ const splitSeconds = (totalSeconds: number) => {
  * Converts seconds to whole minutes, rounding to the nearest one. Never returns `-0`.
  *
  * @example
- * secondsToNearestMinute(2700); // 45
- * secondsToNearestMinute(-90); // -1
+ * secondsToRoundedMinutes(2700); // 45
+ * secondsToRoundedMinutes(-90); // -1
  */
-export const secondsToNearestMinute = (seconds: number) =>
+export const secondsToRoundedMinutes = (seconds: number) =>
   Math.round(seconds / secondsInMinute) || 0;
 
 /**
