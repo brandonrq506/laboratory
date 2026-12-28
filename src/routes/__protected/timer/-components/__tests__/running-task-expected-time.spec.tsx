@@ -57,7 +57,8 @@ describe("the expected time of the running task", () => {
     await pick(45);
     await update();
 
-    expect(await screen.findByText("00:45:00")).toBeVisible();
+    await waitFor(() => expect(getRow("Study")).toHaveTextContent("45m"));
+    expect(screen.getByRole("button", { name: "5:00" })).toBeVisible();
     expect(getRow("Work")).toHaveTextContent(minutesAfterStudyStart(45));
     await waitFor(() =>
       expect(tasks[0]).toMatchObject({
@@ -81,7 +82,8 @@ describe("the expected time of the running task", () => {
     await waitFor(() => expect(edits).toHaveLength(1));
     expect(edits[0]).toHaveProperty("activity_id", write.id);
     expect(edits[0]).not.toHaveProperty("expected_seconds");
-    expect(await screen.findByText("01:00:00")).toBeVisible();
+    const [runningRow] = await screen.findAllByRole("link", { name: /^Write/ });
+    expect(runningRow).toHaveTextContent("1h");
   });
 
   it("keeps the same time for another activity when it is picked again", async () => {

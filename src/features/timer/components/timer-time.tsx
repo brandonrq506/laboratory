@@ -1,9 +1,8 @@
-import { secondsToHHmmss } from "@/utils";
+import { useTimer } from "@/hooks";
 import { useUserPreference } from "@/features/user-preferences/hooks";
 
-import { Stopwatch } from "./stopwatch";
-import { Timer } from "./timer";
-import { TimerTimeTab } from "./timer-time-tab";
+import clsx from "clsx";
+import { formatRunningTime } from "../utils/format-running-time";
 
 import { USER_PREFERENCE_KEY } from "@/features/user-preferences/types/user-preference";
 
@@ -14,17 +13,15 @@ interface Props {
 
 export const TimerTime = ({ start_time, exp_seconds }: Props) => {
   const preference = useUserPreference(USER_PREFERENCE_KEY.SHOW_REMAINING_TIME);
+  const secondsLeft = useTimer({ start_time, exp_seconds });
+
   const showRemainingTime = preference?.value === "true";
+  const secondsSpent = exp_seconds - secondsLeft;
+  const isLate = secondsLeft < 0;
 
   return (
-    <TimerTimeTab>
-      {showRemainingTime ? (
-        <Timer start_time={start_time} exp_seconds={exp_seconds} />
-      ) : (
-        <Stopwatch start_at={start_time} />
-      )}
-      <span className="text-foreground-secondary font-light">/</span>
-      <span className="tabular-nums">{secondsToHHmmss(exp_seconds)}</span>
-    </TimerTimeTab>
+    <span className={clsx("tabular-nums", isLate && "text-danger-emphasis")}>
+      {formatRunningTime(showRemainingTime ? secondsLeft : secondsSpent)}
+    </span>
   );
 };

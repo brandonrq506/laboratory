@@ -21,7 +21,7 @@ export const TimerTimeTab = ({ children }: PropsWithChildren) => {
 
   return (
     <button
-      className="flex cursor-pointer gap-x-1.5 text-sm select-none"
+      className="shrink-0 cursor-pointer text-sm select-none"
       onClick={handleToggle}
       title="Click to toggle between remaining and elapsed time">
       {children}
