@@ -13,7 +13,7 @@ interface Props {
   task: InProgressTaskAPI;
 }
 
-export const FocusActions = ({ task }: Props) => {
+export const StartNextAndFinishButtons = ({ task }: Props) => {
   const isOnline = useOnlineStatus();
   const isSaving = useIsMutating({ mutationKey: taskKeys.all }) > 0;
   const { data: scheduledTasks } = useQuery(timerScheduledTasksQueryOptions());

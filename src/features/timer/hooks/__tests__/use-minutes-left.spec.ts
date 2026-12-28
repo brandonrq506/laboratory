@@ -1,5 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
 import { addSeconds, parseISO } from "date-fns";
+import { inProgressTasks } from "@/test/store/tasks";
 import { useMinutesLeft } from "../use-minutes-left";
 
 const START_TIME = "2030-01-15T14:00:00.000Z";
@@ -14,7 +15,11 @@ const renderMinutesLeft = (secondsSinceStart: number) => {
   const { result, rerender, unmount } = renderHook(
     (expected_seconds: number) => {
       onRender();
-      return useMinutesLeft({ start_time: START_TIME, expected_seconds });
+      return useMinutesLeft({
+        ...inProgressTasks[0],
+        start_time: START_TIME,
+        expected_seconds,
+      });
     },
     { initialProps: HALF_HOUR },
   );

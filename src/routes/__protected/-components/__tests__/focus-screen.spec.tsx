@@ -1,5 +1,5 @@
 import {
-  FOCUS_START,
+  RUNNING_TASK_STARTED_AT,
   findTimeLeft,
   openFocusScreen,
 } from "@/test/utils/open-focus-screen";
@@ -11,7 +11,7 @@ vi.mock("@/libs/tanstack-devtools", () => ({
 
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ["Date"] });
-  vi.setSystemTime(FOCUS_START);
+  vi.setSystemTime(RUNNING_TASK_STARTED_AT);
   vi.spyOn(window, "scrollTo").mockImplementation(() => {});
 });
 

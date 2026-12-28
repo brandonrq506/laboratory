@@ -3,9 +3,9 @@ import { useNavigateBack } from "@/hooks";
 import { useSuspenseQuery } from "@tanstack/react-query";
 
 import { CLOSE } from "@/constants/actions";
-import { FocusActions } from "./focus-actions";
-import { FocusTimeLeft } from "./focus-time-left";
 import { IconButton } from "@/components/core";
+import { StartNextAndFinishButtons } from "./start-next-and-finish-buttons";
+import { TaskTimeLeft } from "./task-time-left";
 import { XMarkIcon } from "@heroicons/react/24/outline";
 import { inProgressTasksQueryOptions } from "@/features/tasks/api/queries";
 
@@ -32,10 +32,10 @@ export const FocusScreen = () => {
         <h1 className="line-clamp-2 text-2xl font-semibold wrap-anywhere">
           {task.activity.name}
         </h1>
-        <FocusTimeLeft timeBox={task} />
+        <TaskTimeLeft task={task} />
       </div>
 
-      <FocusActions task={task} />
+      <StartNextAndFinishButtons task={task} />
     </main>
   );
 };

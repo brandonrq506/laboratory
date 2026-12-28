@@ -12,5 +12,5 @@ const formatUnsigned = (seconds: number) =>
     ? formatSixtieths(seconds)
     : `${formatSixtieths(Math.floor(seconds / secondsInMinute))}h`;
 
-export const formatRunningTime = (seconds: number) =>
-  `${seconds < 0 ? MINUS_SIGN : ""}${formatUnsigned(Math.abs(seconds))}`;
+export const formatRunningTime = (secondsLeftOrSpent: number) =>
+  `${secondsLeftOrSpent < 0 ? MINUS_SIGN : ""}${formatUnsigned(Math.abs(secondsLeftOrSpent))}`;

@@ -2,21 +2,21 @@ import { formatSixtieths } from "./format-sixtieths";
 import { minutesInHour } from "date-fns/constants";
 
 /**
- * Describes the time of the Task in progress in whole minutes.
+ * The two texts the Focus Screen shows for the minutes left: a big number and the words under it.
  *
  * @param minutesLeft - Zero or less once time is up.
  *
  * @example
- * describeMinutesLeft(24); // { amount: "24", label: "min left" }
- * describeMinutesLeft(-66); // { amount: "1:06", label: "hours over" }
+ * getBigNumberAndLabel(24); // { bigNumber: "24", label: "min left" }
+ * getBigNumberAndLabel(-66); // { bigNumber: "1:06", label: "hours over" }
  */
-export const describeMinutesLeft = (minutesLeft: number) => {
+export const getBigNumberAndLabel = (minutesLeft: number) => {
   const minutes = Math.abs(minutesLeft);
   const hasHours = minutes >= minutesInHour;
   const isTimeUp = minutesLeft <= 0;
 
   return {
-    amount: hasHours ? formatSixtieths(minutes) : String(minutes),
+    bigNumber: hasHours ? formatSixtieths(minutes) : String(minutes),
     label: `${hasHours ? "hours" : "min"} ${isTimeUp ? "over" : "left"}`,
   };
 };

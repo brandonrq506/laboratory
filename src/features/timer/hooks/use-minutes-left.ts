@@ -6,7 +6,7 @@
 import { differenceInMilliseconds, differenceInMinutes } from "date-fns";
 import { useCallback, useSyncExternalStore } from "react";
 
-import type { TimeBox } from "../types/time-box";
+import type { InProgressTaskAPI } from "@/features/tasks/types/task";
 import { getExpectedEnd } from "../utils/get-expected-end";
 import { millisecondsInMinute } from "date-fns/constants";
 
@@ -38,8 +38,8 @@ const watchMinutes = (expectedEnd: number, onChange: () => void) => {
   };
 };
 
-export const useMinutesLeft = (timeBox: TimeBox) => {
-  const expectedEnd = getExpectedEnd(timeBox).getTime();
+export const useMinutesLeft = (task: InProgressTaskAPI) => {
+  const expectedEnd = getExpectedEnd(task).getTime();
 
   const subscribe = useCallback(
     (onChange: () => void) => watchMinutes(expectedEnd, onChange),

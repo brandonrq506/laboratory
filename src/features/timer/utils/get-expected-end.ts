@@ -1,5 +1,7 @@
 import { addSeconds, parseISO } from "date-fns";
-import type { TimeBox } from "../types/time-box";
+import type { InProgressTaskAPI } from "@/features/tasks/types/task";
 
-export const getExpectedEnd = ({ start_time, expected_seconds }: TimeBox) =>
-  addSeconds(parseISO(start_time), expected_seconds);
+export const getExpectedEnd = ({
+  start_time,
+  expected_seconds,
+}: InProgressTaskAPI) => addSeconds(parseISO(start_time), expected_seconds);

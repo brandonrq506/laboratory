@@ -11,13 +11,13 @@ const requestLock = () =>
 export const keepScreenOn = () => {
   const requests = [requestLock()];
 
-  const requestAgainOnReturn = () => {
+  const keepScreenOnAfterReturn = () => {
     if (document.visibilityState === "visible") requests.push(requestLock());
   };
-  document.addEventListener("visibilitychange", requestAgainOnReturn);
+  document.addEventListener("visibilitychange", keepScreenOnAfterReturn);
 
   stopKeepingScreenOn = () => {
-    document.removeEventListener("visibilitychange", requestAgainOnReturn);
+    document.removeEventListener("visibilitychange", keepScreenOnAfterReturn);
     requests.forEach(
       (request) => void request?.then((lock) => lock?.release()),
     );

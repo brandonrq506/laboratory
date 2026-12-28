@@ -19,12 +19,12 @@ import { createDeferred } from "./create-deferred";
 import { renderAppAt } from "./render-app-at";
 import { server } from "@/test/server";
 
-export const FOCUS_START = "2030-01-15T14:00:00.000Z";
+export const RUNNING_TASK_STARTED_AT = "2030-01-15T14:00:00.000Z";
 
 export const focusedTask: InProgressTaskAPI = {
   ...inProgressTasks[0],
   expected_seconds: secondsInHour,
-  start_time: FOCUS_START,
+  start_time: RUNNING_TASK_STARTED_AT,
 };
 
 export const [nextTask, taskAfterNext] = scheduledTasks;
@@ -53,7 +53,7 @@ const createTaskStore = (initialTasks: TaskAPI[]) => {
   return { activate, change, find, withStatus };
 };
 
-const createSaves = () => {
+const createSaveResponseControls = () => {
   let answer: Answer = ANSWER.SAVED;
   let isReady = Promise.resolve();
 
@@ -81,7 +81,7 @@ const createSaves = () => {
 
 const serveTasks = (initialTasks: TaskAPI[]) => {
   const store = createTaskStore(initialTasks);
-  const { save, ...controls } = createSaves();
+  const { save, ...controls } = createSaveResponseControls();
   const savedChanges: object[] = [];
 
   server.use(

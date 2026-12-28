@@ -1,6 +1,6 @@
 /**
- * Completes the Task in progress once the server has saved it, for screens that wait for the
- * answer. `useCompleteTask` completes it right away.
+ * Completes the Task in progress, but leaves the screen as it is until the server has saved it.
+ * `useCompleteTask` updates the screen right away instead.
  */
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
@@ -9,7 +9,7 @@ import { completeTask } from "../axios/complete-task";
 import { invalidateQueries } from "@/utils/tanstack/helpers";
 import { taskKeys } from "../queries";
 
-export const useCompleteTaskWhenSaved = () => {
+export const useCompleteTaskAfterServerConfirms = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
