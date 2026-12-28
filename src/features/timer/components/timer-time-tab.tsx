@@ -1,5 +1,5 @@
 import { useUpdateUserPreference } from "@/features/user-preferences/api/tanstack/use-update-user-preference";
-import { useUserPreference } from "@/features/user-preferences/hooks";
+import { useUserPreference } from "@/features/user-preferences/hooks/use-user-preference";
 
 import type { PropsWithChildren } from "react";
 

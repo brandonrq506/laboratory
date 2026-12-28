@@ -4,7 +4,7 @@ import { RoutineOption } from "./routine-option";
 import type { TaskPlacement } from "../types/task";
 import { filterOptions } from "@/components/form/combo-box/utils/filter-options";
 import { routineVisibleListQueryOptions } from "@/features/routines/api/queries";
-import { transformToOption } from "@/utils";
+import { transformToOption } from "@/utils/transform-to-option";
 
 interface Props {
   placement: TaskPlacement;

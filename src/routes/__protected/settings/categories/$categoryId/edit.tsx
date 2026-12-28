@@ -1,10 +1,10 @@
-import { useNavigateBack } from "@/hooks";
+import { useNavigateBack } from "@/hooks/use-navigate-back";
 import { useSuspenseQuery } from "@tanstack/react-query";
 
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { EditCategoryForm } from "@/features/categories/components";
-import { Modal } from "@/components/core";
-import { SectionHeaderWithAction } from "@/components/layout";
+import { EditCategoryForm } from "@/features/categories/components/edit-category-form";
+import { Modal } from "@/components/core/modal/modal";
+import { SectionHeaderWithAction } from "@/components/layout/headings/section-header-with-action";
 import { TrashIcon } from "@heroicons/react/24/outline";
 import { categoryByIdQueryOptions } from "@/features/categories/api/queries";
 import { getColorByName } from "@/features/colors/utils/get-color-by-name";

@@ -7,7 +7,7 @@ import {
 import clsx from "clsx";
 
 import { DialogCloseButton } from "./dialog-close-button";
-import { useAreaAboveKeyboard } from "@/hooks";
+import { useAreaAboveKeyboard } from "@/hooks/use-area-above-keyboard";
 import { useDeferredValue } from "react";
 
 interface Props {

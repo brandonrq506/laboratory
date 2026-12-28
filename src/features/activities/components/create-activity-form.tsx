@@ -9,7 +9,7 @@ import type { ActivityFormValues } from "../types/activity-form";
 import type { ActivityWithCategory } from "../types/activity";
 import { categoryListQueryOptions } from "@/features/categories/api/queries";
 import { getActivityTimePayload } from "../utils/activity-time";
-import { getFirstCategoryAsOption } from "@/features/categories/utils";
+import { getFirstCategoryAsOption } from "@/features/categories/utils/get-first-category-as-option";
 
 type Props = {
   initialValues?: Partial<ActivityFormValues>;

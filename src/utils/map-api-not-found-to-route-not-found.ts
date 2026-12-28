@@ -1,5 +1,5 @@
 import { HttpStatusCode, isAxiosError } from "axios";
-import type { RouteNotFoundData } from "@/types/core";
+import type { RouteNotFoundData } from "@/types/core/route-not-found-data";
 import { notFound } from "@tanstack/react-router";
 
 export const mapApiNotFoundToRouteNotFound = async <T>(

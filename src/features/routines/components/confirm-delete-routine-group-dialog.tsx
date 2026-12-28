@@ -1,5 +1,6 @@
-import { Button, ConfirmationModal } from "@/components/core";
 import { CANCEL, CONFIRM, DELETE } from "@/constants/actions";
+import { Button } from "@/components/core/button/button";
+import { ConfirmationModal } from "@/components/core/modal/confirmation-modal";
 
 interface Props {
   isOpen: boolean;

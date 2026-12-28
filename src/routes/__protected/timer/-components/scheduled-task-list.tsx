@@ -1,13 +1,11 @@
-import {
-  ScheduledItemCard,
-  ScheduledItemCardOverlay,
-  SortableTaskList,
-  TimerScheduledCardContent,
-} from "@/features/tasks/components";
 import { AddTasksLink } from "@/features/tasks/components/add-tasks-link";
-import { Loading } from "@/components/core";
-import { SectionHeaderWithAction } from "@/components/layout";
+import { Loading } from "@/components/core/loading/loading";
+import { ScheduledItemCard } from "@/features/tasks/components/scheduled-item-card";
+import { ScheduledItemCardOverlay } from "@/features/tasks/components/scheduled-item-card-overlay";
+import { SectionHeaderWithAction } from "@/components/layout/headings/section-header-with-action";
+import { SortableTaskList } from "@/features/tasks/components/sortable-task-list";
 import { TaskErrorList } from "@/features/tasks/components/task-error-list";
+import { TimerScheduledCardContent } from "@/features/tasks/components/timer-scheduled-card-content";
 
 import { useScheduledListController } from "@/features/tasks/hooks/use-scheduled-list-controller";
 import { useTimerScheduledListData } from "@/features/tasks/hooks/use-timer-scheduled-list-data";

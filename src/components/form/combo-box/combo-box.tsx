@@ -15,7 +15,7 @@ import {
   Label,
 } from "@headlessui/react";
 import type { ComboBoxType } from "./types";
-import type { Option } from "@/types/core";
+import type { Option } from "@/types/core/option";
 import { clsx } from "clsx";
 import { filterOptions } from "./utils/filter-options";
 

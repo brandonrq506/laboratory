@@ -1,4 +1,6 @@
-import { Dot, DurationLabel, StartTimeLabel } from "@/components/core";
+import { Dot } from "@/components/core/dot/dot";
+import { DurationLabel } from "@/components/core/time/duration-label";
+import { StartTimeLabel } from "@/components/core/time/start-time-label";
 import { TaskNotePreview } from "./task-note-preview";
 
 import { getColorByName } from "@/features/colors/utils/get-color-by-name";

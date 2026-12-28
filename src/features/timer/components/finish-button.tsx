@@ -1,5 +1,5 @@
 import { FINISH, RETRY } from "@/constants/actions";
-import { Button } from "@/components/core";
+import { Button } from "@/components/core/button/button";
 import type { InProgressTaskAPI } from "@/features/tasks/types/task";
 import { toTaskCompletedNow } from "../utils/to-task-completed-now";
 import { useCompleteTaskAfterServerConfirms } from "@/features/tasks/api/tanstack/use-complete-task-after-server-confirms";

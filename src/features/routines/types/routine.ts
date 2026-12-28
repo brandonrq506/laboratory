@@ -1,4 +1,4 @@
-import type { BaseEntity } from "@/types/core";
+import type { BaseEntity } from "@/types/core/base-entity";
 import type { InsertMode } from "@/features/tasks/types/task";
 
 type Digit = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9";

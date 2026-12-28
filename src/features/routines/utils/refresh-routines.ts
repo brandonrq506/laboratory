@@ -5,7 +5,7 @@
  */
 import { routineKeys, routineListQueryOptions } from "../api/queries";
 import type { QueryClient } from "@tanstack/react-query";
-import { invalidateQueries } from "@/utils/tanstack/helpers";
+import { invalidateQueries } from "@/utils/tanstack/helpers/invalidate-queries";
 
 export const refreshRoutines = (queryClient: QueryClient) => {
   void queryClient.refetchQueries({

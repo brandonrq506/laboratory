@@ -9,7 +9,7 @@ import {
 } from "@/test/store/tasks";
 import { FutureScheduledCardContent } from "../future-scheduled-card-content";
 
-import { formatDatetimeTo12hTime } from "@/utils";
+import { formatDatetimeTo12hTime } from "@/utils/format-datetime-to-12h-time";
 
 import type * as TanStackReactRouter from "@tanstack/react-router";
 import {

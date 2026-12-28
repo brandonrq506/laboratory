@@ -5,7 +5,7 @@ import { vi } from "vitest";
 import { RemainingTimeToggle } from "../remaining-time-toggle";
 
 // Mock the hooks
-vi.mock("../../hooks", () => ({
+vi.mock("../../hooks/use-user-preference", () => ({
   useUserPreference: vi.fn(),
 }));
 
@@ -14,7 +14,7 @@ vi.mock("../../api/tanstack/use-update-user-preference", () => ({
 }));
 
 import { useUpdateUserPreference } from "../../api/tanstack/use-update-user-preference";
-import { useUserPreference } from "../../hooks";
+import { useUserPreference } from "../../hooks/use-user-preference";
 
 import { USER_PREFERENCE_KEY } from "@/features/user-preferences/types/user-preference";
 

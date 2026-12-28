@@ -1,4 +1,4 @@
-import { useNavigateBack } from "@/hooks";
+import { useNavigateBack } from "@/hooks/use-navigate-back";
 import { useUpdateTask } from "../api/tanstack/use-update-task";
 
 import type { CompletedTaskAPI } from "../types/task";

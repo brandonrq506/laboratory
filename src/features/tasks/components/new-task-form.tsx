@@ -1,10 +1,12 @@
 import { useForm } from "react-hook-form";
 
-import { TextArea, TimeInput, instantOnTransform } from "@/components/form";
-import { ActivityComboBox } from "@/features/activities/components";
+import { ActivityComboBox } from "@/features/activities/components/activity-combo-box";
 import type { NewTaskForm as FormType } from "../types/task-form";
+import { TextArea } from "@/components/form/textarea/text-area";
+import { TimeInput } from "@/components/form/time-input/time-input";
+import { instantOnTransform } from "@/components/form/time-input/utils/time-input-transforms";
 
-import { Button } from "@/components/core";
+import { Button } from "@/components/core/button/button";
 import { CREATE } from "@/constants/actions";
 import { TASK } from "@/constants/entities";
 import { useEffect } from "react";

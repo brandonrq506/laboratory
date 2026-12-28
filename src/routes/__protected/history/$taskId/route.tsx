@@ -1,11 +1,9 @@
 import { Outlet, createFileRoute } from "@tanstack/react-router";
-import {
-  getPageTitle,
-  mapApiNotFoundToRouteNotFound,
-  validateIdParam,
-} from "@/utils";
 import { TASK } from "@/constants/entities";
+import { getPageTitle } from "@/utils/get-page-title";
+import { mapApiNotFoundToRouteNotFound } from "@/utils/map-api-not-found-to-route-not-found";
 import { taskByIdQueryOptions } from "@/features/tasks/api/queries";
+import { validateIdParam } from "@/utils/validate-id-param";
 
 export const Route = createFileRoute("/__protected/history/$taskId")({
   staticData: { modal: true },

@@ -1,5 +1,5 @@
 import { FaceFrownIcon, PlusIcon } from "@heroicons/react/24/outline";
-import { Button } from "@/components/core";
+import { Button } from "@/components/core/button/button";
 
 type Props = {
   refetch: () => void;

@@ -1,9 +1,10 @@
-import { Card } from "@/components/layout";
+import { Card } from "@/components/layout/card";
 import type { CompletedTaskAPI } from "../types/task";
-import { Dot } from "@/components/core";
+import { Dot } from "@/components/core/dot/dot";
 import { TrashIcon } from "@heroicons/react/24/outline";
 
-import { formatDatetimeTo12hTime, formatSeconds } from "@/utils";
+import { formatDatetimeTo12hTime } from "@/utils/format-datetime-to-12h-time";
+import { formatSeconds } from "@/utils/duration";
 import { getColorByName } from "@/features/colors/utils/get-color-by-name";
 import { getDurationInSeconds } from "../utils/get-duration-in-seconds";
 

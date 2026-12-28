@@ -1,10 +1,12 @@
 import { useDisclosure } from "@/hooks/use-disclosure";
-import { useUserPreference } from "@/features/user-preferences/hooks";
+import { useUserPreference } from "@/features/user-preferences/hooks/use-user-preference";
 
-import { IconButton, LinkedInProfile, NetworkBadge } from "../../core";
 import { Bars3Icon } from "@heroicons/react/24/outline";
 import { Fragment } from "react/jsx-runtime";
 import { Header } from "./header";
+import { IconButton } from "../../core/button/icon-button";
+import { LinkedInProfile } from "../../core/social/linked-in-profile";
+import { NetworkBadge } from "../../core/network/network-badge";
 import { Outlet } from "@tanstack/react-router";
 import { Sidebar } from "./sidebar/sidebar";
 import clsx from "clsx";

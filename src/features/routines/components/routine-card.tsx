@@ -1,10 +1,11 @@
 import type { RoutineWithItems } from "../types/routine";
 
-import { Card, SectionHeaderWithAction } from "@/components/layout";
+import { Card } from "@/components/layout/card";
+import { SectionHeaderWithAction } from "@/components/layout/headings/section-header-with-action";
 
 import { RoutineCardItem } from "./routine-card-item";
 import { calculateTotalExpTime } from "../utils/calculate-total-exp-time";
-import { formatSeconds } from "@/utils";
+import { formatSeconds } from "@/utils/duration";
 
 const MAX_VISIBLE_ITEMS = 5;
 

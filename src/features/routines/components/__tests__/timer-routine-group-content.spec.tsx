@@ -24,12 +24,12 @@ import {
   futureTasksQueryOptions,
   timerScheduledTasksQueryOptions,
 } from "@/features/tasks/api/queries";
-import { ScheduledItemCard } from "@/features/tasks/components";
+import { ScheduledItemCard } from "@/features/tasks/components/scheduled-item-card";
 import { TimerRoutineGroupContent } from "../timer-routine-group-content";
 import { apiRoutes } from "@/test/handlers/api-routes";
 import { server } from "@/test/server";
 
-import { formatDatetimeTo12hTime } from "@/utils";
+import { formatDatetimeTo12hTime } from "@/utils/format-datetime-to-12h-time";
 
 const [first, second, , fourth, fifth, sixth] = scheduledTasks;
 const ESTS = [

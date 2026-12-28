@@ -1,4 +1,4 @@
-import type { Option } from "@/types/core";
+import type { Option } from "@/types/core/option";
 
 export type ComboBoxType = {
   options: Option[];

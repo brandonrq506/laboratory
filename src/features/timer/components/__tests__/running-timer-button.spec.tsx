@@ -10,7 +10,7 @@ const useOnlineStatusMock = vi.fn();
 const mutateSpy = vi.fn();
 const useCompleteTaskMock = vi.fn();
 
-vi.mock("@/hooks", () => ({
+vi.mock("@/hooks/use-online-status", () => ({
   useOnlineStatus: () => useOnlineStatusMock(),
 }));
 

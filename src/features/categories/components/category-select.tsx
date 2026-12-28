@@ -1,10 +1,10 @@
 import { useQuery } from "@tanstack/react-query";
 
-import { ControlledSelect } from "@/components/form";
+import { ControlledSelect } from "@/components/form/select/controlled-select";
 import type { FieldValues } from "react-hook-form";
-import type { OptionControllerProps } from "@/types/core";
+import type { OptionControllerProps } from "@/types/core/form";
 import { categoryListQueryOptions } from "../api/queries";
-import { transformToOption } from "@/utils";
+import { transformToOption } from "@/utils/transform-to-option";
 
 export const CategorySelect = <T extends FieldValues>({
   ...controllerProps

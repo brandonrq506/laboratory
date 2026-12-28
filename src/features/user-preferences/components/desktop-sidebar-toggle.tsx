@@ -1,5 +1,5 @@
 import { useUpdateUserPreference } from "../api/tanstack/use-update-user-preference";
-import { useUserPreference } from "../hooks";
+import { useUserPreference } from "../hooks/use-user-preference";
 
 import { ArrowLeftIcon, ArrowRightIcon } from "@heroicons/react/24/outline";
 import { IconButton } from "@/components/core/button/icon-button";

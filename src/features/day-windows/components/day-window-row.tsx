@@ -1,5 +1,6 @@
-import { TimeInput, wallClockTransform } from "@/components/form";
+import { TimeInput } from "@/components/form/time-input/time-input";
 import { useForm } from "react-hook-form";
+import { wallClockTransform } from "@/components/form/time-input/utils/time-input-transforms";
 
 import type { DayWindow } from "../types/day-window";
 import { getDayName } from "../utils/get-day-name";

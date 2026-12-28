@@ -1,7 +1,7 @@
 import type { CategoryModel } from "../types/category";
-import type { Option } from "@/types/core";
+import type { Option } from "@/types/core/option";
 
-import { transformToOption } from "@/utils";
+import { transformToOption } from "@/utils/transform-to-option";
 
 export const getFirstCategoryAsOption = (
   categories: CategoryModel[],

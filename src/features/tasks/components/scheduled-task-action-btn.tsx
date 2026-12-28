@@ -4,10 +4,10 @@ import { useStartTask } from "../api/tanstack/use-start-task";
 
 import { ForwardIcon, PlayIcon } from "@heroicons/react/24/outline";
 import { type ScheduledTaskAPI, TASK_STATUS } from "../types/task";
-import { IconButton } from "@/components/core";
+import { IconButton } from "@/components/core/button/icon-button";
 import { inProgressTasksQueryOptions } from "../api/queries";
 
-import { floorMilliseconds } from "@/utils";
+import { floorMilliseconds } from "@/utils/floor-milliseconds";
 
 interface Props {
   task: ScheduledTaskAPI;

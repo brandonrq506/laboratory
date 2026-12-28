@@ -1,4 +1,4 @@
-import { IconButton } from "@/components/core";
+import { IconButton } from "@/components/core/button/icon-button";
 import { XMarkIcon } from "@heroicons/react/24/outline";
 import clsx from "clsx";
 

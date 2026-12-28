@@ -1,6 +1,7 @@
-import { Badge, RainbowBadge } from "@/components/core";
 import { ROUTINE_ITEM_TYPE, type RoutineItem } from "../types/routine";
-import { formatSeconds } from "@/utils";
+import { Badge } from "@/components/core/badge/badge";
+import { RainbowBadge } from "@/components/core/badge/rainbow-badge";
+import { formatSeconds } from "@/utils/duration";
 
 interface Props {
   item: RoutineItem;

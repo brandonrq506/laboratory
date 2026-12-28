@@ -1,5 +1,5 @@
 import { minutesInHour } from "date-fns/constants";
-import { minutesToHHmm } from "@/utils";
+import { minutesToHHmm } from "@/utils/duration";
 
 const getTextUnderNumber = (minutesLeft: number, unit: string) => {
   if (minutesLeft === 0) return "time's up";

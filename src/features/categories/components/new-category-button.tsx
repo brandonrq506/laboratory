@@ -1,4 +1,4 @@
-import { ResponsiveLinkButton } from "@/components/core";
+import { ResponsiveLinkButton } from "@/components/core/button/responsive-link-button";
 
 import { ADD } from "@/constants/actions";
 import { CATEGORY } from "@/constants/entities";

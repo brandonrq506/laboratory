@@ -1,5 +1,5 @@
 import { clsx } from "clsx";
-import { secondsToRoundedMinutes } from "@/utils";
+import { secondsToRoundedMinutes } from "@/utils/duration";
 
 interface Props {
   disabled?: boolean;

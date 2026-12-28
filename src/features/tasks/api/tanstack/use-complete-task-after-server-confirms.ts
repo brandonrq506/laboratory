@@ -6,7 +6,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { completeInProgressTask } from "../orchestrator";
 import { completeTask } from "../axios/complete-task";
-import { invalidateQueries } from "@/utils/tanstack/helpers";
+import { invalidateQueries } from "@/utils/tanstack/helpers/invalidate-queries";
 import { taskKeys } from "../queries";
 
 export const useCompleteTaskAfterServerConfirms = () => {

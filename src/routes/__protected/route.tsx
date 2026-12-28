@@ -4,8 +4,8 @@ import {
   redirect,
   useMatches,
 } from "@tanstack/react-router";
-import { FullScreenLoading } from "@/components/core";
-import { MainLayout } from "@/components/layout";
+import { FullScreenLoading } from "@/components/core/loading/full-screen-loading";
+import { MainLayout } from "@/components/layout/main/main-layout";
 
 export const Route = createFileRoute("/__protected")({
   beforeLoad: async ({ context: { auth }, location }) => {

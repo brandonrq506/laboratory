@@ -1,7 +1,7 @@
 import { useForm } from "react-hook-form";
 
-import { Button } from "@/components/core";
-import { TextInput } from "@/components/form";
+import { Button } from "@/components/core/button/button";
+import { TextInput } from "@/components/form/text-input/text-input";
 
 import type { RoutineForm as RoutineFormType } from "../types/routine-form";
 

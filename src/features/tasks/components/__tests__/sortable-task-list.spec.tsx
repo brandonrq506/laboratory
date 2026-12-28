@@ -1,7 +1,7 @@
 import { render, screen } from "@/test/test-utils";
 import userEvent from "@testing-library/user-event";
 
-import { SortableItemCard } from "@/components/core";
+import { SortableItemCard } from "@/components/core/dnd/sortable-item-card";
 import { SortableTaskList } from "../sortable-task-list";
 
 type LabeledItem = { id: string | number; label: string };

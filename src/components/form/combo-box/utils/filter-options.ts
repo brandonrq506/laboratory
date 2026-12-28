@@ -1,4 +1,4 @@
-import type { Option } from "@/types/core";
+import type { Option } from "@/types/core/option";
 
 export const filterOptions = <T extends Option>(
   query: string,

@@ -2,8 +2,8 @@ import { useCallback, useState } from "react";
 
 import { Description, DialogTitle, Field, Label } from "@headlessui/react";
 import { Modal } from "./modal";
-import { StateInputText } from "@/components/form";
-import { collapseWhitespace } from "@/utils";
+import { StateInputText } from "@/components/form/text-input/state-input-text";
+import { collapseWhitespace } from "@/utils/collapse-whitespace";
 
 import { CANCEL, CONFIRM } from "@/constants/actions";
 import { Button } from "../button/button";

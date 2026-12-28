@@ -1,4 +1,4 @@
-import { SortableItemCard } from "@/components/core";
+import { SortableItemCard } from "@/components/core/dnd/sortable-item-card";
 
 import { CARD_INDENT_CLASS } from "../constants/card-indent";
 

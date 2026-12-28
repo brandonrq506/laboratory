@@ -1,4 +1,4 @@
-import type { Option } from "@/types/core";
+import type { Option } from "@/types/core/option";
 
 export type SelectType<TValue extends number | string = number> = {
   description?: string;

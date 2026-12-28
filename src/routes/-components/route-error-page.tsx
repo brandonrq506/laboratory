@@ -4,7 +4,7 @@ import {
   SignalSlashIcon,
 } from "@heroicons/react/24/outline";
 import { type ErrorComponentProps, useRouter } from "@tanstack/react-router";
-import { Button } from "@/components/core";
+import { Button } from "@/components/core/button/button";
 import clsx from "clsx";
 import { getRouteErrorPageContent } from "../-utils/get-route-error-page-content";
 

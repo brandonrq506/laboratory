@@ -1,12 +1,12 @@
-import { useNavigateBack } from "@/hooks";
+import { useNavigateBack } from "@/hooks/use-navigate-back";
 import { useUpdateTask } from "../api/tanstack/use-update-task";
 
 import type { NavigateOptions } from "@tanstack/react-router";
 import { ScheduledTaskForm } from "./scheduled-task-form";
 
-import { localDateToUtc, utcToLocalDate } from "@/utils";
+import { localDateToUtc, utcToLocalDate } from "@/utils/date-conversion";
 
-import type { DirtyFields } from "@/types/core";
+import type { DirtyFields } from "@/types/core/form";
 import type { ScheduleForm } from "../types/task-form";
 import type { ScheduledTaskAPI } from "../types/task";
 

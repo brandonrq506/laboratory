@@ -1,4 +1,4 @@
-import type { ObjectValues } from "@/types/core";
+import type { ObjectValues } from "@/types/core/object-values";
 
 export const PERFORMANCE_TIER = {
   AHEAD: "ahead",

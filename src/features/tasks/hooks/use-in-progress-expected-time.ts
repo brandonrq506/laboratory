@@ -7,7 +7,7 @@ import { useQuery } from "@tanstack/react-query";
 
 import type { InProgressFormType } from "../types/task-form";
 import type { InProgressTaskAPI } from "../types/task";
-import type { Option } from "@/types/core";
+import type { Option } from "@/types/core/option";
 import { activityListQueryOptions } from "@/features/activities/api/queries";
 
 export const useInProgressExpectedTime = (

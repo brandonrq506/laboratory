@@ -5,7 +5,7 @@ import {
   QueueListIcon,
   UsersIcon,
 } from "@heroicons/react/24/outline";
-import { getToday } from "@/utils";
+import { getToday } from "@/utils/get-today";
 import { linkOptions } from "@tanstack/react-router";
 
 export const sidebarLinks = linkOptions([

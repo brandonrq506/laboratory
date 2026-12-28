@@ -3,7 +3,6 @@ import {
   type InProgressTaskAPI,
   TASK_STATUS,
 } from "../types/task";
-import { addStart, removeById } from "@/utils/array";
 import {
   inProgressTasksQueryOptions,
   taskByIdQueryOptions,
@@ -11,6 +10,8 @@ import {
   todayCompletedTasksQueryOptions,
 } from "./queries";
 import type { QueryClient } from "@tanstack/react-query";
+import { addStart } from "@/utils/array/add-start";
+import { removeById } from "@/utils/array/remove-by-id";
 import { transitionInProgressTaskToCompleted } from "../utils/transition-in-progress-task-to-completed";
 
 interface StartParams {

@@ -1,6 +1,6 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 
-import { Card } from "@/components/layout";
+import { Card } from "@/components/layout/card";
 import { IdleTimer } from "./idle-timer";
 import { RunningTimer } from "./running-timer";
 import { inProgressTasksQueryOptions } from "@/features/tasks/api/queries";

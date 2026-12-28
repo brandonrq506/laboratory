@@ -1,6 +1,7 @@
 import { useDeleteRoutine } from "../api/tanstack/use-delete-routine";
 
-import { Button, ConfirmationModal } from "@/components/core";
+import { Button } from "@/components/core/button/button";
+import { ConfirmationModal } from "@/components/core/modal/confirmation-modal";
 import { RoutineInUseDialog } from "./routine-in-use-dialog";
 
 import { CANCEL, CONFIRM, DELETE } from "@/constants/actions";

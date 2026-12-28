@@ -9,7 +9,7 @@ import {
 } from "@tanstack/react-query";
 import { createDeferred } from "./create-deferred";
 import { createTestQueryClient } from "./query-client";
-import { optimisticMutation } from "@/utils/tanstack/helpers";
+import { optimisticMutation } from "@/utils/tanstack/helpers/optimistic-mutation";
 
 export const LETTERS = ["letters"];
 export const LETTER_LIST = ["letters", "list"];

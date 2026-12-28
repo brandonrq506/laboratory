@@ -1,6 +1,6 @@
 import { ClockIcon } from "@heroicons/react/24/outline";
 
-import { formatSeconds } from "@/utils";
+import { formatSeconds } from "@/utils/duration";
 
 interface Props {
   seconds: number;

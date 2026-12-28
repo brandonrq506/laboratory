@@ -30,7 +30,7 @@ vi.mock("@dnd-kit/core", async (importOriginal) => {
   };
 });
 
-vi.mock("@/components/core", () => ({
+vi.mock("@/components/core/dnd/sortable-item-card", () => ({
   SortableItemCard: ({
     children,
   }: PropsWithChildren<{ itemId: string | number }>) => (

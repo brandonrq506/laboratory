@@ -26,7 +26,7 @@ import {
   restrictToVerticalAxis,
 } from "@dnd-kit/modifiers";
 import { RoutineItemContent } from "./routine-item-content";
-import { SortableItemCard } from "@/components/core";
+import { SortableItemCard } from "@/components/core/dnd/sortable-item-card";
 
 import type { RoutineItemWithExpectedStartTime } from "../types/routine";
 

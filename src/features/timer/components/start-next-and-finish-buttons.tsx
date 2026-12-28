@@ -1,5 +1,5 @@
 import { useIsMutating, useQuery } from "@tanstack/react-query";
-import { useOnlineStatus } from "@/hooks";
+import { useOnlineStatus } from "@/hooks/use-online-status";
 
 import {
   taskKeys,

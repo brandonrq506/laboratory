@@ -1,4 +1,4 @@
-import { formatDatetimeTo12hTime } from "@/utils";
+import { formatDatetimeTo12hTime } from "@/utils/format-datetime-to-12h-time";
 
 interface Props {
   date?: Date;

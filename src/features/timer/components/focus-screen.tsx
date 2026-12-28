@@ -1,9 +1,9 @@
 import { Navigate } from "@tanstack/react-router";
-import { useNavigateBack } from "@/hooks";
+import { useNavigateBack } from "@/hooks/use-navigate-back";
 import { useSuspenseQuery } from "@tanstack/react-query";
 
 import { CLOSE } from "@/constants/actions";
-import { IconButton } from "@/components/core";
+import { IconButton } from "@/components/core/button/icon-button";
 import { StartNextAndFinishButtons } from "./start-next-and-finish-buttons";
 import { TaskTimeLeft } from "./task-time-left";
 import { VolumeReminder } from "./volume-reminder";

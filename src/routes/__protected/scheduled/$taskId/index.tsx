@@ -1,8 +1,8 @@
-import { useNavigateBack } from "@/hooks";
+import { useNavigateBack } from "@/hooks/use-navigate-back";
 import { useSuspenseQuery } from "@tanstack/react-query";
 
-import { EditScheduledTaskForm } from "@/features/tasks/components";
-import { Modal } from "@/components/core";
+import { EditScheduledTaskForm } from "@/features/tasks/components/edit-scheduled-task-form";
+import { Modal } from "@/components/core/modal/modal";
 import { createFileRoute } from "@tanstack/react-router";
 import { taskByIdQueryOptions } from "@/features/tasks/api/queries";
 

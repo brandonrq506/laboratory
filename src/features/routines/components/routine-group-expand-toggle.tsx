@@ -1,5 +1,5 @@
 import { ChevronDownIcon, ChevronRightIcon } from "@heroicons/react/24/outline";
-import { IconButton } from "@/components/core";
+import { IconButton } from "@/components/core/button/icon-button";
 
 interface Props {
   routineApplicationId: number;

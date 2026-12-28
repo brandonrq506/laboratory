@@ -4,7 +4,7 @@ import {
 } from "@heroicons/react/24/outline";
 
 import { INSERT_MODE, type InsertMode } from "../types/task";
-import { IconButton } from "@/components/core";
+import { IconButton } from "@/components/core/button/icon-button";
 
 interface Props {
   insertMode: InsertMode;

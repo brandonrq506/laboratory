@@ -1,4 +1,4 @@
-import type { Option } from "@/types/core";
+import type { Option } from "@/types/core/option";
 
 type NumberKeys<T> = {
   [K in keyof T]: T[K] extends number ? K : never;

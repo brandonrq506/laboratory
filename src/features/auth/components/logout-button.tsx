@@ -2,7 +2,7 @@ import { useLogout } from "../api/tanstack/use-logout";
 import { useNavigate } from "@tanstack/react-router";
 
 import { ArrowRightStartOnRectangleIcon } from "@heroicons/react/24/outline";
-import { IconButton } from "@/components/core";
+import { IconButton } from "@/components/core/button/icon-button";
 
 export const LogoutButton = () => {
   const { mutateAsync } = useLogout();

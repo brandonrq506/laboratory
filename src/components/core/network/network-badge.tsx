@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { useOnlineStatus } from "@/hooks";
+import { useOnlineStatus } from "@/hooks/use-online-status";
 import { useTimeout } from "@/hooks/use-timeout";
 
 import { CheckCircleIcon, XCircleIcon } from "@heroicons/react/24/outline";

@@ -1,11 +1,9 @@
 import { Outlet, createFileRoute } from "@tanstack/react-router";
-import {
-  getPageTitle,
-  mapApiNotFoundToRouteNotFound,
-  validateIdParam,
-} from "@/utils";
 import { CATEGORY } from "@/constants/entities";
 import { categoryByIdQueryOptions } from "@/features/categories/api/queries";
+import { getPageTitle } from "@/utils/get-page-title";
+import { mapApiNotFoundToRouteNotFound } from "@/utils/map-api-not-found-to-route-not-found";
+import { validateIdParam } from "@/utils/validate-id-param";
 
 export const Route = createFileRoute(
   "/__protected/settings/categories/$categoryId",

@@ -6,10 +6,11 @@ import { StrictMode } from "react";
 import { routeTree } from "./routeTree.gen";
 
 import "@/libs/auth-interceptors";
-import { AuthProvider, useAuth } from "./features/auth/stores";
 import { RouterProvider, createRouter } from "@tanstack/react-router";
+import { AuthProvider } from "./features/auth/stores/auth-provider";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { queryClient } from "./libs/tanstack-query/query-client";
+import { useAuth } from "./features/auth/stores/use-auth";
 
 import { startPreferencesStorageSync } from "./features/user-preferences/stores/preferences-storage-sync";
 

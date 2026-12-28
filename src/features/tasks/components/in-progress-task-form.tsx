@@ -1,21 +1,23 @@
 import { useForm } from "react-hook-form";
 
-import { TextArea, TimeInput, instantOnTransform } from "@/components/form";
-import { ActivityComboBox } from "@/features/activities/components";
-import { Button } from "@/components/core";
-import { CategoryBadge } from "@/features/categories/components";
-import type { DirtyFields } from "@/types/core";
+import { ActivityComboBox } from "@/features/activities/components/activity-combo-box";
+import { Button } from "@/components/core/button/button";
+import { CategoryBadge } from "@/features/categories/components/category-badge";
+import type { DirtyFields } from "@/types/core/form";
 import { ExpectedTimeField } from "./expected-time-field";
 import type { InProgressFormType } from "../types/task-form";
 import type { InProgressTaskAPI } from "../types/task";
+import { TextArea } from "@/components/form/textarea/text-area";
+import { TimeInput } from "@/components/form/time-input/time-input";
 import { hasChangingTime } from "@/features/activities/utils/has-changing-time";
+import { instantOnTransform } from "@/components/form/time-input/utils/time-input-transforms";
 import { useInProgressExpectedTime } from "../hooks/use-in-progress-expected-time";
 
 import { TASK } from "@/constants/entities";
 import { UPDATE } from "@/constants/actions";
 
 import { isBefore, parseISO } from "date-fns";
-import { floorSeconds } from "@/utils";
+import { floorSeconds } from "@/utils/floor-seconds";
 
 type Props = {
   initialValues: InProgressFormType;

@@ -1,17 +1,17 @@
-import { useDisclosure } from "@/hooks";
+import { useDisclosure } from "@/hooks/use-disclosure";
 
 import { Outlet, createFileRoute } from "@tanstack/react-router";
 import { CreateTaskForm } from "@/features/tasks/components/create-task-form";
-import { DateFilter } from "@/components/core/date";
-import { HeadingLarge } from "@/components/layout";
+import { DateFilter } from "@/components/core/date/date-filter";
+import { HeadingLarge } from "@/components/layout/headings/heading-large";
 import { HistoryTaskList } from "./-components/history-task-list";
-import { Modal } from "@/components/core";
+import { Modal } from "@/components/core/modal/modal";
 import { PlusIcon } from "@heroicons/react/24/solid";
 
-import { getPageTitle } from "@/utils";
+import { getPageTitle } from "@/utils/get-page-title";
 import { historyTasksQueryOptions } from "@/features/tasks/api/queries";
 import { redirectHistoryFutureDate } from "@/utils/task-date-routing";
-import { validateDateSearch } from "@/utils/search";
+import { validateDateSearch } from "@/utils/search/validate-date-search";
 
 type HistorySearch = {
   date: string;

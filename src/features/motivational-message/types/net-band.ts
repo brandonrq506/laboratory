@@ -1,4 +1,4 @@
-import type { ObjectValues } from "@/types/core";
+import type { ObjectValues } from "@/types/core/object-values";
 
 export const NET_BAND = {
   OUTSTANDING: "outstanding",

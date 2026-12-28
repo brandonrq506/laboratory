@@ -5,7 +5,7 @@ import type { ActivityWithCategory } from "@/features/activities/types/activity"
 import { CreateActivityOption } from "./create-activity-option";
 import { activityListQueryOptions } from "@/features/activities/api/queries";
 import { filterOptions } from "@/components/form/combo-box/utils/filter-options";
-import { transformToOption } from "@/utils";
+import { transformToOption } from "@/utils/transform-to-option";
 
 interface Props {
   onCreate: (name: string) => void;

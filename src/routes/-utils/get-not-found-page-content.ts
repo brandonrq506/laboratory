@@ -1,5 +1,5 @@
 import { ROUTE_NOT_FOUND_ENTITIES } from "@/constants/entities";
-import type { RouteNotFoundData } from "@/types/core";
+import type { RouteNotFoundData } from "@/types/core/route-not-found-data";
 
 const DEFAULT_CONTENT = {
   title: "Page not found",

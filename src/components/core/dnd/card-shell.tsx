@@ -1,6 +1,6 @@
 import clsx from "clsx";
 
-import { Card } from "@/components/layout";
+import { Card } from "@/components/layout/card";
 
 /*
   Presentational frame shared by <SortableItemCard> (live, draggable) and

@@ -1,4 +1,4 @@
-import { optimisticMutation } from "@/utils/tanstack/helpers";
+import { optimisticMutation } from "@/utils/tanstack/helpers/optimistic-mutation";
 import { promoteScheduledToInProgress } from "../orchestrator";
 import { startTask } from "../axios/start-task";
 import { taskKeys } from "../queries";

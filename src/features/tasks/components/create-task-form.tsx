@@ -4,7 +4,7 @@ import type { NewTaskForm as FormType } from "../types/task-form";
 import { NewTaskForm } from "./new-task-form";
 
 import { parse, startOfToday } from "date-fns";
-import { instantOnTransform } from "@/components/form";
+import { instantOnTransform } from "@/components/form/time-input/utils/time-input-transforms";
 
 import { TASK_STATUS } from "@/features/tasks/types/task";
 

@@ -1,8 +1,8 @@
-import { useNavigateBack } from "@/hooks";
+import { useNavigateBack } from "@/hooks/use-navigate-back";
 import { useSuspenseQuery } from "@tanstack/react-query";
 
-import { EditActivityForm } from "@/features/activities/components";
-import { ResponsiveDialog } from "@/components/core";
+import { EditActivityForm } from "@/features/activities/components/edit-activity-form";
+import { ResponsiveDialog } from "@/components/core/modal/responsive-dialog";
 import { activityByIdQueryOptions } from "@/features/activities/api/queries";
 import { createFileRoute } from "@tanstack/react-router";
 import { getActivityTimeFormValues } from "@/features/activities/utils/activity-time";

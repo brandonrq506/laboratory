@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useKeyboardVisible } from "@/hooks";
+import { useKeyboardVisible } from "@/hooks/use-keyboard-visible";
 
 import { Dialog, DialogBackdrop, DialogPanel } from "@headlessui/react";
 import { MODAL_DURATION } from "@/constants/durations";

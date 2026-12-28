@@ -11,7 +11,7 @@ import { inProgressTasks, scheduledTasks } from "@/test/store/tasks";
 import type { TaskAPI } from "@/features/tasks/types/task";
 import { apiRoutes } from "@/test/handlers/api-routes";
 import { changingActivity } from "@/test/store/changing-activity";
-import { formatDatetimeTo12hTime } from "@/utils";
+import { formatDatetimeTo12hTime } from "@/utils/format-datetime-to-12h-time";
 import { renderAppAt } from "./render-app-at";
 import { server } from "@/test/server";
 

@@ -16,7 +16,7 @@ import {
 } from "@headlessui/react";
 import { clsx } from "clsx";
 
-import type { EnhancedOption, Option } from "@/types/core";
+import type { EnhancedOption, Option } from "@/types/core/option";
 import type { ComboBoxType } from "./types";
 import { filterOptions } from "./utils/filter-options";
 

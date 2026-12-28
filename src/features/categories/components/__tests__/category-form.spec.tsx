@@ -5,7 +5,7 @@ import userEvent from "@testing-library/user-event";
 import { COLOR_NAME } from "@/features/colors/types/color";
 import type { CompletedTaskAPI } from "@/features/tasks/types/task";
 
-vi.mock("@/features/tasks/components", () => ({
+vi.mock("@/features/tasks/components/example-completed-task", () => ({
   ExampleCompletedTask: ({ task }: { task: CompletedTaskAPI }) => (
     <output aria-label="Preview color">{task.activity.category.color}</output>
   ),

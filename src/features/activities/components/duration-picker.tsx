@@ -1,6 +1,6 @@
 import { useController, useFormContext } from "react-hook-form";
 import { PlusIcon } from "@heroicons/react/20/solid";
-import { useDisclosure } from "@/hooks";
+import { useDisclosure } from "@/hooks/use-disclosure";
 import { useRef } from "react";
 
 import type {
@@ -14,9 +14,9 @@ import {
   isValidDuration,
   removeDuration,
 } from "../utils/durations";
-import { Button } from "@/components/core";
+import { Button } from "@/components/core/button/button";
 import { DurationOption } from "./duration-option";
-import { NumberInput } from "@/components/form";
+import { NumberInput } from "@/components/form/number-input/number-input";
 import { TimeError } from "./time-error";
 
 import { ADD } from "@/constants/actions";

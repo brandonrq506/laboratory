@@ -1,14 +1,12 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 
-import {
-  CompletedTask,
-  PerformanceSummaryCard,
-  TaskList,
-} from "@/features/tasks/components";
+import { CompletedTask } from "@/features/tasks/components/completed-task";
 import { Link } from "@tanstack/react-router";
+import { PerformanceSummaryCard } from "@/features/tasks/components/performance-summary-card";
 import { PlusIcon } from "@heroicons/react/24/solid";
-import { SectionHeaderWithAction } from "@/components/layout";
+import { SectionHeaderWithAction } from "@/components/layout/headings/section-header-with-action";
 import { TaskErrorList } from "@/features/tasks/components/task-error-list";
+import { TaskList } from "@/features/tasks/components/task-list";
 import { todayCompletedTasksQueryOptions } from "@/features/tasks/api/queries";
 
 export const TodayCompletedTaskList = () => {

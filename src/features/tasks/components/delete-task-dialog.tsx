@@ -1,7 +1,8 @@
 import { useDeleteTask } from "../api/tanstack/use-delete-task";
 
-import { Button, ConfirmationModal } from "@/components/core";
 import { CANCEL, CONFIRM, DELETE } from "@/constants/actions";
+import { Button } from "@/components/core/button/button";
+import { ConfirmationModal } from "@/components/core/modal/confirmation-modal";
 import { TASK } from "@/constants/entities";
 
 type Props = {

@@ -1,11 +1,9 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 
-import {
-  HideRoutineButton,
-  UnhideRoutineButton,
-} from "@/features/routines/components";
 import { Link, getRouteApi } from "@tanstack/react-router";
+import { HideRoutineButton } from "@/features/routines/components/hide-routine-btn";
 import { TrashIcon } from "@heroicons/react/24/outline";
+import { UnhideRoutineButton } from "@/features/routines/components/unhide-routine-btn";
 import { routineByIdQueryOptions } from "@/features/routines/api/queries";
 
 const routeApi = getRouteApi("/__protected/routines_/$routineId/edit");

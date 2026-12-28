@@ -1,4 +1,4 @@
-import type { ObjectValues } from "@/types/core";
+import type { ObjectValues } from "@/types/core/object-values";
 import type { ScheduledTaskAPI } from "./task";
 import type { scheduledListQueryOptions } from "../api/queries";
 

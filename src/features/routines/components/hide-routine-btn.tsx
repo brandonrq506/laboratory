@@ -1,7 +1,7 @@
 import { useHideRoutine } from "../api/tanstack/use-hide-routine";
 
 import { EyeIcon } from "@heroicons/react/24/outline";
-import { IconButton } from "@/components/core";
+import { IconButton } from "@/components/core/button/icon-button";
 
 import { HIDE } from "@/constants/actions";
 import { ROUTINE } from "@/constants/entities";
