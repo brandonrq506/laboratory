@@ -1,117 +1,39 @@
 ---
 name: jest-dom-assertions
 description: >-
-  Use when writing or reviewing React component tests that assert on DOM state
-  (Testing Library + @testing-library/jest-dom matchers). Trigger on: authoring
-  a *.spec.tsx / *.test.tsx, "write a test for this component", "assert the
-  button is disabled/checked/in the document", reviewing test assertions, or any
-  expect(...) on a queried element. Enforces jest-dom matchers over raw
-  DOM/attribute/property checks (toBeInTheDocument, toBeChecked, toHaveValue,
-  toHaveAttribute, toHaveFocus, …). This is the in-house replacement for
-  eslint-plugin-jest-dom. Do NOT trigger for: query selection strategy /
-  getBy-vs-findBy / async waiting (that is testing-library plugin territory),
-  non-DOM unit tests, hook tests with no rendered element, or test-runner config.
+  Pick the jest-dom matcher for what a component test expects of an element. Use
+  when writing or reviewing a *.spec.tsx that asserts on something it queried from
+  the screen: present, visible, disabled, checked, focused, its value, text, name,
+  attribute or class.
 ---
 
-# jest-dom Assertions
+# jest-dom assertions
 
-`@testing-library/jest-dom` ships matchers that read intent directly off the
-element. Prefer them over poking at attributes, properties, or the raw DOM — the
-matcher gives a clearer failure message and survives DOM/ARIA details changing.
+Assert on the element with a matcher that names what the user would notice. No lint
+rule checks this, so review for it. The matchers are already registered.
 
-Matchers are auto-registered via `src/test/setup.ts`, so just use them. Tests run
-on Vitest; `expect` is global; import `screen` from `@testing-library/react` (or `src/test/test-utils`).
+| Checking that an element… | Use                                           | In place of                                          |
+| ------------------------- | --------------------------------------------- | ---------------------------------------------------- |
+| is there                  | `expect(getBy…).toBeInTheDocument()`          | `.toBeDefined()`, `.toBeTruthy()`, `.not.toBeNull()` |
+| is not there              | `expect(queryBy…).not.toBeInTheDocument()`    | `.toBeNull()`, `.toHaveLength(0)`                    |
+| can be seen               | `toBeVisible()`                               | `.style.display`, a `hidden` attribute or class      |
+| is disabled, or enabled   | `toBeDisabled()`, `toBeEnabled()`             | `toHaveAttribute("disabled")`                        |
+| is checked                | `toBeChecked()`                               | `.checked`, `toHaveProperty("checked", true)`        |
+| is required               | `toBeRequired()`                              | `toHaveAttribute("required")`                        |
+| has a value               | `toHaveValue("hello")`                        | `.value`, `toHaveAttribute("value", …)`              |
+| has focus                 | `toHaveFocus()`                               | `document.activeElement`                             |
+| has a text                | `toHaveTextContent(/^Total$/)`                | `.textContent`                                       |
+| is announced by a name    | `toHaveAccessibleName("Delete task")`         | `toHaveAttribute("aria-label", …)`                   |
+| has any other attribute   | `toHaveAttribute("href", "/home")`            | `getAttribute()`, `hasAttribute()`                   |
+| has a class, or a style   | `toHaveClass("active")`, `toHaveStyle({ … })` | `.className`, `.classList`, `.style`                 |
+| is empty                  | `toBeEmptyDOMElement()`                       | `.innerHTML`, `.firstChild`                          |
 
-## The rule: assert through the element, not its internals
+## Where a passing test can mislead
 
-For every check below, the ❌ form works but reads poorly and gives a worse diff
-on failure. Always write the ✅ form.
+- **Absence needs `queryBy`.** `getBy` throws before the assertion runs.
+- **In the document is not visible.** An element hidden with `display: none` passes `toBeInTheDocument()`. When the user must see it, use `toBeVisible()`.
+- **A string matches part of the text.** `toHaveTextContent("Total")` passes on "Total minutes". For the whole text, use a regex with `^` and `$`.
+- **A number input has a number.** Expect `toHaveValue(5)`, not `"5"`.
+- **Disabled can come from a parent.** A button inside a disabled `fieldset` passes `toBeDisabled()` without having the attribute.
 
-### Presence / absence
-
-```ts
-// ❌ length / null / defined / truthy checks on a query
-expect(screen.queryByText("Save")).not.toBeNull();
-expect(screen.queryAllByRole("row")).toHaveLength(1);
-expect(screen.queryByText("Gone")).toBeNull();
-// ✅
-expect(screen.getByText("Save")).toBeInTheDocument();
-expect(screen.queryByText("Gone")).not.toBeInTheDocument();
-```
-
-Use `queryBy*` (not `getBy*`) when asserting something is **absent** — `getBy*`
-throws before the assertion runs.
-
-### Checked / disabled / required
-
-```ts
-// ❌
-expect(input).toHaveProperty("checked", true);
-expect(input).toHaveAttribute("disabled");
-expect(input).toHaveAttribute("required");
-// ✅
-expect(input).toBeChecked();
-expect(input).toBeDisabled(); // toBeEnabled() for the negative
-expect(input).toBeRequired();
-```
-
-### Value
-
-```ts
-// ❌
-expect(input.value).toBe("hello");
-expect(input).toHaveAttribute("value", "hello");
-// ✅
-expect(input).toHaveValue("hello");
-```
-
-### Focus
-
-```ts
-// ❌
-expect(document.activeElement).toBe(input);
-// ✅
-expect(input).toHaveFocus();
-```
-
-### Attributes
-
-```ts
-// ❌
-expect(link.getAttribute("href")).toBe("/home");
-expect(el.hasAttribute("aria-hidden")).toBe(true);
-// ✅
-expect(link).toHaveAttribute("href", "/home");
-expect(el).toHaveAttribute("aria-hidden");
-```
-
-### Class / style / text / empty
-
-```ts
-// ❌
-expect(el.className).toBe("btn active");
-expect(el.style.color).toBe("red");
-expect(el.textContent).toBe("Total");
-expect(el.innerHTML).toBe("");
-// ✅
-expect(el).toHaveClass("btn", "active");
-expect(el).toHaveStyle({ color: "red" });
-expect(el).toHaveTextContent("Total"); // accepts string or RegExp
-expect(el).toBeEmptyDOMElement();
-```
-
-## Quick reference
-
-| Instead of…                                                                       | Use                                               |
-| --------------------------------------------------------------------------------- | ------------------------------------------------- |
-| `.toHaveLength(0/1)`, `.toBeNull()`, `.toBeDefined()`, `.toBeTruthy()` on a query | `toBeInTheDocument()` / `not.toBeInTheDocument()` |
-| `toHaveProperty/Attribute("checked")`                                             | `toBeChecked()`                                   |
-| `toHaveAttribute("disabled")`                                                     | `toBeDisabled()` / `toBeEnabled()`                |
-| `toHaveProperty/Attribute("required")`                                            | `toBeRequired()`                                  |
-| `.value` / `toHaveAttribute("value", …)`                                          | `toHaveValue()`                                   |
-| `document.activeElement` comparisons                                              | `toHaveFocus()`                                   |
-| `getAttribute()` / `hasAttribute()` assertions                                    | `toHaveAttribute()`                               |
-| `.className` / `.classList` checks                                                | `toHaveClass()`                                   |
-| `.style.*` checks                                                                 | `toHaveStyle()`                                   |
-| `.textContent` checks                                                             | `toHaveTextContent()`                             |
-| `.innerHTML === ""` / `firstChild === null`                                       | `toBeEmptyDOMElement()`                           |
+To count several elements, `expect(getAllBy…).toHaveLength(3)` is right.
