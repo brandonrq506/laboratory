@@ -49,7 +49,7 @@ Someone reading only the line that uses a name should know what it does.
 - Test application behavior: what the user can do, what the app saves, and what the screen shows as a result. A change that only moves elements around leaves every test passing.
 - Assert that something is absent when the app's state decides it, such as no `Stop` while nothing is running. When a ticket removes something for good, deleting its tests is enough.
 - Specs go in a `__tests__` folder beside the code they test.
-- Import `render` and `screen` from `@/test/test-utils`, which adds the app's providers.
+- Import `render` and `screen` from `@/test/test-utils` when the spec needs the app's providers, and from `@testing-library/react` when it doesn't.
 - Mock the API with MSW: default handlers in `src/test/handlers`, URLs from its `api-routes.ts`, and `server.use` for one spec's special case.
 - `src/test/setup-dom.ts` unmounts the app and restores the clock, spies and stubbed globals after every test, so specs don't. Only the `node` project in `vite.config.ts`, which runs the specs of plain functions in `utils` folders, goes without it.
 - A passing run prints no warnings. Vitest hides them from agents, so check a new spec with `npx vitest run --silent=false <file>`. A `not wrapped in act` warning usually means the page kept changing with no `findBy` or `waitFor` waiting for it. Go back a page with `goBack` from `renderAppAt`.
