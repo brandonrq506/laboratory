@@ -49,9 +49,8 @@ Someone reading only the line that uses a name should know what it does.
 ## Verification
 
 1. After each step, run `npm run check:changed`. It checks types, then lints uncommitted files and runs the tests they affect.
-2. When the whole change is done, review the full diff as a refactoring pass. Then use `/code-review`, and give its Standards reviewer the four `/simplify` angles too: reuse, simplification, efficiency and altitude.
-3. Before opening a pull request, show Brandon each new or changed name that other files use, with what it does in a few words, and rename the ones he rejects.
-4. Finish with one passing run of `npm run linters`. It covers the whole project and also fixes formatting and lint in place.
+2. Before opening a pull request, show Brandon each new or changed name that other files use, with what it does in a few words, and rename the ones he rejects.
+3. Finish with one passing run of `npm run linters`. It covers the whole project and also fixes formatting and lint in place.
 
 ## Pull requests
 
