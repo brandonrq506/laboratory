@@ -9,6 +9,15 @@ Laboratory is a personal productivity app. This repo is its frontend; the Rails 
 - **Typing an API request or response**: the matching serializer, controller and model in `../laboratory-api/app`. Response types and MSW mocks here are handwritten, so they can be wrong.
 - **Changing how a query or mutation fetches, caches or updates**: the current TanStack Query docs page for it. Search with `npx -y @tanstack/cli search-docs "<topic>" --library query --framework react`, pick a React guide or reference page, then read it with `npx -y @tanstack/cli doc query <path>`, where `<path>` is the URL after `/docs/`, minus any `#` anchor.
 
+## Before code
+
+When a ticket needs new files other than specs, plan first. Write two files in your scratchpad:
+
+- `names.md`: one line for each new name that other files will use, as its caller writes it, such as `<TaskTimeLeft task={task} onTimeUp={beepTwice} />`. Nothing else goes in it.
+- `plan.md`: the ticket, then the job of each new file, its rough size, the requirement that needs it, and the strongest existing way to do that job in this app or its libraries, after opening its source. For new state, add what it stores, who owns it and what resets it.
+
+Give both paths to a fresh agent told only: "Follow `docs/design-review.md`". Apply its verdicts, then start coding. The pull request says which verdicts you rejected and why, and which requirement cost the most code.
+
 ## Where code goes
 
 - `.tsx` files hold components and their prop types. Other types and helper functions go in `.ts` files.
@@ -18,8 +27,7 @@ Laboratory is a personal productivity app. This repo is its frontend; the Rails 
 
 ## Code style
 
-- Ask before adding a `useEffect`, and say which alternatives from React's "You Might Not Need an Effect" you ruled out.
-- Ask before using `any`, and say which alternatives you ruled out.
+- Use `useEffect` only to sync with something outside React, after ruling out the alternatives in React's "You Might Not Need an Effect". Use `any` only after ruling out the alternatives. Add either without asking, and say in the pull request why it was needed.
 - Add `useMemo`, `useCallback` or `memo` only for a slowdown you measured, after trying to move state down or pass content as `children`. `useMemo` and `useCallback` are also fine when something needs the same object or function on every render.
 - Use `interface` by default, and `type` for unions and computed types.
 - Let TypeScript infer types where it can, and build on a library's own types when wrapping it.
