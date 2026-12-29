@@ -5,7 +5,7 @@ Laboratory is a personal productivity app. This repo is its frontend; the Rails 
 ## Read first
 
 - **Proposing, planning or judging a feature**: `PRODUCT.md`. Update it in the same change that adds, removes or alters what the user can do.
-- **Naming** a type, util, constant or test: `GLOSSARY.md`. Use its terms over the ones it lists under _Avoid_.
+- **Naming** a type, util, constant or test: `GLOSSARY.md`, then the Naming section below.
 - **Typing an API request or response**: the matching serializer, controller and model in `../laboratory-api/app`. Response types and MSW mocks here are handwritten, so they can be wrong.
 - **Changing how a query or mutation fetches, caches or updates**: the current TanStack Query docs page for it. Search with `npx -y @tanstack/cli search-docs "<topic>" --library query --framework react`, pick a React guide or reference page, then read it with `npx -y @tanstack/cli doc query <path>`, where `<path>` is the URL after `/docs/`, minus any `#` anchor.
 
@@ -26,6 +26,15 @@ Laboratory is a personal productivity app. This repo is its frontend; the Rails 
 - Show a change before the server answers with `optimisticMutation` from `src/utils/tanstack/helpers/optimistic-mutation`, as in `use-delete-task.ts`: you describe the change, and it undoes failures and refreshes once at the end. When the screen waits for the server, refresh with `invalidateQueries` from `invalidate-queries` in the same folder.
 - Put a blank line between the distinct blocks of a function: guards, setup, each rule, the result.
 
+## Naming
+
+Someone reading only the line that uses a name should know what it does.
+
+- Take words from `GLOSSARY.md` or the screen, over the ones the glossary lists under _Avoid_: `task`, not `timeBox`.
+- Name a function for what it returns or changes: `getBigNumberAndLabel`, not `describeMinutesLeft`.
+- When no honest name fits, change the code. A timer that secretly beeped now receives the beep: `<TaskTimeLeft task={task} onTimeUp={beepTwice} />`.
+- When Brandon rejects a name, offer to put it and its replacement here, in place of the weakest example.
+
 ## Tests
 
 - Test application behavior: what the user can do, what the app saves, and what the screen shows as a result. A change that only moves elements around leaves every test passing.
@@ -41,7 +50,7 @@ Laboratory is a personal productivity app. This repo is its frontend; the Rails 
 
 1. After each step, run `npm run check:changed`. It checks types, then lints uncommitted files and runs the tests they affect.
 2. When the whole change is done, review the full diff as a refactoring pass. Then use `/code-review`, and give its Standards reviewer the four `/simplify` angles too: reuse, simplification, efficiency and altitude.
-3. Test the names on a **blind reader**. Give one Sonnet agent every name the change adds or renames, each with one line showing how it is used, and have it say from those lines alone, without tools, what each one does and any side effect. Where it gets one wrong, rename it or make the line show what was missed, then try the new line on a fresh agent.
+3. Before opening a pull request, show Brandon each new or changed name that other files use, with what it does in a few words, and rename the ones he rejects.
 4. Finish with one passing run of `npm run linters`. It covers the whole project and also fixes formatting and lint in place.
 
 ## Pull requests
