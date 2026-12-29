@@ -20,6 +20,7 @@ Laboratory is a personal productivity app. This repo is its frontend; the Rails 
 
 - Ask before adding a `useEffect`, and say which alternatives from React's "You Might Not Need an Effect" you ruled out.
 - Ask before using `any`, and say which alternatives you ruled out.
+- Add `useMemo`, `useCallback` or `memo` only for a slowdown you measured, or when something needs the same function or object on every render. First try moving state down or passing content as `children`.
 - Use `interface` by default, and `type` for unions and computed types.
 - Let TypeScript infer types where it can, and build on a library's own types when wrapping it.
 - Use `date-fns` for date and time logic.
