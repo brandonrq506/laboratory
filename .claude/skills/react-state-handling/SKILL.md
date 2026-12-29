@@ -10,7 +10,7 @@ Store the least state that works, with one owner for each concept.
 ## When to change approach
 
 - The same props pass through 3 or more levels: consider context, split by concern.
-- 4 or more related actions change one state object: move it to `useReducer`. When distant components also need it, pair the reducer with context.
+- 4 or more related actions change one state object: consider `useReducer`, and keep `useState` while each update stays simple. When distant components also need it, pair the reducer with context.
 - A value is stale or wrong after a toggle or switch: check the component's identity and its `key` first.
 
 ## Done when
