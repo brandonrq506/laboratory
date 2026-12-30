@@ -1,5 +1,15 @@
 import type { CompletedTaskAPI, InProgressTaskAPI, TASK_STATUS } from "./task";
+import type { ActivityWithCategory } from "@/features/activities/types/activity";
 import type { Option } from "@/types/core/option";
+
+export interface ActivityDurationOption extends Option {
+  activity: ActivityWithCategory;
+  expectedSeconds?: number;
+}
+
+export interface StartTaskForm {
+  activity: ActivityDurationOption | null;
+}
 
 export interface NewTaskForm {
   activity: Option | null;

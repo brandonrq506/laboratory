@@ -15,9 +15,15 @@ interface Props {
   isError: boolean;
   isOnline: boolean;
   isPending: boolean;
+  ref?: React.Ref<HTMLButtonElement>;
 }
 
-export const IdleTimerButton = ({ isPending, isError, isOnline }: Props) => {
+export const IdleTimerButton = ({
+  isPending,
+  isError,
+  isOnline,
+  ref,
+}: Props) => {
   if (!isOnline) {
     return (
       <IconButton shape="circle" variant="primary" disabled>
@@ -37,6 +43,7 @@ export const IdleTimerButton = ({ isPending, isError, isOnline }: Props) => {
 
   return (
     <IconButton
+      ref={ref}
       type="submit"
       shape="circle"
       variant="primary"

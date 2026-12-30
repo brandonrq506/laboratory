@@ -5,10 +5,10 @@ import type {
 } from "../../types/task";
 import { TASKS_ENDPOINT, apiV1 } from "@/libs/axios";
 
-interface Props extends Pick<
-  TaskEditableColumns,
-  "activity_id" | "start_time"
-> {
+interface Props
+  extends
+    Pick<TaskEditableColumns, "activity_id" | "start_time">,
+    Partial<Pick<TaskEditableColumns, "expected_seconds">> {
   status: typeof TASK_STATUS.IN_PROGRESS;
 }
 

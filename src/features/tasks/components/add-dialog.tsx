@@ -66,7 +66,7 @@ export const AddDialog = ({
   };
 
   const { clearPickedDuration, getPickedSeconds, handleKeyDown } =
-    usePickedDuration(add);
+    usePickedDuration({ onEnterWithPickedDuration: add });
 
   const results = (
     <ComboboxOptions
