@@ -12,19 +12,16 @@ describe("useTimeout", () => {
 
     // default 1000ms
     act(() => result.current.start());
-    expect(result.current.isActive).toBe(true);
 
     act(() => {
       vi.advanceTimersByTime(999);
     });
     expect(cb).not.toHaveBeenCalled();
-    expect(result.current.isActive).toBe(true);
 
     act(() => {
       vi.advanceTimersByTime(1);
     });
     expect(cb).toHaveBeenCalledTimes(1);
-    expect(result.current.isActive).toBe(false);
   });
 
   it("clears a running timeout", () => {
@@ -32,10 +29,8 @@ describe("useTimeout", () => {
     const { result } = renderHook(() => useTimeout(cb));
 
     act(() => result.current.start(200));
-    expect(result.current.isActive).toBe(true);
 
     act(() => result.current.clear());
-    expect(result.current.isActive).toBe(false);
 
     act(() => {
       vi.advanceTimersByTime(500);

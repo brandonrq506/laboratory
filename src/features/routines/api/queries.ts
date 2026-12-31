@@ -49,13 +49,6 @@ export const routineVisibleListQueryOptions = () => {
   });
 };
 
-export const routineHiddenListQueryOptions = () => {
-  return queryOptions({
-    queryKey: routineKeys.list({ hidden_at: { is_null: false } }),
-    queryFn: getRoutines,
-  });
-};
-
 export const routineNestableCandidateListQueryOptions = (routineId: number) => {
   return queryOptions({
     queryKey: routineKeys.member_list(routineId),

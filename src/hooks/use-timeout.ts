@@ -1,11 +1,10 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef } from "react";
 
 const DEFAULT_TIMEOUT = 1000;
 
 export const useTimeout = (callback: () => void) => {
   const latestCbRef = useRef(callback);
   const idRef = useRef<ReturnType<typeof setTimeout>>(null);
-  const [isActive, setIsActive] = useState(false);
 
   useEffect(() => {
     latestCbRef.current = callback;
@@ -15,7 +14,6 @@ export const useTimeout = (callback: () => void) => {
     if (idRef.current !== null) {
       clearTimeout(idRef.current);
       idRef.current = null;
-      setIsActive(false);
     }
   }, []);
 
@@ -28,13 +26,11 @@ export const useTimeout = (callback: () => void) => {
 
     idRef.current = setTimeout(() => {
       idRef.current = null;
-      setIsActive(false);
       latestCbRef.current();
     }, milliseconds);
-    setIsActive(true);
   }, []);
 
   useEffect(() => clear, [clear]);
 
-  return { start, clear, isActive };
+  return { start, clear };
 };

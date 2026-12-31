@@ -14,7 +14,6 @@ export const renderAppAt = (url: string) => {
   const queryClient = createTestQueryClient();
   const auth = {
     isAuth: true,
-    isLoading: false,
     login: () => {},
     logout: () => Promise.resolve(),
     ensureSession: () => Promise.resolve(true),
