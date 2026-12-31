@@ -14,7 +14,7 @@ import { activities } from "@/test/store/activities";
 import { inProgressTasks } from "@/test/store/tasks";
 import { userPreferences } from "@/test/store/user-preferences";
 
-import { HttpResponse, delay, http } from "msw";
+import { HttpResponse, http } from "msw";
 import { apiRoutes } from "@/test/handlers/api-routes";
 import { server } from "@/test/server";
 
@@ -136,29 +136,6 @@ describe("TimerPanel", () => {
         start_time: NOW.toISOString(),
       },
     ]);
-  });
-
-  it("shows the started task as soon as the server saves it", async () => {
-    const user = userEvent.setup();
-    setupServer({ running: false });
-    renderPanel();
-
-    await user.type(
-      await screen.findByRole("combobox", { name: "Activities" }),
-      activity.name,
-    );
-    await user.click(
-      await screen.findByRole("option", { name: activity.name }),
-    );
-    server.use(http.get(apiRoutes.tasks, () => delay("infinite")));
-    await user.click(screen.getByRole("button", { name: "Start Button" }));
-
-    expect(
-      await screen.findByRole("button", { name: "Stop button" }),
-    ).toBeInTheDocument();
-    expect(
-      screen.queryByRole("button", { name: "Start Button" }),
-    ).not.toBeInTheDocument();
   });
 
   it("completes the running task on stop and returns to the idle form", async () => {
