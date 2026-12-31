@@ -1,5 +1,8 @@
 import { CATEGORIES_ENDPOINT } from "@/libs/axios";
+import { activityKeys } from "@/features/activities/api/queries";
 import { queryOptions } from "@tanstack/react-query";
+import { routineKeys } from "@/features/routines/api/queries";
+import { taskKeys } from "@/features/tasks/api/queries";
 
 import { getCategories } from "./axios/get-categories";
 import { getCategory } from "./axios/get-category";
@@ -11,6 +14,13 @@ export const categoryKeys = {
   detail: (categoryId: number) =>
     [{ ...categoryKeys.details()[0], categoryId }] as const,
 };
+
+export const queriesShowingCategories = [
+  { queryKey: categoryKeys.all },
+  { queryKey: activityKeys.all },
+  { queryKey: routineKeys.all },
+  { queryKey: taskKeys.all },
+];
 
 export const categoryByIdQueryOptions = (categoryId: number) => {
   return queryOptions({
