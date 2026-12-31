@@ -1,4 +1,4 @@
-import { useController, useFormContext } from "react-hook-form";
+import { useController, useFormContext, useFormState } from "react-hook-form";
 import { PlusIcon } from "@heroicons/react/20/solid";
 import { useDisclosure } from "@/hooks/use-disclosure";
 import { useRef } from "react";
@@ -22,14 +22,9 @@ import { TimeError } from "./time-error";
 import { ADD } from "@/constants/actions";
 
 export const DurationPicker = () => {
-  const {
-    clearErrors,
-    formState: { errors },
-    getValues,
-    register,
-    resetField,
-    trigger,
-  } = useFormContext<ActivityFormValues>();
+  const { clearErrors, getValues, register, resetField, trigger } =
+    useFormContext<ActivityFormValues>();
+  const { errors } = useFormState<ActivityFormValues>({ name: "new_duration" });
   const {
     field: { onChange: setDurations, value: durations },
   } = useController<ActivityFormValues, "durations">({ name: "durations" });
