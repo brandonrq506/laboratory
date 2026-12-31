@@ -1,7 +1,6 @@
-import { act, render, screen } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 
-import { MODAL_DURATION } from "@/constants/durations";
 import { ProtectiveModal } from "./protective-modal";
 
 const defaultProps = {
@@ -13,28 +12,22 @@ const defaultProps = {
   description: "This action cannot be undone.",
 };
 
-const renderProtectiveModal = async (
+const renderProtectiveModal = (
   props: React.ComponentProps<typeof ProtectiveModal> = defaultProps,
-) => {
-  const utils = render(<ProtectiveModal {...props} />);
-
-  await act(() => vi.advanceTimersByTimeAsync(MODAL_DURATION));
-  vi.useRealTimers();
-
-  return { ...utils, user: userEvent.setup() };
-};
+) => ({
+  ...render(<ProtectiveModal {...props} />),
+  user: userEvent.setup(),
+});
 
 describe("ProtectiveModal", () => {
-  beforeEach(() => vi.useFakeTimers());
-
-  it("confirm button disabled by default", async () => {
-    await renderProtectiveModal();
+  it("confirm button disabled by default", () => {
+    renderProtectiveModal();
 
     expect(screen.getByRole("button", { name: "Confirm" })).toBeDisabled();
   });
 
   it("confirm button enabled on exact match", async () => {
-    const { user } = await renderProtectiveModal();
+    const { user } = renderProtectiveModal();
 
     await user.type(screen.getByRole("textbox"), "my-category");
 
@@ -42,7 +35,7 @@ describe("ProtectiveModal", () => {
   });
 
   it("confirm button stays disabled on a different name", async () => {
-    const { user } = await renderProtectiveModal();
+    const { user } = renderProtectiveModal();
 
     await user.type(screen.getByRole("textbox"), "My-Category");
 
@@ -50,7 +43,7 @@ describe("ProtectiveModal", () => {
   });
 
   it("accepts the name as displayed when it has extra spaces", async () => {
-    const { user } = await renderProtectiveModal({
+    const { user } = renderProtectiveModal({
       ...defaultProps,
       confirmValue: "Deep  Work ",
     });
@@ -62,7 +55,7 @@ describe("ProtectiveModal", () => {
 
   it("calls onConfirm on confirm click after typing match", async () => {
     const onConfirm = vi.fn();
-    const { user } = await renderProtectiveModal({
+    const { user } = renderProtectiveModal({
       ...defaultProps,
       onConfirm,
     });
@@ -76,7 +69,7 @@ describe("ProtectiveModal", () => {
 
   it("calls onClose on Cancel click", async () => {
     const onClose = vi.fn();
-    const { user } = await renderProtectiveModal({ ...defaultProps, onClose });
+    const { user } = renderProtectiveModal({ ...defaultProps, onClose });
 
     await user.click(screen.getByRole("button", { name: "Cancel" }));
 
@@ -85,7 +78,7 @@ describe("ProtectiveModal", () => {
 
   it("calls onClose on Escape", async () => {
     const onClose = vi.fn();
-    const { user } = await renderProtectiveModal({ ...defaultProps, onClose });
+    const { user } = renderProtectiveModal({ ...defaultProps, onClose });
 
     await user.keyboard("{Escape}");
 
@@ -94,7 +87,7 @@ describe("ProtectiveModal", () => {
 
   it("resets input on close", async () => {
     const onClose = vi.fn();
-    const { rerender, user } = await renderProtectiveModal({
+    const { rerender, user } = renderProtectiveModal({
       ...defaultProps,
       onClose,
     });
