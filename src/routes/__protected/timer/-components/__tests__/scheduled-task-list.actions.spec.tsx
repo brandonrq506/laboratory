@@ -54,80 +54,49 @@ describe("ScheduledTaskList actions", () => {
   });
 
   describe("task action button", () => {
-    it("starts the task: sends it as in progress and removes its row before the response", async () => {
-      setupTasksServer({ scheduled: [first, second] });
+    it.each([
+      { when: "nothing is running", inProgress: [] },
+      { when: "another task is running", inProgress: inProgressTasks },
+    ])(
+      "starts the task when $when, and removes its row before the response",
+      async ({ inProgress }) => {
+        setupTasksServer({ scheduled: [first, second], inProgress });
 
-      const response = createDeferred<void>();
-      let requestBody: Record<string, unknown> | null = null;
-      server.use(
-        http.patch(apiRoutes.task, async ({ request }) => {
-          requestBody = (await request.json()) as Record<string, unknown>;
-          await response.promise;
-          return HttpResponse.json({ ...first, ...requestBody });
-        }),
-      );
-      const user = userEvent.setup();
+        const response = createDeferred<void>();
+        const starts: unknown[] = [];
+        server.use(
+          http.post(apiRoutes.taskActivate, async ({ params, request }) => {
+            starts.push({ taskId: params.taskId, body: await request.json() });
+            await response.promise;
+            return HttpResponse.json({});
+          }),
+        );
+        const user = userEvent.setup();
 
-      render(<ScheduledTaskList />);
+        render(<ScheduledTaskList />);
 
-      const [startFirst] = await screen.findAllByRole("button", {
-        name: "Start task",
-      });
-      await user.click(startFirst);
-
-      await waitFor(() => {
-        expect(screen.queryByText(first.activity.name)).not.toBeInTheDocument();
-      });
-      expect(screen.getByText(second.activity.name)).toBeVisible();
-      await waitFor(() => {
-        expect(requestBody).toMatchObject({
-          id: first.id,
-          status: TASK_STATUS.IN_PROGRESS,
-          start_time: NOW.toISOString(),
-          position: null,
+        const [startFirst] = await screen.findAllByRole("button", {
+          name: "Start task",
         });
-      });
+        await user.click(startFirst);
 
-      response.resolve();
-    });
+        await waitFor(() => {
+          expect(
+            screen.queryByText(first.activity.name),
+          ).not.toBeInTheDocument();
+        });
+        expect(screen.getByText(second.activity.name)).toBeVisible();
+        await waitFor(() => {
+          expect(starts).toEqual([
+            {
+              taskId: String(first.id),
+              body: { timestamp: NOW.toISOString() },
+            },
+          ]);
+        });
 
-    it("activates the task while another is in progress: posts the timestamp and removes its row before the response", async () => {
-      setupTasksServer({
-        scheduled: [first, second],
-        inProgress: inProgressTasks,
-      });
-
-      const response = createDeferred<void>();
-      let requestBody: Record<string, unknown> | null = null;
-      server.use(
-        http.post(apiRoutes.taskActivate, async ({ request }) => {
-          requestBody = (await request.json()) as Record<string, unknown>;
-          await response.promise;
-          return HttpResponse.json({});
-        }),
-      );
-      const user = userEvent.setup();
-
-      render(<ScheduledTaskList />);
-
-      expect(
-        screen.queryByRole("button", { name: "Start task" }),
-      ).not.toBeInTheDocument();
-
-      const [activateFirst] = await screen.findAllByRole("button", {
-        name: "Activate task",
-      });
-      await user.click(activateFirst);
-
-      await waitFor(() => {
-        expect(screen.queryByText(first.activity.name)).not.toBeInTheDocument();
-      });
-      expect(screen.getByText(second.activity.name)).toBeVisible();
-      await waitFor(() => {
-        expect(requestBody).toEqual({ timestamp: NOW.toISOString() });
-      });
-
-      response.resolve();
-    });
+        response.resolve();
+      },
+    );
   });
 });

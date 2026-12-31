@@ -403,10 +403,3 @@ export const inProgressTasks: InProgressTaskAPI[] = [
     routine_application: null,
   },
 ];
-
-export const asInProgress = (task: ScheduledTaskAPI): InProgressTaskAPI => ({
-  ...task,
-  status: TASK_STATUS.IN_PROGRESS,
-  start_time: "2025-05-03T09:00:00.000Z",
-  position: null,
-});

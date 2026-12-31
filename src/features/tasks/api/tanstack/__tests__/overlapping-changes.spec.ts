@@ -7,11 +7,7 @@ import {
   REQUEST_WITHOUT_TASK_ID,
 } from "@/test/utils/serve-timer-changes";
 import { INSERT_MODE, TASK_STATUS } from "@/features/tasks/types/task";
-import {
-  asInProgress,
-  inProgressTasks,
-  scheduledTasks,
-} from "@/test/store/tasks";
+import { inProgressTasks, scheduledTasks } from "@/test/store/tasks";
 import { activities } from "@/test/store/activities";
 import { apiRoutes } from "@/test/handlers/api-routes";
 import { renderTimerListChanges } from "@/test/utils/render-timer-list-changes";
@@ -67,13 +63,7 @@ const OTHER_CHANGES: OtherChange[] = [
     shown: [fourth, fifth, second, third, sixth],
   },
   {
-    name: "starting a task",
-    id: second,
-    make: ({ current }) => current.startTask(asInProgress(scheduledTasks[1])),
-    shown: [third, fourth, fifth, sixth],
-  },
-  {
-    name: "activating a task while another one is running",
+    name: "starting a task while another one is running",
     id: second,
     make: ({ current }) => current.activateTask({ taskId: second, timestamp }),
     shown: [third, fourth, fifth, sixth],

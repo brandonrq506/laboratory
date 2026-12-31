@@ -1,6 +1,5 @@
 import { render, screen } from "@/test/test-utils";
 
-import { HttpResponse, http } from "msw";
 import {
   routineApplication,
   routineWrapCard,
@@ -10,8 +9,6 @@ import {
 } from "@/test/store/tasks";
 import { ScheduledItemCardOverlay } from "../scheduled-item-card-overlay";
 import { TimerScheduledCardContent } from "../timer-scheduled-card-content";
-import { apiRoutes } from "@/test/handlers/api-routes";
-import { server } from "@/test/server";
 
 import type * as TanStackReactRouter from "@tanstack/react-router";
 import {
@@ -38,11 +35,6 @@ const renderContent = (item: ScheduledRenderItem<ScheduledTaskWithEST>) =>
   render(<TimerScheduledCardContent item={item} onToggleExpanded={vi.fn()} />);
 
 describe("TimerScheduledCardContent", () => {
-  beforeEach(() => {
-    // No in-progress task: the task action stays "Start task".
-    server.use(http.get(apiRoutes.tasks, () => HttpResponse.json([])));
-  });
-
   it("renders a wrap as routine group content", () => {
     renderContent(wrap);
 
