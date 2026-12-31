@@ -7,11 +7,13 @@ import type { ScheduledTaskPreview } from "../types/task";
 
 interface Props {
   item: ScheduledRenderItem<ScheduledTaskPreview>;
+  onAskToDelete: (taskId: number) => void;
   onToggleExpanded: (routineApplicationId: number) => void;
 }
 
 export const FutureScheduledCardContent = ({
   item,
+  onAskToDelete,
   onToggleExpanded,
 }: Props) => {
   switch (item.kind) {
@@ -24,7 +26,12 @@ export const FutureScheduledCardContent = ({
       );
     case CARD_TYPE.TASK:
     case CARD_TYPE.EXPANDED_CHILD:
-      return <FutureScheduledTaskContent task={item.task} />;
+      return (
+        <FutureScheduledTaskContent
+          onAskToDelete={onAskToDelete}
+          task={item.task}
+        />
+      );
     default:
       return item satisfies never;
   }

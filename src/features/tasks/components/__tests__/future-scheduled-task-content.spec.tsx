@@ -21,13 +21,18 @@ describe("FutureScheduledTaskContent", () => {
   it("shows the task note on its own note row", () => {
     const task = buildTask("Prepare the release notes");
 
-    render(<FutureScheduledTaskContent task={task} />);
+    render(<FutureScheduledTaskContent onAskToDelete={vi.fn()} task={task} />);
 
     expect(screen.getByRole("note")).toHaveTextContent(task.note);
   });
 
   it("does not show a note row when the task has no note", () => {
-    render(<FutureScheduledTaskContent task={buildTask("")} />);
+    render(
+      <FutureScheduledTaskContent
+        onAskToDelete={vi.fn()}
+        task={buildTask("")}
+      />,
+    );
 
     expect(screen.queryByRole("note")).not.toBeInTheDocument();
   });

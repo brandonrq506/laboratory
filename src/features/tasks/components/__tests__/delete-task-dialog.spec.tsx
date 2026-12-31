@@ -8,7 +8,7 @@ describe("DeleteTaskDialog", () => {
     const user = userEvent.setup();
     const onClose = vi.fn();
 
-    render(<DeleteTaskDialog isOpen={true} onClose={onClose} taskId={3407} />);
+    render(<DeleteTaskDialog onClose={onClose} taskId={3407} />);
 
     await screen.findByRole("button", { name: "Cancel" });
 
@@ -22,7 +22,7 @@ describe("DeleteTaskDialog", () => {
     const user = userEvent.setup();
     const onClose = vi.fn();
 
-    render(<DeleteTaskDialog isOpen={true} onClose={onClose} taskId={3407} />);
+    render(<DeleteTaskDialog onClose={onClose} taskId={3407} />);
 
     await screen.findByRole("button", { name: "Confirm" });
 

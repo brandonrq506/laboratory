@@ -32,9 +32,10 @@ export const TodayCompletedTaskList = () => {
         <PerformanceSummaryCard tasks={data} />
         <TaskList
           tasks={data}
-          renderItem={(task) => (
+          renderItem={(task, askToDelete) => (
             <CompletedTask
               key={task.id}
+              onAskToDelete={askToDelete}
               task={task}
               linkProps={{
                 to: "/timer/$taskId/edit",

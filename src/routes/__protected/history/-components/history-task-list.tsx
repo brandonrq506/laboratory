@@ -17,9 +17,10 @@ export const HistoryTaskList = () => {
       <PerformanceSummaryCard tasks={data} withMessage={false} />
       <TaskList
         tasks={data}
-        renderItem={(task) => (
+        renderItem={(task, askToDelete) => (
           <CompletedTask
             key={task.id}
+            onAskToDelete={askToDelete}
             task={task}
             linkProps={{
               to: "/history/$taskId",
