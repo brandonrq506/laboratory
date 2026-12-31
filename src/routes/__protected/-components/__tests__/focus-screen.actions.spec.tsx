@@ -133,6 +133,7 @@ it("disables both buttons without a connection, and keeps showing the time", asy
   await openFocusScreen();
   await findFinish();
 
+  vi.spyOn(navigator, "onLine", "get").mockReturnValue(false);
   act(() => {
     window.dispatchEvent(new Event("offline"));
   });

@@ -120,6 +120,7 @@ describe("IdleTimer", () => {
       render(<IdleTimer />);
 
       await selectActivity(user);
+      vi.spyOn(navigator, "onLine", "get").mockReturnValue(false);
       act(() => {
         window.dispatchEvent(new Event("offline"));
       });

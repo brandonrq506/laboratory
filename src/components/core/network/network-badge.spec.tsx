@@ -26,7 +26,9 @@ describe("NetworkBadge", () => {
 
     render(<NetworkBadge />);
 
+    const onLine = vi.spyOn(navigator, "onLine", "get").mockReturnValue(false);
     act(() => window.dispatchEvent(new Event("offline")));
+    onLine.mockReturnValue(true);
     act(() => window.dispatchEvent(new Event("online")));
 
     act(() => {
