@@ -36,6 +36,7 @@ export const ScheduledTaskList = () => {
         action={<AddTasksLink />}
       />
       <SortableTaskList
+        draggingId={list.draggingId}
         items={list.items}
         onDragStart={list.handleDragStart}
         onDragEnd={list.handleDragEnd}

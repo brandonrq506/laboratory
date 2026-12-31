@@ -26,6 +26,7 @@ export const useScheduledListController = <T extends ScheduledTaskAPI>(
   const items = projectScheduledItems(groupedItems, expansion, draggingId);
 
   return {
+    draggingId,
     items,
     toggleExpanded,
     handleDragStart,

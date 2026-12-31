@@ -12,7 +12,7 @@ import {
   useSensor,
   useSensors,
 } from "@dnd-kit/core";
-import { Fragment, useState } from "react";
+import { Fragment } from "react";
 
 import {
   SortableContext,
@@ -41,6 +41,7 @@ const DROP_ANIMATION = {
 };
 
 interface Props<T extends SortableListItem> {
+  draggingId: T["id"] | null;
   items: T[];
   renderItem: (item: T) => React.ReactNode;
   renderOverlay: (item: T) => React.ReactNode;
@@ -50,6 +51,7 @@ interface Props<T extends SortableListItem> {
 }
 
 export const SortableTaskList = <T extends SortableListItem>({
+  draggingId,
   items,
   renderItem,
   renderOverlay,
@@ -57,8 +59,6 @@ export const SortableTaskList = <T extends SortableListItem>({
   onDragEnd,
   onDragCancel,
 }: Props<T>) => {
-  const [activeId, setActiveId] = useState<T["id"] | null>(null);
-
   const sensors = useSensors(
     useSensor(MouseSensor),
     useSensor(TouchSensor, {
@@ -74,17 +74,14 @@ export const SortableTaskList = <T extends SortableListItem>({
   );
 
   const handleDragStart = (event: DragStartEvent) => {
-    setActiveId(event.active.id);
     onDragStart(event.active.id);
   };
 
   const handleDragCancel = (event: DragCancelEvent) => {
-    setActiveId(null);
     onDragCancel(event.active.id);
   };
 
   const handleDragEnd = (event: DragEndEvent) => {
-    setActiveId(null);
     const { active, over } = event;
 
     if (!over) {
@@ -120,7 +117,7 @@ export const SortableTaskList = <T extends SortableListItem>({
   if (items.length === 0) return <TaskEmptyList />;
 
   const activeItem =
-    activeId === null ? null : items.find((item) => item.id === activeId);
+    draggingId === null ? null : items.find((item) => item.id === draggingId);
 
   return (
     <div className="space-y-3">

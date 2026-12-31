@@ -28,6 +28,7 @@ export const FutureScheduledTaskList = ({ startTime }: Props) => {
   return (
     <>
       <SortableTaskList
+        draggingId={list.draggingId}
         items={list.items}
         onDragStart={list.handleDragStart}
         onDragEnd={list.handleDragEnd}
