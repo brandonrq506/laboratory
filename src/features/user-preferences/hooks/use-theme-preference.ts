@@ -10,12 +10,15 @@ import { userPreferencesOptions } from "../api/queries";
  * cached value without requesting preferences.
  */
 export const useThemePreference = () => {
-  const { data } = useQuery({ ...userPreferencesOptions(), enabled: false });
+  const { data: savedTheme } = useQuery({
+    ...userPreferencesOptions(),
+    enabled: false,
+    select: (preferences) =>
+      preferences.find((pref) => pref.key === USER_PREFERENCE_KEY.THEME)?.value,
+  });
   const systemPrefersDark = useSystemPrefersDark();
 
-  const preference = parseThemePreference(
-    data?.find((pref) => pref.key === USER_PREFERENCE_KEY.THEME)?.value,
-  );
+  const preference = parseThemePreference(savedTheme);
 
   return { preference, resolved: resolveTheme(preference, systemPrefersDark) };
 };

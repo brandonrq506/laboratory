@@ -5,9 +5,10 @@ import { matchUserPreference } from "../utils/match-user-preference";
 import { userPreferencesOptions } from "../api/queries";
 
 export function useUserPreference(preferenceKey: UserPreferenceKeys) {
-  const { data } = useQuery(userPreferencesOptions());
+  const { data } = useQuery({
+    ...userPreferencesOptions(),
+    select: (preferences) => matchUserPreference(preferences, preferenceKey),
+  });
 
-  if (!data) return undefined;
-
-  return matchUserPreference(data, preferenceKey);
+  return data;
 }
