@@ -1,10 +1,9 @@
-import { HttpResponse, http } from "msw";
-
 import {
   ADDED_TASK,
   ANSWER,
   type ChangeId,
   REQUEST_WITHOUT_TASK_ID,
+  STARTED_TASK,
 } from "@/test/utils/serve-timer-changes";
 import { INSERT_MODE, TASK_STATUS } from "@/features/tasks/types/task";
 import {
@@ -13,10 +12,8 @@ import {
   scheduledTasks,
 } from "@/test/store/tasks";
 import { activities } from "@/test/store/activities";
-import { apiRoutes } from "@/test/handlers/api-routes";
 import { renderTimerListChanges } from "@/test/utils/render-timer-list-changes";
 import { routines } from "@/test/store/routines";
-import { server } from "@/test/server";
 import { transitionInProgressTaskToCompleted } from "@/features/tasks/utils/transition-in-progress-task-to-completed";
 import { waitFor } from "@testing-library/react";
 
@@ -149,8 +146,6 @@ describe("a delete that overlaps another change", () => {
 
   it("starting a new task shows it without waiting for the delete", async () => {
     const view = await renderTimerListChanges();
-    const newTask = { ...inProgressTasks[0], id: 9002 };
-    server.use(http.get(apiRoutes.tasks, () => HttpResponse.json([newTask])));
 
     view.list.current.deleteTask(first);
     view.list.current.createAndStart({
@@ -161,7 +156,9 @@ describe("a delete that overlaps another change", () => {
     await view.answer(REQUEST_WITHOUT_TASK_ID.CREATE_AND_START, SAVED);
 
     expect(view.queryClient.isMutating()).toBe(1);
-    await waitFor(() => expect(view.list.current.runningId).toBe(newTask.id));
+    await waitFor(() =>
+      expect(view.list.current.runningId).toBe(STARTED_TASK.id),
+    );
     expect(view.list.current.shownIds).not.toContain(first);
   });
 });
