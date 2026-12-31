@@ -10,6 +10,7 @@ import { USER_PREFERENCE_KEY } from "../../../types/user-preference";
 import { apiRoutes } from "@/test/handlers/api-routes";
 import { server } from "@/test/server";
 import { useUpdateUserPreference } from "../use-update-user-preference";
+import { useUserPreference } from "../../../hooks/use-user-preference";
 import { userPreferencesOptions } from "../../queries";
 
 const preferencesKey = userPreferencesOptions().queryKey;
@@ -61,6 +62,37 @@ describe("useUpdateUserPreference", () => {
       "true",
     );
   });
+
+  it.each([
+    { outcome: "is saved", status: 200, downloads: 0 },
+    { outcome: "can't be saved", status: 500, downloads: 1 },
+  ])(
+    "downloads the preferences $downloads times when one $outcome",
+    async ({ status, downloads }) => {
+      const download = vi.fn(() => HttpResponse.json(userPreferences));
+      server.use(
+        http.get(apiRoutes.userPreferences, download),
+        http.patch(apiRoutes.userPreference, () =>
+          HttpResponse.json(savedThemePreference, { status }),
+        ),
+      );
+      const queryClient = buildQueryClient();
+      queryClient.setQueryData(preferencesKey, userPreferences);
+      const { result } = renderHook(
+        () => {
+          useUserPreference(USER_PREFERENCE_KEY.THEME);
+          return useUpdateUserPreference();
+        },
+        { wrapper: makeWrapper(queryClient) },
+      );
+
+      await result.current
+        .mutateAsync({ key: USER_PREFERENCE_KEY.THEME, value: "dark" })
+        .catch(() => undefined);
+
+      expect(download).toHaveBeenCalledTimes(downloads);
+    },
+  );
 
   it("drops a preference that did not exist before a failed save", async () => {
     server.use(
