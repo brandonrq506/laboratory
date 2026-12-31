@@ -4,6 +4,10 @@ import { queryOptions } from "@tanstack/react-query";
 import { getCategories } from "./axios/get-categories";
 import { getCategory } from "./axios/get-category";
 
+import { millisecondsInMinute } from "date-fns/constants";
+
+const MINUTES = 20;
+
 export const categoryKeys = {
   all: [{ feature: CATEGORIES_ENDPOINT }] as const,
   lists: () => [{ ...categoryKeys.all[0], entity: "list" }] as const,
@@ -23,5 +27,6 @@ export const categoryListQueryOptions = () => {
   return queryOptions({
     queryKey: categoryKeys.lists(),
     queryFn: getCategories,
+    staleTime: MINUTES * millisecondsInMinute,
   });
 };
