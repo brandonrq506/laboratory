@@ -8,7 +8,9 @@ import {
 import type { ReactNode } from "react";
 import { USER_PREFERENCE_KEY } from "../../../types/user-preference";
 import { apiRoutes } from "@/test/handlers/api-routes";
+import { createDeferred } from "@/test/utils/create-deferred";
 import { server } from "@/test/server";
+import { setPreferenceValue } from "../../../utils/update-preference-list";
 import { useUpdateUserPreference } from "../use-update-user-preference";
 import { useUserPreference } from "../../../hooks/use-user-preference";
 import { userPreferencesOptions } from "../../queries";
@@ -93,6 +95,56 @@ describe("useUpdateUserPreference", () => {
       expect(download).toHaveBeenCalledTimes(downloads);
     },
   );
+
+  it("ends on the saved value when an earlier save of it fails", async () => {
+    const failedSave = createDeferred<void>();
+    const latestSave = createDeferred<void>();
+    server.use(
+      http.get(apiRoutes.userPreferences, () =>
+        HttpResponse.json(
+          setPreferenceValue(
+            userPreferences,
+            USER_PREFERENCE_KEY.THEME,
+            "system",
+          ),
+        ),
+      ),
+      http.patch<never, { value: string }>(
+        apiRoutes.userPreference,
+        async ({ request }) => {
+          const { value } = await request.json();
+          const isLatest = value === "system";
+          await (isLatest ? latestSave : failedSave).promise;
+          return HttpResponse.json(savedThemePreference, {
+            status: isLatest ? 200 : 500,
+          });
+        },
+      ),
+    );
+    const queryClient = buildQueryClient();
+    queryClient.setQueryData(preferencesKey, userPreferences);
+    const { result } = renderHook(
+      () => {
+        useUserPreference(USER_PREFERENCE_KEY.THEME);
+        return useUpdateUserPreference();
+      },
+      { wrapper: makeWrapper(queryClient) },
+    );
+
+    const failing = result.current
+      .mutateAsync({ key: USER_PREFERENCE_KEY.THEME, value: "dark" })
+      .catch(() => undefined);
+    const latest = result.current.mutateAsync({
+      key: USER_PREFERENCE_KEY.THEME,
+      value: "system",
+    });
+    failedSave.resolve();
+    await failing;
+    latestSave.resolve();
+    await latest;
+
+    expect(valueOf(queryClient, USER_PREFERENCE_KEY.THEME)).toBe("system");
+  });
 
   it("drops a preference that did not exist before a failed save", async () => {
     server.use(

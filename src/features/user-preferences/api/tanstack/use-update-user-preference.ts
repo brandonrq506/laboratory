@@ -8,9 +8,9 @@ import { updateUserPreference } from "../axios/update-user-preference";
 import { userPreferencesOptions } from "../queries";
 
 /*
-  Every preference shares one query key, so `onError` runs once per failed
-  save. In v5 a mutation still counts itself while its own `onError` runs, so
-  this value means "I am the last one pending" and a refetch never hides a save.
+  Every preference shares one query key, so `onSettled` runs once per concurrent
+  save. In v5 a mutation still counts itself while its own `onSettled` runs, so
+  this value means "I am the last one pending" and the refetch happens once.
 */
 const LAST_PENDING_MUTATION = 1;
 
@@ -40,14 +40,19 @@ export const useUpdateUserPreference = () => {
       queryClient.setQueryData(preferencesKey, (old) =>
         old ? restorePreference(old, key, context?.previous) : old,
       );
+    },
+    onSettled: (_, error) => {
+      const isLastPending =
+        queryClient.isMutating({ mutationKey: preferencesKey }) ===
+        LAST_PENDING_MUTATION;
+      const hasFailedSave =
+        error !== null ||
+        queryClient
+          .getMutationCache()
+          .find({ mutationKey: preferencesKey, status: "error" }) !== undefined;
 
-      if (
-        queryClient.isMutating({ mutationKey: preferencesKey }) !==
-        LAST_PENDING_MUTATION
-      )
-        return;
-
-      return queryClient.invalidateQueries({ queryKey: preferencesKey });
+      if (isLastPending && hasFailedSave)
+        return queryClient.invalidateQueries({ queryKey: preferencesKey });
     },
   });
 };
