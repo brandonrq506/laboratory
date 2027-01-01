@@ -2,6 +2,7 @@ import { HttpResponse, http } from "msw";
 import { TASK_STATUS, type TaskAPI } from "@/features/tasks/types/task";
 import { screen, waitFor } from "@/test/test-utils";
 
+import { addMinutes } from "date-fns";
 import { apiRoutes } from "@/test/handlers/api-routes";
 import { apiV1 } from "@/libs/axios";
 import { createDeferred } from "@/test/utils/create-deferred";
@@ -150,6 +151,8 @@ describe("Logging out", () => {
     const app = await openTimerAsFirstAccount();
     await app.user.click(screen.getByRole("link", { name: "Activities" }));
     await screen.findByRole("heading", { name: "Activities" });
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(addMinutes(new Date(), 20));
     await rejectSession();
     const download = createDeferred<void>();
     const answer = vi.fn(async () => {

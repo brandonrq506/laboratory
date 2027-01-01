@@ -6,5 +6,6 @@ export const userQueryOptions = () => {
   return queryOptions({
     queryKey: [ME_ENDPOINT],
     queryFn: getUser,
+    staleTime: Infinity,
   });
 };
