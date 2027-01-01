@@ -1,7 +1,7 @@
 import { Link, type LinkProps } from "@tanstack/react-router";
 import { Card } from "@/components/layout/card";
 import type { CompletedTaskAPI } from "../types/task";
-import { DeleteTask } from "./delete-task";
+import { DeleteTaskButton } from "./delete-task-button";
 import { Dot } from "@/components/core/dot/dot";
 import { TaskNotePreview } from "./task-note-preview";
 
@@ -13,9 +13,13 @@ import { getDurationInSeconds } from "../utils/get-duration-in-seconds";
 
 import { PerformanceDelta } from "./performance-delta";
 
-type Props = { task: CompletedTaskAPI; linkProps: LinkProps };
+type Props = {
+  linkProps: LinkProps;
+  onAskToDelete: (taskId: number) => void;
+  task: CompletedTaskAPI;
+};
 
-export const CompletedTask = ({ task, linkProps }: Props) => {
+export const CompletedTask = ({ linkProps, onAskToDelete, task }: Props) => {
   const color = getColorByName(task.activity.category.color);
   const durationSeconds = getDurationInSeconds(task.start_time, task.end_time);
   const { minutes, tier } = getCompletedTaskDelta(task);
@@ -45,7 +49,7 @@ export const CompletedTask = ({ task, linkProps }: Props) => {
 
       <div className="flex items-center gap-2">
         <PerformanceDelta minutes={minutes} tier={tier} className="text-xs" />
-        <DeleteTask taskId={task.id} />
+        <DeleteTaskButton onClick={() => onAskToDelete(task.id)} />
       </div>
     </Card>
   );

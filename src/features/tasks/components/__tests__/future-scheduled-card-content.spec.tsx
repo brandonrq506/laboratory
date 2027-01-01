@@ -32,7 +32,13 @@ const wrap = routineWrapCard(members, false);
 const toggleLabel = `${routineApplication.routine_name} tasks`;
 
 const renderContent = (item: ScheduledRenderItem<ScheduledTaskAPI>) =>
-  render(<FutureScheduledCardContent item={item} onToggleExpanded={vi.fn()} />);
+  render(
+    <FutureScheduledCardContent
+      item={item}
+      onAskToDelete={vi.fn()}
+      onToggleExpanded={vi.fn()}
+    />,
+  );
 
 describe("FutureScheduledCardContent", () => {
   it("renders a wrap as routine group content, without Start or time of day", () => {

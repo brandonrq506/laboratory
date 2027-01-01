@@ -17,6 +17,7 @@ describe("CompletedTask", () => {
     const task = completedTasks[0];
     render(
       <CompletedTask
+        onAskToDelete={vi.fn()}
         task={task}
         linkProps={{ to: "/timer/$taskId/edit", params: { taskId: task.id } }}
       />,
@@ -31,6 +32,7 @@ describe("CompletedTask", () => {
 
     render(
       <CompletedTask
+        onAskToDelete={vi.fn()}
         task={task}
         linkProps={{ to: "/timer/$taskId/edit", params: { taskId: task.id } }}
       />,
@@ -44,6 +46,7 @@ describe("CompletedTask", () => {
 
     render(
       <CompletedTask
+        onAskToDelete={vi.fn()}
         task={task}
         linkProps={{ to: "/timer/$taskId/edit", params: { taskId: task.id } }}
       />,
@@ -57,6 +60,7 @@ describe("CompletedTask", () => {
 
     render(
       <CompletedTask
+        onAskToDelete={vi.fn()}
         task={task}
         linkProps={{ to: "/timer/$taskId/edit", params: { taskId: task.id } }}
       />,
@@ -71,6 +75,7 @@ describe("CompletedTask", () => {
 
     render(
       <CompletedTask
+        onAskToDelete={vi.fn()}
         task={task}
         linkProps={{ to: "/timer/$taskId/edit", params: { taskId: task.id } }}
       />,
@@ -86,6 +91,7 @@ describe("CompletedTask", () => {
 
     render(
       <CompletedTask
+        onAskToDelete={vi.fn()}
         task={{ ...task, activity: { ...task.activity, exp_seconds: 3600 } }}
         linkProps={{ to: "/timer/$taskId/edit", params: { taskId: task.id } }}
       />,

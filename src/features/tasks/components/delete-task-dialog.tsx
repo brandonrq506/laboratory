@@ -6,23 +6,23 @@ import { ConfirmationModal } from "@/components/core/modal/confirmation-modal";
 import { TASK } from "@/constants/entities";
 
 type Props = {
-  isOpen: boolean;
   onClose: () => void;
-  taskId: number;
+  taskId: number | null;
 };
 
-export const DeleteTaskDialog = ({ isOpen, onClose, taskId }: Props) => {
+export const DeleteTaskDialog = ({ onClose, taskId }: Props) => {
   const { mutate } = useDeleteTask();
 
   const handleDelete = () => {
-    mutate(taskId, {
-      onSuccess: () => onClose(),
-    });
+    if (taskId === null) return;
+
+    mutate(taskId);
+    onClose();
   };
 
   return (
     <ConfirmationModal
-      isOpen={isOpen}
+      isOpen={taskId !== null}
       onClose={onClose}
       icon="danger"
       title={`${DELETE} ${TASK}`}

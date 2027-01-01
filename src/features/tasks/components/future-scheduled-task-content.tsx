@@ -1,5 +1,5 @@
 import { Link, getRouteApi } from "@tanstack/react-router";
-import { DeleteTask } from "./delete-task";
+import { DeleteTaskButton } from "./delete-task-button";
 import { Fragment } from "react/jsx-runtime";
 import { ScheduledTaskSummary } from "./scheduled-task-summary";
 
@@ -8,10 +8,11 @@ import type { ScheduledTaskPreview } from "../types/task";
 const routeApi = getRouteApi("/__protected/scheduled");
 
 type Props = {
+  onAskToDelete: (taskId: number) => void;
   task: ScheduledTaskPreview;
 };
 
-export const FutureScheduledTaskContent = ({ task }: Props) => {
+export const FutureScheduledTaskContent = ({ onAskToDelete, task }: Props) => {
   const { date } = routeApi.useSearch();
 
   return (
@@ -23,7 +24,7 @@ export const FutureScheduledTaskContent = ({ task }: Props) => {
         search={{ date }}>
         <ScheduledTaskSummary task={task} />
       </Link>
-      <DeleteTask taskId={task.id} />
+      <DeleteTaskButton onClick={() => onAskToDelete(task.id)} />
     </Fragment>
   );
 };
