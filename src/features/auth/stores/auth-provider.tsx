@@ -98,7 +98,6 @@ export const AuthProvider = ({ children, router }: AuthProviderProps) => {
     <AuthContext
       value={{
         isAuth: sessionStatus === "active",
-        isLoading,
         login,
         logout,
         ensureSession,
