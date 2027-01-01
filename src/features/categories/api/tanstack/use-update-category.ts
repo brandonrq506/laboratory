@@ -1,4 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { invalidateQueries } from "@/utils/tanstack/helpers/invalidate-queries";
+import { queriesShowingCategories } from "../queries";
 import { updateCategory } from "../axios/update-category";
 
 export const useUpdateCategory = () => {
@@ -7,7 +9,7 @@ export const useUpdateCategory = () => {
   return useMutation({
     mutationFn: updateCategory,
     onSuccess: () => {
-      queryClient.invalidateQueries();
+      invalidateQueries(queryClient, ...queriesShowingCategories);
     },
   });
 };
