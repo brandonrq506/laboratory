@@ -41,14 +41,18 @@ export const useUpdateUserPreference = () => {
         old ? restorePreference(old, key, context?.previous) : old,
       );
     },
-    onSettled: () => {
-      if (
-        queryClient.isMutating({ mutationKey: preferencesKey }) !==
-        LAST_PENDING_MUTATION
-      )
-        return;
+    onSettled: (_, error) => {
+      const isLastPending =
+        queryClient.isMutating({ mutationKey: preferencesKey }) ===
+        LAST_PENDING_MUTATION;
+      const hasFailedSave =
+        error !== null ||
+        queryClient
+          .getMutationCache()
+          .find({ mutationKey: preferencesKey, status: "error" }) !== undefined;
 
-      return queryClient.invalidateQueries({ queryKey: preferencesKey });
+      if (isLastPending && hasFailedSave)
+        return queryClient.invalidateQueries({ queryKey: preferencesKey });
     },
   });
 };
