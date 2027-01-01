@@ -1,4 +1,5 @@
 import { render, screen } from "@/test/test-utils";
+import { useState } from "react";
 import userEvent from "@testing-library/user-event";
 
 import { SortableItemCard } from "@/components/core/dnd/sortable-item-card";
@@ -25,6 +26,7 @@ const renderOverlay = <T extends LabeledItem>(item: T) => (
 );
 
 const listProps = <T extends LabeledItem>(items: T[]) => ({
+  draggingId: null,
   items,
   renderItem,
   renderOverlay,
@@ -32,6 +34,19 @@ const listProps = <T extends LabeledItem>(items: T[]) => ({
   onDragEnd: vi.fn(),
   onDragCancel: vi.fn(),
 });
+
+const ListWithDragOwner = () => {
+  const [draggingId, setDraggingId] = useState<number | null>(null);
+
+  return (
+    <SortableTaskList
+      {...listProps(numericItems)}
+      draggingId={draggingId}
+      onDragStart={setDraggingId}
+      onDragCancel={() => setDraggingId(null)}
+    />
+  );
+};
 
 describe("SortableTaskList", () => {
   it("renders one row per item via renderItem", () => {
@@ -107,7 +122,7 @@ describe("SortableTaskList", () => {
   it("renders the active item through renderOverlay only while dragging", async () => {
     const user = userEvent.setup();
 
-    render(<SortableTaskList {...listProps(numericItems)} />);
+    render(<ListWithDragOwner />);
 
     expect(screen.queryByText("Alpha overlay")).not.toBeInTheDocument();
 
