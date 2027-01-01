@@ -1,8 +1,7 @@
-import { useEffect, useState } from "react";
+import { useDeferredValue } from "react";
 import { useKeyboardVisible } from "@/hooks/use-keyboard-visible";
 
 import { Dialog, DialogBackdrop, DialogPanel } from "@headlessui/react";
-import { MODAL_DURATION } from "@/constants/durations";
 import clsx from "clsx";
 
 export type ModalProps = {
@@ -13,25 +12,11 @@ export type ModalProps = {
 
 export const Modal = ({ isOpen, onClose, children }: ModalProps) => {
   const isKeyboardVisible = useKeyboardVisible();
-  const [internalOpen, setInternalOpen] = useState(false);
-
-  /**
-   * Synchronize with HeadlessUI's Dialog animation system by delaying the open state.
-   * This ensures the enter animation is visible when used with client-side routing
-   * where components may mount before being visible to the user.
-   */
-  useEffect(() => {
-    if (isOpen) {
-      const timer = setTimeout(() => setInternalOpen(true), MODAL_DURATION);
-      return () => clearTimeout(timer);
-    }
-
-    const timer = setTimeout(() => setInternalOpen(false), 0);
-    return () => clearTimeout(timer);
-  }, [isOpen]);
+  // Headless UI plays its opening animation only when a mounted dialog opens.
+  const isShown = useDeferredValue(isOpen, false);
 
   return (
-    <Dialog open={internalOpen} onClose={onClose} className="relative z-10">
+    <Dialog open={isShown} onClose={onClose} className="relative z-10">
       <DialogBackdrop
         transition
         className="bg-overlay/50 fixed inset-0 transition-opacity data-closed:opacity-0 data-enter:duration-300 data-enter:ease-out data-leave:duration-200 data-leave:ease-in"
