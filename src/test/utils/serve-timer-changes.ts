@@ -4,15 +4,16 @@
  */
 import { HttpResponse, http } from "msw";
 import {
+  type InProgressTaskAPI,
   type ScheduledTaskAPI,
   TASK_STATUS,
 } from "@/features/tasks/types/task";
+import { inProgressTasks, scheduledTasks } from "@/test/store/tasks";
 import { waitFor } from "@testing-library/react";
 
 import { apiRoutes } from "@/test/handlers/api-routes";
 import { createDeferred } from "./create-deferred";
 import { moveTasksAfter } from "@/features/tasks/utils/move-tasks-after";
-import { scheduledTasks } from "@/test/store/tasks";
 import { server } from "@/test/server";
 
 import type { ObjectValues } from "@/types/core/object-values";
@@ -22,6 +23,11 @@ export const ANSWER = { SAVED: 200, FAILED: 500 } as const;
 export type Answer = ObjectValues<typeof ANSWER>;
 
 export const ADDED_TASK: ScheduledTaskAPI = { ...scheduledTasks[0], id: 9001 };
+
+export const STARTED_TASK: InProgressTaskAPI = {
+  ...inProgressTasks[0],
+  id: 9002,
+};
 
 export const REQUEST_WITHOUT_TASK_ID = {
   ADD: "add",
@@ -52,14 +58,14 @@ const createChangeQueue = () => {
   return {
     savedTasks: () => savedTasks,
 
-    saveWhenAnswered: async (id: ChangeId, save: Save) => {
+    saveWhenAnswered: async (id: ChangeId, save: Save, savedTask = {}) => {
       const { promise, resolve } = createDeferred<Answer>();
       answers.set(id, resolve);
 
       const status = await promise;
       if (status === ANSWER.SAVED) savedTasks = save(savedTasks);
 
-      return HttpResponse.json({}, { status });
+      return HttpResponse.json(savedTask, { status });
     },
 
     answer: async (id: ChangeId, answer: Answer) => {
@@ -113,6 +119,7 @@ const addHandlers = ({ saveWhenAnswered }: ChangeQueue) => [
     saveWhenAnswered(
       REQUEST_WITHOUT_TASK_ID.CREATE_AND_START,
       (tasks) => tasks,
+      STARTED_TASK,
     ),
   ),
   http.post(apiRoutes.tasks, () =>
