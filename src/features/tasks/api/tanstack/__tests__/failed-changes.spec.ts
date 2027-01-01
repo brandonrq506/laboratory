@@ -1,6 +1,7 @@
-import { asInProgress, scheduledTasks } from "@/test/store/tasks";
 import { ANSWER } from "@/test/utils/serve-timer-changes";
+import { TASK_STATUS } from "@/features/tasks/types/task";
 import { renderTimerListChanges } from "@/test/utils/render-timer-list-changes";
+import { scheduledTasks } from "@/test/store/tasks";
 import { taskByIdQueryOptions } from "@/features/tasks/api/queries";
 
 const { SAVED, FAILED } = ANSWER;
@@ -8,8 +9,6 @@ const { SAVED, FAILED } = ANSWER;
 const [first, second, third, fourth, fifth, sixth] = scheduledTasks.map(
   ({ id }) => id,
 );
-
-const startedSecond = asInProgress(scheduledTasks[1]);
 
 describe("a change that fails while another one is pending", () => {
   it("puts a dragged task back without bringing back a task deleted later", async () => {
@@ -55,9 +54,15 @@ describe("a change that fails while another one is pending", () => {
     const view = await renderTimerListChanges();
     const { queryKey } = taskByIdQueryOptions(second);
 
-    view.list.current.startTask(startedSecond);
+    view.list.current.activateTask({
+      taskId: second,
+      timestamp: "2025-05-03T09:00:00.000Z",
+    });
     await view.waitUntilShown([first, third, fourth, fifth, sixth]);
-    expect(view.queryClient.getQueryData(queryKey)).toEqual(startedSecond);
+    expect(view.queryClient.getQueryData(queryKey)).toMatchObject({
+      id: second,
+      status: TASK_STATUS.IN_PROGRESS,
+    });
     await view.answer(second, FAILED);
 
     expect(view.queryClient.getQueryData(queryKey)).toBeUndefined();

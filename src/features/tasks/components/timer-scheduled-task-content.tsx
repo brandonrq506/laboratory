@@ -20,7 +20,7 @@ export const TimerScheduledTaskContent = ({ task }: Props) => {
         <ScheduledTaskSummary task={task} />
       </Link>
       <QuickDeleteTask taskId={task.id} />
-      <ScheduledTaskActionBtn task={task} />
+      <ScheduledTaskActionBtn taskId={task.id} />
     </Fragment>
   );
 };
